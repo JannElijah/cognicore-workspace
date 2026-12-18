@@ -36,7 +36,6 @@ import LeaderboardModal from './components/LeaderboardModal';
 import ProfileModal from './components/ProfileModal';
 import DailyRewardModal from './components/DailyRewardModal';
 import AchievementToast from './components/AchievementToast';
-import DailyQuests from './components/DailyQuests';
 import PretestResults from './components/PretestResults';
 import PostTestResults from './components/PostTestResults';
 import SeizureDisclaimerModal from './components/SeizureDisclaimerModal';
@@ -72,12 +71,12 @@ ChartJS.register(
   ScatterController
 );
 
-ChartJS.defaults.color = '#94a3b8';
+ChartJS.defaults.color = 'rgba(255, 255, 255, 0.72)';
 ChartJS.defaults.font.family = 'system-ui, -apple-system, sans-serif';
-ChartJS.defaults.plugins.tooltip.backgroundColor = 'rgba(15, 23, 42, 0.95)';
-ChartJS.defaults.plugins.tooltip.titleColor = '#f8fafc';
-ChartJS.defaults.plugins.tooltip.bodyColor = '#e2e8f0';
-ChartJS.defaults.plugins.tooltip.borderColor = 'rgba(56, 189, 248, 0.35)';
+ChartJS.defaults.plugins.tooltip.backgroundColor = 'rgba(11, 15, 25, 0.95)';
+ChartJS.defaults.plugins.tooltip.titleColor = '#ffffff';
+ChartJS.defaults.plugins.tooltip.bodyColor = '#ffffff';
+ChartJS.defaults.plugins.tooltip.borderColor = 'rgba(0, 240, 255, 0.35)';
 ChartJS.defaults.plugins.tooltip.borderWidth = 1;
 ChartJS.defaults.plugins.tooltip.padding = 12;
 ChartJS.defaults.plugins.tooltip.cornerRadius = 8;
@@ -118,7 +117,7 @@ const ProgressRing = ({ radius, stroke, progress, color }) => {
 };
 
 const SvgLauncherIcon = ({ name, style }) => {
-  const defaultStyle = { filter: 'drop-shadow(0 0 5px rgba(255,255,255,0.5))', flexShrink: 0, ...style };
+  const defaultStyle = { filter: 'drop-shadow(0 0 5px rgba(255, 255, 255,0.5))', flexShrink: 0, ...style };
   
   if (name === 'timed') {
     return <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={defaultStyle}><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>;
@@ -143,20 +142,20 @@ const OfflineCacheWarningBanner = ({ isVisible, onClose }) => {
   return (
     <div style={{
       position: 'fixed', top: '1.5rem', left: '50%', transform: 'translateX(-50%)',
-      zIndex: 99999, background: 'rgba(239, 68, 68, 0.95)', border: '2px solid #ef4444',
+      zIndex: 99999, background: 'rgba(11, 15, 25, 0.96)', border: '2px solid #00f0ff',
       borderRadius: '16px', padding: '1rem 1.5rem', display: 'flex', alignItems: 'center', gap: '1rem',
-      boxShadow: '0 0 30px rgba(239, 68, 68, 0.5), 0 20px 40px rgba(0,0,0,0.4)',
+      boxShadow: '0 0 30px rgba(0, 240, 255, 0.5), 0 20px 40px rgba(0, 0, 0,0.4)',
       backdropFilter: 'blur(12px)', animation: 'achieveSlideIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards'
     }}>
       <div style={{ fontSize: '1.8rem', animation: 'achievePulse 2s infinite' }} aria-hidden="true">!</div>
       <div>
-        <div style={{ color: '#fff', fontSize: '1.05rem', fontWeight: 'bold' }}>Offline Storage Full!</div>
-        <div style={{ color: '#fee2e2', fontSize: '0.85rem', marginTop: '0.2rem' }}>
+        <div style={{ color: '#ffffff', fontSize: '1.05rem', fontWeight: 'bold' }}>Offline Storage Full!</div>
+        <div style={{ color: '#ffffff', fontSize: '0.85rem', marginTop: '0.2rem' }}>
           Please reconnect to Wi-Fi. Further gameplay telemetry cannot be saved.
         </div>
       </div>
       <button onClick={onClose} style={{
-        background: 'rgba(255,255,255,0.2)', border: 'none', color: '#fff', 
+        background: 'rgba(255, 255, 255,0.2)', border: 'none', color: '#ffffff', 
         borderRadius: '8px', padding: '0.5rem', cursor: 'pointer', marginLeft: '0.5rem'
       }}>Close</button>
     </div>
@@ -889,18 +888,26 @@ export default function App() {
     const prescribedDomain = DOMAINS_LIST.find(domain => domain.id === weakestDomain);
     const playedInPrescribedDomain = prescribedDomain?.games.some(game => game.id === activeGame) ?? false;
     setHasPlayedPrescribed(playedInPrescribedDomain);
-    
-    // Check and show rewards modal if any rewards were accumulated
-    if (sessionRewardsRef.current.xp > 0 || sessionRewardsRef.current.coins > 0) {
-      if (sessionRewardsRef.current.leveled_up) {
-        audioEngine.playLevelUp();
-      } else {
-        audioEngine.playSuccess();
-      }
-      setGameRewardsModal({ ...sessionRewardsRef.current });
-      sessionRewardsRef.current = { xp: 0, coins: 0, leveled_up: false };
+
+    const confidenceScore = liveCognitiveProfile?.confidence_score !== undefined 
+      ? Math.round(liveCognitiveProfile.confidence_score * 100) 
+      : (stats?.cognitiveProfile?.confidence_score !== undefined 
+        ? Math.round(stats.cognitiveProfile.confidence_score * 100) 
+        : 75);
+
+    // Show session completion rewards and decision confidence modal
+    if (sessionRewardsRef.current.leveled_up) {
+      audioEngine.playLevelUp();
+    } else {
+      audioEngine.playSuccess();
     }
-  }, [activeGame, weakestDomain]);
+    setGameRewardsModal({ 
+      ...sessionRewardsRef.current,
+      confidence: confidenceScore,
+      gameType: activeGame
+    });
+    sessionRewardsRef.current = { xp: 0, coins: 0, leveled_up: false };
+  }, [activeGame, weakestDomain, liveCognitiveProfile]);
 
   const handleBackToLobby = () => {
     setActiveGame(null);
@@ -960,13 +967,13 @@ export default function App() {
           skills.reflexes_and_focus,
           skills.executive_strategy
         ],
-        backgroundColor: 'rgba(168, 85, 247, 0.25)',
-        borderColor: '#a855f7',
+        backgroundColor: 'rgba(0, 240, 255, 0.25)',
+        borderColor: '#00f0ff',
         borderWidth: 2,
-        pointBackgroundColor: '#38bdf8',
+        pointBackgroundColor: '#00f0ff',
         pointBorderColor: '#ffffff',
         pointHoverBackgroundColor: '#ffffff',
-        pointHoverBorderColor: '#38bdf8'
+        pointHoverBorderColor: '#00f0ff'
       }
     ]
   };
@@ -983,7 +990,7 @@ export default function App() {
           color: 'rgba(255, 255, 255, 0.08)'
         },
         pointLabels: {
-          color: '#e2e8f0',
+          color: '#ffffff',
           font: {
             family: 'system-ui, -apple-system, sans-serif',
             size: 11,
@@ -991,7 +998,7 @@ export default function App() {
           }
         },
         ticks: {
-          color: '#94a3b8',
+          color: 'rgba(255, 255, 255, 0.72)',
           backdropColor: 'transparent',
           font: {
             size: 9
@@ -1007,7 +1014,7 @@ export default function App() {
         display: true,
         position: 'top',
         labels: {
-          color: '#94a3b8',
+          color: 'rgba(255, 255, 255, 0.72)',
           boxWidth: 10,
           font: { size: 10 }
         }
@@ -1021,8 +1028,8 @@ export default function App() {
     return val !== diffLevels[idx - 1] ? 8 : 4;
   });
   const diffPointColors = diffLevels.map((val, idx) => {
-    if (idx === 0) return '#c084fc';
-    return val !== diffLevels[idx - 1] ? '#22c55e' : '#c084fc';
+    if (idx === 0) return '#00f0ff';
+    return val !== diffLevels[idx - 1] ? '#00f0ff' : '#00f0ff';
   });
 
   const lineChartData = useMemo(() => ({
@@ -1031,8 +1038,8 @@ export default function App() {
       {
         label: 'Difficulty Level',
         data: latestSessionMetrics.map(m => m.difficulty_level || 1),
-        borderColor: '#c084fc',
-        backgroundColor: 'rgba(192, 132, 252, 0.15)',
+        borderColor: '#00f0ff',
+        backgroundColor: 'rgba(0, 240, 255, 0.15)',
         pointBackgroundColor: diffPointColors,
         pointRadius: diffPointRadii,
         tension: 0.2,
@@ -1043,9 +1050,9 @@ export default function App() {
       {
         label: 'Reaction Time (ms)',
         data: latestSessionMetrics.map(m => m.reaction_time || m.reaction_time_ms || 0),
-        borderColor: '#38bdf8',
+        borderColor: '#00f0ff',
         backgroundColor: 'transparent',
-        pointBackgroundColor: '#38bdf8',
+        pointBackgroundColor: '#00f0ff',
         pointRadius: 3,
         tension: 0.35,
         yAxisID: 'yRt',
@@ -1060,13 +1067,13 @@ export default function App() {
     plugins: {
       legend: {
         position: 'top',
-        labels: { color: '#e2e8f0', boxWidth: 10, font: { size: 10 } }
+        labels: { color: '#ffffff', boxWidth: 10, font: { size: 10 } }
       }
     },
     scales: {
       x: {
         grid: { color: 'rgba(255, 255, 255, 0.05)' },
-        ticks: { color: '#94a3b8', font: { size: 9 } }
+        ticks: { color: 'rgba(255, 255, 255, 0.72)', font: { size: 9 } }
       },
       yDiff: {
         type: 'linear',
@@ -1076,14 +1083,14 @@ export default function App() {
         max: 5,
         grid: { color: 'rgba(255, 255, 255, 0.05)' },
         ticks: { 
-          color: '#c084fc',
+          color: '#00f0ff',
           stepSize: 1,
           font: { size: 9 }
         },
         title: {
           display: true,
           text: 'Level',
-          color: '#c084fc',
+          color: '#00f0ff',
           font: { size: 10, weight: 'bold' }
         }
       },
@@ -1093,11 +1100,11 @@ export default function App() {
         position: 'right',
         min: 0,
         grid: { drawOnChartArea: false },
-        ticks: { color: '#38bdf8', font: { size: 9 } },
+        ticks: { color: '#00f0ff', font: { size: 9 } },
         title: {
           display: true,
           text: 'RT (ms)',
-          color: '#38bdf8',
+          color: '#00f0ff',
           font: { size: 10, weight: 'bold' }
         }
       }
@@ -1115,8 +1122,8 @@ export default function App() {
       {
         label: 'RT (ms)',
         data: [userRt, cohortRt],
-        backgroundColor: 'rgba(56, 189, 248, 0.75)',
-        borderColor: '#38bdf8',
+        backgroundColor: 'rgba(0, 240, 255, 0.75)',
+        borderColor: '#00f0ff',
         borderWidth: 1.5,
         yAxisID: 'yRt',
         borderRadius: 4
@@ -1124,8 +1131,8 @@ export default function App() {
       {
         label: 'Accuracy (%)',
         data: [userAcc, cohortAcc],
-        backgroundColor: 'rgba(34, 197, 94, 0.75)',
-        borderColor: '#22c55e',
+        backgroundColor: 'rgba(0, 240, 255, 0.75)',
+        borderColor: '#00f0ff',
         borderWidth: 1.5,
         yAxisID: 'yAcc',
         borderRadius: 4
@@ -1139,13 +1146,13 @@ export default function App() {
     plugins: {
       legend: {
         position: 'top',
-        labels: { color: '#e2e8f0', boxWidth: 10, font: { size: 10 } }
+        labels: { color: '#ffffff', boxWidth: 10, font: { size: 10 } }
       }
     },
     scales: {
       x: {
         grid: { color: 'rgba(255, 255, 255, 0.05)' },
-        ticks: { color: '#94a3b8', font: { size: 10 } }
+        ticks: { color: 'rgba(255, 255, 255, 0.72)', font: { size: 10 } }
       },
       yRt: {
         type: 'linear',
@@ -1153,11 +1160,11 @@ export default function App() {
         position: 'left',
         min: 0,
         grid: { color: 'rgba(255, 255, 255, 0.05)' },
-        ticks: { color: '#38bdf8', font: { size: 9 } },
+        ticks: { color: '#00f0ff', font: { size: 9 } },
         title: {
           display: true,
           text: 'RT (ms)',
-          color: '#38bdf8',
+          color: '#00f0ff',
           font: { size: 10, weight: 'bold' }
         }
       },
@@ -1168,11 +1175,11 @@ export default function App() {
         min: 0,
         max: 100,
         grid: { drawOnChartArea: false },
-        ticks: { color: '#22c55e', font: { size: 9 } },
+        ticks: { color: '#00f0ff', font: { size: 9 } },
         title: {
           display: true,
           text: 'Accuracy (%)',
-          color: '#22c55e',
+          color: '#00f0ff',
           font: { size: 10, weight: 'bold' }
         }
       }
@@ -1204,10 +1211,10 @@ export default function App() {
       {
         label: 'Avg Reaction Time (ms)',
         data: trendRt,
-        borderColor: '#38bdf8',
-        backgroundColor: 'rgba(56, 189, 248, 0.15)',
+        borderColor: '#00f0ff',
+        backgroundColor: 'rgba(0, 240, 255, 0.15)',
         borderWidth: 2,
-        pointBackgroundColor: '#38bdf8',
+        pointBackgroundColor: '#00f0ff',
         pointBorderColor: '#ffffff',
         pointRadius: 4,
         pointHoverRadius: 6,
@@ -1218,7 +1225,7 @@ export default function App() {
       {
         label: 'EMA Trend',
         data: trendEma,
-        borderColor: '#22c55e',
+        borderColor: '#00f0ff',
         backgroundColor: 'transparent',
         borderWidth: 2.5,
         borderDash: [6, 3],
@@ -1232,7 +1239,7 @@ export default function App() {
   const sessionTrendOptions = {
     responsive: true, maintainAspectRatio: false,
     plugins: {
-      legend: { position: 'top', labels: { color: '#94a3b8', boxWidth: 10, font: { size: 10 } } },
+      legend: { position: 'top', labels: { color: 'rgba(255, 255, 255, 0.72)', boxWidth: 10, font: { size: 10 } } },
       tooltip: {
         callbacks: {
           title: (items) => {
@@ -1242,17 +1249,17 @@ export default function App() {
           },
           label: (item) => ` ${item.dataset.label}: ${item.raw} ms`
         },
-        backgroundColor: 'rgba(15,23,42,0.95)',
-        borderColor: 'rgba(56, 189, 248, 0.4)', borderWidth: 1,
-        titleColor: '#38bdf8', bodyColor: '#e2e8f0'
+        backgroundColor: 'rgba(11, 15, 25,0.95)',
+        borderColor: 'rgba(0, 240, 255, 0.4)', borderWidth: 1,
+        titleColor: '#00f0ff', bodyColor: '#ffffff'
       }
     },
     scales: {
-      x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94a3b8', font: { size: 9 } } },
+      x: { grid: { color: 'rgba(255, 255, 255,0.05)' }, ticks: { color: 'rgba(255, 255, 255, 0.72)', font: { size: 9 } } },
       y: {
-        grid: { color: 'rgba(255,255,255,0.05)' },
-        ticks: { color: '#38bdf8', font: { size: 9 } },
-        title: { display: true, text: 'RT (ms)', color: '#38bdf8', font: { size: 10, weight: 'bold' } }
+        grid: { color: 'rgba(255, 255, 255,0.05)' },
+        ticks: { color: '#00f0ff', font: { size: 9 } },
+        title: { display: true, text: 'RT (ms)', color: '#00f0ff', font: { size: 10, weight: 'bold' } }
       }
     }
   };
@@ -1273,16 +1280,16 @@ export default function App() {
       label: 'Avg Accuracy (%)',
       data: domainAccAvg,
       backgroundColor: [
-        'rgba(244, 63, 94, 0.75)',   // Reflexes: Rose Red
-        'rgba(56, 189, 248, 0.75)',  // Memory: Sky Blue
-        'rgba(245, 158, 11, 0.75)',  // Logic: Amber
-        'rgba(16, 185, 129, 0.75)'   // Strategy: Emerald Green
+        'rgba(0, 240, 255, 0.75)',   // Reflexes: Rose Red
+        'rgba(0, 240, 255, 0.75)',  // Memory: Sky Blue
+        'rgba(0, 240, 255, 0.75)',  // Logic: Amber
+        'rgba(0, 240, 255, 0.75)'   // Strategy: Emerald Green
       ],
       borderColor: [
-        '#f43f5e',
-        '#38bdf8',
-        '#f59e0b',
-        '#10b981'
+        '#00f0ff',
+        '#00f0ff',
+        '#00f0ff',
+        '#00f0ff'
       ],
       borderWidth: 1.5,
       borderRadius: 6,
@@ -1294,12 +1301,12 @@ export default function App() {
       legend: { display: false },
       tooltip: {
         callbacks: { label: (item) => ` ${item.raw.toFixed(1)}% accuracy` },
-        backgroundColor: 'rgba(15,23,42,0.95)', borderColor: 'rgba(255,255,255,0.1)', borderWidth: 1, bodyColor: '#e2e8f0'
+        backgroundColor: 'rgba(11, 15, 25,0.95)', borderColor: 'rgba(255, 255, 255,0.1)', borderWidth: 1, bodyColor: '#ffffff'
       }
     },
     scales: {
-      x: { min: 0, max: 100, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94a3b8', font: { size: 9 } } },
-      y: { grid: { display: false }, ticks: { color: '#e2e8f0', font: { size: 11, weight: 'bold' } } }
+      x: { min: 0, max: 100, grid: { color: 'rgba(255, 255, 255,0.05)' }, ticks: { color: 'rgba(255, 255, 255, 0.72)', font: { size: 9 } } },
+      y: { grid: { display: false }, ticks: { color: '#ffffff', font: { size: 11, weight: 'bold' } } }
     }
   };
 
@@ -1331,17 +1338,17 @@ export default function App() {
       legend: { display: false },
       tooltip: {
         callbacks: { label: (item) => ` Score: ${item.raw} / 100` },
-        backgroundColor: 'rgba(15,23,42,0.95)', borderColor: 'rgba(255,255,255,0.1)', borderWidth: 1, bodyColor: '#e2e8f0'
+        backgroundColor: 'rgba(11, 15, 25,0.95)', borderColor: 'rgba(255, 255, 255,0.1)', borderWidth: 1, bodyColor: '#ffffff'
       }
     },
     scales: {
-      x: { min: 0, max: 100, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94a3b8', font: { size: 9 } } },
-      y: { grid: { display: false }, ticks: { color: '#e2e8f0', font: { size: 10 } } }
+      x: { min: 0, max: 100, grid: { color: 'rgba(255, 255, 255,0.05)' }, ticks: { color: 'rgba(255, 255, 255, 0.72)', font: { size: 9 } } },
+      y: { grid: { display: false }, ticks: { color: '#ffffff', font: { size: 10 } } }
     }
   };
 
   // â”€â”€â”€ 4. ACCURACY vs REACTION TIME SCATTER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-  const DIFF_PALETTE = ['#22c55e','#86efac','#f59e0b','#f97316','#ef4444'];
+  const DIFF_PALETTE = ['#00f0ff','#00f0ff','#00f0ff','#00f0ff','#00f0ff'];
   const scatterByDiff = [1,2,3,4,5].map(level => ({
     label: `Level ${level}`,
     data: latestSessionMetrics
@@ -1355,22 +1362,22 @@ export default function App() {
   const scatterOptions = {
     responsive: true, maintainAspectRatio: false,
     plugins: {
-      legend: { position: 'top', labels: { color: '#94a3b8', boxWidth: 8, font: { size: 10 } } },
+      legend: { position: 'top', labels: { color: 'rgba(255, 255, 255, 0.72)', boxWidth: 8, font: { size: 10 } } },
       tooltip: {
         callbacks: { label: (item) => ` RT: ${item.raw.x}ms   Acc: ${item.raw.y}%` },
-        backgroundColor: 'rgba(15,23,42,0.95)', borderColor: 'rgba(255,255,255,0.1)', borderWidth: 1,
-        titleColor: '#f59e0b', bodyColor: '#e2e8f0'
+        backgroundColor: 'rgba(11, 15, 25,0.95)', borderColor: 'rgba(255, 255, 255,0.1)', borderWidth: 1,
+        titleColor: '#00f0ff', bodyColor: '#ffffff'
       }
     },
     scales: {
       x: {
-        grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94a3b8', font: { size: 9 } },
-        title: { display: true, text: 'Reaction Time (ms)', color: '#94a3b8', font: { size: 10 } }
+        grid: { color: 'rgba(255, 255, 255,0.05)' }, ticks: { color: 'rgba(255, 255, 255, 0.72)', font: { size: 9 } },
+        title: { display: true, text: 'Reaction Time (ms)', color: 'rgba(255, 255, 255, 0.72)', font: { size: 10 } }
       },
       y: {
         min: 0, max: 100,
-        grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94a3b8', font: { size: 9 } },
-        title: { display: true, text: 'Accuracy (%)', color: '#94a3b8', font: { size: 10 } }
+        grid: { color: 'rgba(255, 255, 255,0.05)' }, ticks: { color: 'rgba(255, 255, 255, 0.72)', font: { size: 9 } },
+        title: { display: true, text: 'Accuracy (%)', color: 'rgba(255, 255, 255, 0.72)', font: { size: 10 } }
       }
     }
   };
@@ -1390,18 +1397,18 @@ export default function App() {
         {
           label: 'Your Profile',
           data: [skills.spatial_visual_memory, skills.logical_mathematical, skills.reflexes_and_focus, skills.executive_strategy],
-          backgroundColor: 'rgba(168, 85, 247, 0.28)',
-          borderColor: '#a855f7', borderWidth: 2.5,
-          pointBackgroundColor: '#38bdf8', pointBorderColor: '#ffffff',
+          backgroundColor: 'rgba(0, 240, 255, 0.28)',
+          borderColor: '#00f0ff', borderWidth: 2.5,
+          pointBackgroundColor: '#00f0ff', pointBorderColor: '#ffffff',
           pointRadius: 5, pointHoverRadius: 7, order: 1
         },
         {
           label: `${cognitiveProfile?.archetype || 'Archetype'} Baseline`,
           data: baselineValues,
-          backgroundColor: 'rgba(255,255,255,0.05)',
-          borderColor: 'rgba(255,255,255,0.35)', borderWidth: 1.5,
+          backgroundColor: 'rgba(255, 255, 255,0.05)',
+          borderColor: 'rgba(255, 255, 255,0.35)', borderWidth: 1.5,
           borderDash: [5, 4],
-          pointBackgroundColor: 'rgba(255,255,255,0.4)', pointBorderColor: 'transparent',
+          pointBackgroundColor: 'rgba(255, 255, 255,0.4)', pointBorderColor: 'transparent',
           pointRadius: 3, order: 2
         }
       ]
@@ -1453,7 +1460,7 @@ export default function App() {
           <div className="logo-glow" style={{ fontSize: '3rem', marginBottom: '2rem', animation: 'pulse 2s infinite' }}>
             CogniCore
           </div>
-          <div style={{ color: '#94a3b8' }}>Initializing neural pathways...</div>
+          <div style={{ color: 'rgba(255, 255, 255, 0.72)' }}>Initializing neural pathways...</div>
         </div>
       ) : (
         <>
@@ -1463,13 +1470,13 @@ export default function App() {
       {!serverOnline && !appBooting && (
         <div style={{
           position: 'fixed', top: 0, left: 0, width: '100%', height: '100%',
-          background: 'rgba(2, 6, 23, 0.85)', backdropFilter: 'blur(10px)',
+          background: 'rgba(11, 15, 25, 0.85)', backdropFilter: 'blur(10px)',
           zIndex: 99999, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
-          color: '#f8fafc', fontFamily: 'system-ui'
+          color: '#ffffff', fontFamily: 'system-ui'
         }}>
-          <div style={{ borderTopColor: '#ef4444', borderWidth: 4, borderStyle: 'solid', borderRadius: '50%', width: 50, height: 50, marginBottom: '1rem', animation: 'spin 2s linear infinite' }} />
+          <div style={{ borderTopColor: '#00f0ff', borderWidth: 4, borderStyle: 'solid', borderRadius: '50%', width: 50, height: 50, marginBottom: '1rem', animation: 'spin 2s linear infinite' }} />
           <h2 style={{ letterSpacing: '0.05em' }}>Server Offline</h2>
-          <p style={{ color: '#94a3b8' }}>Awaiting secure telemetry connection to backend server.</p>
+          <p style={{ color: 'rgba(255, 255, 255, 0.72)' }}>Awaiting secure telemetry connection to backend server.</p>
         </div>
       )}
       {ddaAdvisorMessage && (
@@ -1478,10 +1485,10 @@ export default function App() {
           top: '90px',
           right: '20px',
           width: '320px',
-          background: 'rgba(15, 23, 42, 0.85)',
+          background: 'rgba(11, 15, 25, 0.85)',
           backdropFilter: 'blur(20px)',
           border: '1.5px solid var(--color-secondary)',
-          boxShadow: '0 0 25px rgba(var(--rgb-secondary), 0.4), 0 10px 40px rgba(0,0,0,0.6)',
+          boxShadow: '0 0 25px rgba(var(--rgb-secondary), 0.4), 0 10px 40px rgba(0, 0, 0,0.6)',
           borderRadius: '12px',
           padding: '1rem 1.25rem',
           color: '#ffffff',
@@ -1490,19 +1497,19 @@ export default function App() {
           flexDirection: 'column',
           gap: '0.5rem'
         }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '0.5rem' }}>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c084fc" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
-            <strong style={{ fontSize: '0.9rem', color: '#c084fc', letterSpacing: '0.05em' }}>DDA ADVISOR REPORT</strong>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', borderBottom: '1px solid rgba(255, 255, 255,0.1)', paddingBottom: '0.5rem' }}>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00f0ff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+            <strong style={{ fontSize: '0.9rem', color: '#00f0ff', letterSpacing: '0.05em' }}>DDA ADVISOR REPORT</strong>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem', fontSize: '0.8rem', fontWeight: 'bold' }}>
             {ddaAdvisorMessage.changes.map((ch, idx) => (
-              <div key={idx} style={{ color: '#4ade80', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+              <div key={idx} style={{ color: '#00f0ff', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
                 <span>{ch}</span>
               </div>
             ))}
           </div>
-          <p style={{ fontSize: '0.75rem', color: '#94a3b8', margin: '0.25rem 0 0 0', lineHeight: '1.4' }}>
+          <p style={{ fontSize: '0.75rem', color: 'rgba(255, 255, 255, 0.72)', margin: '0.25rem 0 0 0', lineHeight: '1.4' }}>
             {ddaAdvisorMessage.reason}
           </p>
         </div>
@@ -1540,7 +1547,7 @@ export default function App() {
           <div className="game-card" style={{
             padding: '1.5rem',
             marginBottom: '2rem',
-            background: 'rgba(15, 23, 42, 0.6)',
+            background: 'rgba(11, 15, 25, 0.6)',
             backdropFilter: 'blur(16px)',
             border: '1px solid rgba(var(--rgb-secondary), 0.3)',
             boxShadow: '0 8px 32px rgba(0, 0, 0, 0.4)',
@@ -1551,10 +1558,10 @@ export default function App() {
             width: '100%',
             alignItems: 'stretch'
           }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid rgba(255,255,255,0.05)', paddingBottom: '0.5rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid rgba(255, 255, 255,0.05)', paddingBottom: '0.5rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ filter: 'drop-shadow(0 0 4px rgba(var(--rgb-secondary),0.7))' }}><line x1="4" y1="6" x2="20" y2="6" stroke="#c084fc" strokeWidth="2" strokeLinecap="round"/><circle cx="8" cy="6" r="2.5" fill="#c084fc"/><line x1="4" y1="12" x2="20" y2="12" stroke="#c084fc" strokeWidth="2" strokeLinecap="round"/><circle cx="16" cy="12" r="2.5" fill="#c084fc"/><line x1="4" y1="18" x2="20" y2="18" stroke="#c084fc" strokeWidth="2" strokeLinecap="round"/><circle cx="10" cy="18" r="2.5" fill="#c084fc"/></svg>
-                <strong style={{ fontSize: '1rem', color: '#c084fc', letterSpacing: '0.05em' }}>BACKGROUND AUDIO SETTINGS</strong>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ filter: 'drop-shadow(0 0 4px rgba(var(--rgb-secondary),0.7))' }}><line x1="4" y1="6" x2="20" y2="6" stroke="#00f0ff" strokeWidth="2" strokeLinecap="round"/><circle cx="8" cy="6" r="2.5" fill="#00f0ff"/><line x1="4" y1="12" x2="20" y2="12" stroke="#00f0ff" strokeWidth="2" strokeLinecap="round"/><circle cx="16" cy="12" r="2.5" fill="#00f0ff"/><line x1="4" y1="18" x2="20" y2="18" stroke="#00f0ff" strokeWidth="2" strokeLinecap="round"/><circle cx="10" cy="18" r="2.5" fill="#00f0ff"/></svg>
+                <strong style={{ fontSize: '1rem', color: '#00f0ff', letterSpacing: '0.05em' }}>BACKGROUND AUDIO SETTINGS</strong>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '3px', height: '12px' }}>
                 {[1, 2, 3, 4, 5].map(i => (
@@ -1572,7 +1579,7 @@ export default function App() {
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2rem', alignItems: 'center' }}>
               <div style={{ flex: '1', minWidth: '240px', display: 'flex', flexDirection: 'column', gap: '0.5rem', alignItems: 'flex-start' }}>
-                <span style={{ fontSize: '0.8rem', color: '#94a3b8', fontWeight: 'bold', textTransform: 'uppercase' }}>Sound Type</span>
+                <span style={{ fontSize: '0.8rem', color: 'rgba(255, 255, 255, 0.72)', fontWeight: 'bold', textTransform: 'uppercase' }}>Sound Type</span>
                 <div style={{ display: 'flex', gap: '0.5rem', width: '100%' }}>
                   {['sine', 'triangle', 'square'].map(type => (
                     <button
@@ -1587,7 +1594,7 @@ export default function App() {
                         background: oscillatorType === type ? 'rgba(var(--rgb-primary), 0.15)' : 'rgba(255, 255, 255, 0.02)',
                         border: oscillatorType === type ? '1.5px solid var(--color-primary)' : '1.5px solid rgba(255, 255, 255, 0.08)',
                         borderRadius: '8px',
-                        color: oscillatorType === type ? 'var(--color-primary)' : '#e2e8f0',
+                        color: oscillatorType === type ? 'var(--color-primary)' : '#ffffff',
                         padding: '0.5rem',
                         fontSize: '0.85rem',
                         fontWeight: 'bold',
@@ -1604,11 +1611,11 @@ export default function App() {
 
               <div style={{ flex: '2', minWidth: '280px', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                  <span style={{ fontSize: '0.8rem', color: '#94a3b8', fontWeight: 'bold', textTransform: 'uppercase' }}>Music Speed</span>
+                  <span style={{ fontSize: '0.8rem', color: 'rgba(255, 255, 255, 0.72)', fontWeight: 'bold', textTransform: 'uppercase' }}>Music Speed</span>
                   <span style={{ fontSize: '0.9rem', color: 'var(--color-primary)', fontWeight: 'bold' }}>{bpmMultiplier.toFixed(2)}x</span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                  <span style={{ fontSize: '0.75rem', color: '#64748b' }}>0.5x</span>
+                  <span style={{ fontSize: '0.75rem', color: 'rgba(255, 255, 255, 0.72)' }}>0.5x</span>
                   <input
                     type="range"
                     min="0.5"
@@ -1625,24 +1632,24 @@ export default function App() {
                       accentColor: 'var(--color-primary)',
                       height: '5px',
                       borderRadius: '3px',
-                      background: 'rgba(255,255,255,0.1)',
+                      background: 'rgba(255, 255, 255,0.1)',
                       outline: 'none',
                       cursor: 'pointer'
                     }}
                   />
-                  <span style={{ fontSize: '0.75rem', color: '#64748b' }}>2.0x</span>
+                  <span style={{ fontSize: '0.75rem', color: 'rgba(255, 255, 255, 0.72)' }}>2.0x</span>
                 </div>
               </div>
 
               <div style={{ flex: '2', minWidth: '280px', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                  <span style={{ fontSize: '0.8rem', color: '#94a3b8', fontWeight: 'bold', textTransform: 'uppercase' }}>Difficulty Adjustment Speed</span>
+                  <span style={{ fontSize: '0.8rem', color: 'rgba(255, 255, 255, 0.72)', fontWeight: 'bold', textTransform: 'uppercase' }}>Difficulty Adjustment Speed</span>
                   <span style={{ fontSize: '0.9rem', color: 'var(--color-secondary)', fontWeight: 'bold' }}>
                     {smoothingAlpha === 1.0 ? 'Instant (1.0)' : smoothingAlpha <= 0.3 ? `Heavy Damping (${smoothingAlpha.toFixed(2)})` : `EMA Filter (${smoothingAlpha.toFixed(2)})`}
                   </span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                  <span style={{ fontSize: '0.75rem', color: '#64748b' }}>0.1 (Heavy)</span>
+                  <span style={{ fontSize: '0.75rem', color: 'rgba(255, 255, 255, 0.72)' }}>0.1 (Heavy)</span>
                   <input
                     type="range"
                     min="0.1"
@@ -1655,12 +1662,12 @@ export default function App() {
                       accentColor: 'var(--color-secondary)',
                       height: '5px',
                       borderRadius: '3px',
-                      background: 'rgba(255,255,255,0.1)',
+                      background: 'rgba(255, 255, 255,0.1)',
                       outline: 'none',
                       cursor: 'pointer'
                     }}
                   />
-                  <span style={{ fontSize: '0.75rem', color: '#64748b' }}>1.0 (None)</span>
+                  <span style={{ fontSize: '0.75rem', color: 'rgba(255, 255, 255, 0.72)' }}>1.0 (None)</span>
                 </div>
               </div>
             </div>
@@ -1668,7 +1675,7 @@ export default function App() {
         )}
 
         {sessionRestoring ? (
-          <div style={{ textAlign: 'center', padding: '4rem 1rem', color: '#94a3b8' }}>
+          <div style={{ textAlign: 'center', padding: '4rem 1rem', color: 'rgba(255, 255, 255, 0.72)' }}>
             Restoring session...
           </div>
         ) : currentUser === '' && portalView === 'participant' ? (
@@ -1723,16 +1730,16 @@ export default function App() {
             <div style={{
               display: 'flex',
               flexDirection: 'row',
-              gap: '2rem',
+              gap: '1.25rem',
               width: '100%',
-              maxWidth: 'none',
-                padding: '0 2rem',
-              margin: '1rem auto 0 auto',
+              maxWidth: '1600px',
+              padding: '0 1rem',
+              margin: '0.5rem auto 0 auto',
               alignItems: 'flex-start',
-              justifyContent: 'center',
-              flexWrap: 'wrap'
+              justifyContent: 'center'
             }}>
-              <div style={{ flex: '1 1 0%', minWidth: '280px', width: '100%' }}>
+              {/* Game-Centric Canvas Viewport (Taking primary focus >85%) */}
+              <div style={{ flex: '1 1 auto', minWidth: 0, width: '100%' }}>
                 <ErrorBoundary onReset={handleBackToLobby}>
                   <Suspense fallback={
                     <div style={{
@@ -1741,16 +1748,14 @@ export default function App() {
                       alignItems: 'center',
                       justifyContent: 'center',
                       width: '100%',
-                      maxWidth: '1200px',
                       minHeight: '400px',
-                      background: 'rgba(15, 23, 42, 0.4)',
-                      backdropFilter: 'blur(12px)',
-                      borderRadius: '12px',
-                      border: '1px solid rgba(255, 255, 255, 0.08)',
-                      color: '#94a3b8'
+                      background: '#0b0f19',
+                      borderRadius: '14px',
+                      border: '1px solid rgba(0, 240, 255, 0.2)',
+                      color: 'rgba(255, 255, 255, 0.72)'
                     }}>
                       <div style={{ fontSize: '2.5rem', marginBottom: '1.5rem', animation: 'pulse 1.5s infinite ease-in-out' }}><GameIcon name="brain" size="1em" /></div>
-                      <div style={{ fontWeight: 'bold', fontSize: '1.1rem', letterSpacing: '0.05em', color: 'var(--color-primary)' }}>LOADING NEURAL WORKSPACE...</div>
+                      <div style={{ fontWeight: 'bold', fontSize: '1.1rem', letterSpacing: '0.05em', color: '#00f0ff' }}>LOADING GAME WORKSPACE...</div>
                     </div>
                   }>
                     <GameRenderer 
@@ -1762,18 +1767,18 @@ export default function App() {
                 </ErrorBoundary>
               </div>
               
+              {/* Streamlined Companion HUD */}
               {activeSessionId && (
-                <div style={{ width: 'min(100%, 500px)' }}>
+                <div style={{ flex: '0 0 260px', width: '260px' }}>
                   <LiveDdaHud
                     gameType={activeGame}
                     ddaParameters={liveDdaParams}
                     cognitiveProfile={liveCognitiveProfile}
                     liveMetrics={liveMetrics}
-                    advisorLogs={ddaAdvisorLogs}
                     isMuted={globalMuted}
                     onToggleMute={handleToggleMute}
                   />
-                  <div id="active-game-pause-slot" style={{ display: 'flex', justifyContent: 'center', marginTop: '1rem' }} />
+                  <div id="active-game-pause-slot" style={{ display: 'flex', justifyContent: 'center', marginTop: '0.75rem' }} />
                 </div>
               )}
             </div>
@@ -1884,7 +1889,7 @@ export default function App() {
             <div style={{
               position: 'fixed',
               top: 0, left: 0, right: 0, bottom: 0,
-              background: 'rgba(9, 9, 11, 0.85)',
+              background: 'rgba(11, 15, 25, 0.85)',
               backdropFilter: 'blur(12px)',
               display: 'flex',
               justifyContent: 'center',
@@ -1893,13 +1898,13 @@ export default function App() {
               animation: 'fadeIn 0.25s ease-out'
             }} className="game-mode-modal-overlay">
               <div style={{
-                background: 'rgba(15, 23, 42, 0.95)',
+                background: 'rgba(11, 15, 25, 0.95)',
                 border: `2px solid ${DOMAIN_THEMES[pendingGameToLaunch.themeClass]?.color || '#ffffff'}`,
                 borderRadius: '16px',
                 padding: '1.5rem',
                 width: '90%',
                 maxWidth: '700px',
-                boxShadow: `0 0 45px ${DOMAIN_THEMES[pendingGameToLaunch.themeClass]?.glow || 'rgba(255,255,255,0.1)'}`,
+                boxShadow: `0 0 45px ${DOMAIN_THEMES[pendingGameToLaunch.themeClass]?.glow || 'rgba(255, 255, 255,0.1)'}`,
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '1rem',
@@ -1924,7 +1929,7 @@ export default function App() {
                     style={{
                       background: 'transparent',
                       border: 'none',
-                      color: '#94a3b8',
+                      color: 'rgba(255, 255, 255, 0.72)',
                       fontSize: '1.5rem',
                       cursor: 'pointer',
                       padding: '0.5rem',
@@ -1969,7 +1974,7 @@ export default function App() {
                             background: isSelected ? `rgba(255, 255, 255, 0.05)` : 'rgba(255, 255, 255, 0.02)',
                             border: isSelected ? `2px solid ${themeColor}` : '1.5px solid rgba(255, 255, 255, 0.08)',
                             borderRadius: '8px',
-                            color: isSelected ? themeColor : '#e2e8f0',
+                            color: isSelected ? themeColor : '#ffffff',
                             padding: '0.6rem',
                             cursor: 'pointer',
                             transition: 'all 0.2s',
@@ -1982,10 +1987,10 @@ export default function App() {
                           }}
                         >
                           <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                            <SvgLauncherIcon name={mode.id} style={{ color: isSelected ? themeColor : '#cbd5e1' }} />
+                            <SvgLauncherIcon name={mode.id} style={{ color: isSelected ? themeColor : 'rgba(255, 255, 255, 0.72)' }} />
                             <span style={{ fontWeight: 'bold', fontSize: '0.95rem' }}>{mode.label}</span>
                           </div>
-                          <span className="game-mode-btn-desc" style={{ fontSize: '0.75rem', color: isSelected ? '#ffffff' : '#94a3b8' }}>{mode.desc}</span>
+                          <span className="game-mode-btn-desc" style={{ fontSize: '0.75rem', color: isSelected ? '#ffffff' : 'rgba(255, 255, 255, 0.72)' }}>{mode.desc}</span>
                         </button>
                       );
                     })}
@@ -1994,7 +1999,7 @@ export default function App() {
 
                 {/* Hover Rules & Explanation Panel */}
                 <div style={{
-                  background: 'rgba(9, 9, 11, 0.5)',
+                  background: 'rgba(11, 15, 25, 0.5)',
                   border: `1.5px solid ${(DOMAIN_THEMES[pendingGameToLaunch.themeClass]?.color || '#ffffff')}33`,
                   borderRadius: '10px',
                   padding: '0.75rem',
@@ -2043,13 +2048,13 @@ export default function App() {
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }} className="game-mode-rules-header">
                           <strong style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.95rem', color: DOMAIN_THEMES[pendingGameToLaunch.themeClass]?.color || '#ffffff' }}>
                             <SvgLauncherIcon name={activeModeId} />
-                            {modeDetails.title} {hoveredMode && <span style={{ fontSize: '0.7rem', background: 'rgba(255,255,255,0.08)', padding: '0.1rem 0.4rem', borderRadius: '4px', color: '#94a3b8', marginLeft: '0.5rem' }}>Previewing</span>}
+                            {modeDetails.title} {hoveredMode && <span style={{ fontSize: '0.7rem', background: 'rgba(255, 255, 255,0.08)', padding: '0.1rem 0.4rem', borderRadius: '4px', color: 'rgba(255, 255, 255, 0.72)', marginLeft: '0.5rem' }}>Previewing</span>}
                           </strong>
-                          <span style={{ fontSize: '0.75rem', fontStyle: 'italic', color: '#94a3b8' }}>
+                          <span style={{ fontSize: '0.75rem', fontStyle: 'italic', color: 'rgba(255, 255, 255, 0.72)' }}>
                             {modeDetails.explanation}
                           </span>
                         </div>
-                        <p style={{ margin: 0, fontSize: '0.82rem', color: '#cbd5e1', lineHeight: '1.5' }}>
+                        <p style={{ margin: 0, fontSize: '0.82rem', color: 'rgba(255, 255, 255, 0.72)', lineHeight: '1.5' }}>
                           {modeDetails.rules}
                         </p>
                       </>
@@ -2066,7 +2071,7 @@ export default function App() {
                       background: 'rgba(255, 255, 255, 0.05)',
                       border: '1px solid rgba(255, 255, 255, 0.08)',
                       borderRadius: '8px',
-                      color: '#cbd5e1',
+                      color: 'rgba(255, 255, 255, 0.72)',
                       fontWeight: 'bold',
                       cursor: 'pointer',
                       fontSize: '0.95rem',
@@ -2089,14 +2094,14 @@ export default function App() {
                     style={{
                       flex: 2,
                       padding: '0.75rem',
-                      background: DOMAIN_THEMES[pendingGameToLaunch.themeClass]?.btnGradient || 'linear-gradient(to right, var(--color-primary), var(--color-secondary))',
+                      background: '#00f0ff',
                       border: 'none',
                       borderRadius: '8px',
-                      color: '#ffffff',
+                      color: '#0b0f19',
                       fontWeight: 'bold',
                       cursor: 'pointer',
                       fontSize: '0.95rem',
-                      boxShadow: `0 4px 15px ${DOMAIN_THEMES[pendingGameToLaunch.themeClass]?.btnGlow || 'rgba(255,255,255,0.2)'}`,
+                      boxShadow: `0 4px 15px ${DOMAIN_THEMES[pendingGameToLaunch.themeClass]?.btnGlow || 'rgba(255, 255, 255,0.2)'}`,
                       transition: 'filter 0.2s'
                     }}
                   >

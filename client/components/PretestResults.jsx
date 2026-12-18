@@ -11,7 +11,7 @@ const CyberCorner = ({ color = '#00f0ff', size = 8 }) => (
   </>
 );
 
-const TargetIcon = ({ color = '#22c55e', size = 14 }) => (
+const TargetIcon = ({ color = '#00f0ff', size = 14 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ verticalAlign: 'middle', flexShrink: 0 }}>
     <circle cx="12" cy="12" r="10" />
     <circle cx="12" cy="12" r="6" />
@@ -19,13 +19,13 @@ const TargetIcon = ({ color = '#22c55e', size = 14 }) => (
   </svg>
 );
 
-const LightbulbIcon = ({ color = '#38bdf8', size = 14 }) => (
+const LightbulbIcon = ({ color = '#00f0ff', size = 14 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ verticalAlign: 'middle', flexShrink: 0 }}>
     <path d="M9 18h6M10 22h4M12 2a6 6 0 00-6 6c0 2.2 1.8 4 3 5.5V15h6v-1.5c1.2-1.5 3-3.3 3-5.5a6 6 0 00-6-6z" />
   </svg>
 );
 
-const BoltIcon = ({ color = '#f43f5e', size = 14 }) => (
+const BoltIcon = ({ color = '#00f0ff', size = 14 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ verticalAlign: 'middle', flexShrink: 0 }}>
     <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
   </svg>
@@ -37,7 +37,7 @@ const BrainIcon = ({ color = '#00f0ff', size = 14 }) => (
   </svg>
 );
 
-const ChartIcon = ({ color = '#38bdf8', size = 16 }) => (
+const ChartIcon = ({ color = '#00f0ff', size = 16 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ verticalAlign: 'middle' }}>
     <line x1="18" y1="20" x2="18" y2="10" />
     <line x1="12" y1="20" x2="12" y2="4" />
@@ -133,7 +133,7 @@ const PretestResults = ({
         width: '100%',
         margin: '0 auto',
         boxSizing: 'border-box',
-        color: '#f8fafc',
+        color: '#ffffff',
         fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
       }}
     >
@@ -144,15 +144,15 @@ const PretestResults = ({
           fontWeight: '900',
           letterSpacing: '-0.02em',
           margin: '0 0 0.5rem 0',
-          background: 'linear-gradient(135deg, #ffffff 0%, #38bdf8 100%)',
+          background: 'linear-gradient(135deg, #ffffff 0%, #00f0ff 100%)',
           WebkitBackgroundClip: 'text',
           WebkitTextFillColor: 'transparent',
-          textShadow: '0 0 25px rgba(56, 189, 248, 0.25)'
+          textShadow: '0 0 25px rgba(0, 240, 255, 0.25)'
         }}>
           Your Unique Cognitive Profile
         </h2>
         <p style={{ 
-          color: '#94a3b8', 
+          color: 'rgba(255, 255, 255, 0.72)', 
           fontSize: isMobile ? '0.85rem' : '0.98rem', 
           maxWidth: '680px', 
           margin: '0 auto', 
@@ -175,16 +175,16 @@ const PretestResults = ({
           
           {/* Card 1: Your Archetype */}
           <div style={{
-            background: 'rgba(10, 18, 36, 0.75)',
+            background: 'rgba(11, 15, 25, 0.75)',
             border: '1px solid rgba(0, 240, 255, 0.22)',
             borderRadius: '14px',
             padding: '1.15rem 1.25rem',
             position: 'relative',
-            boxShadow: '0 8px 24px rgba(0,0,0,0.5)'
+            boxShadow: '0 8px 24px rgba(0, 0, 0,0.5)'
           }}>
             <CyberCorner color="#00f0ff" size={8} />
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.4rem' }}>
-              <span style={{ fontSize: '0.72rem', fontWeight: '800', letterSpacing: '0.08em', color: '#94a3b8', textTransform: 'uppercase' }}>
+              <span style={{ fontSize: '0.72rem', fontWeight: '800', letterSpacing: '0.08em', color: 'rgba(255, 255, 255, 0.72)', textTransform: 'uppercase' }}>
                 YOUR ARCHETYPE:
               </span>
               <div style={{ 
@@ -203,7 +203,7 @@ const PretestResults = ({
             </div>
 
             <div style={{ fontSize: '1.55rem', fontWeight: '900', color: '#ffffff', marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              {archetypeTitle} <span style={{ fontSize: '1.1rem', color: '#38bdf8' }}>💡</span>
+              {archetypeTitle} <span style={{ fontSize: '1.1rem', color: '#00f0ff' }}>💡</span>
             </div>
 
             <div style={{
@@ -212,7 +212,7 @@ const PretestResults = ({
               borderRadius: '8px',
               padding: '0.65rem 0.85rem',
               fontSize: '0.82rem',
-              color: '#cbd5e1',
+              color: 'rgba(255, 255, 255, 0.72)',
               lineHeight: '1.45'
             }}>
               Your profile indicates a primary training opportunity in{' '}
@@ -222,12 +222,12 @@ const PretestResults = ({
 
           {/* Card 2: Diagnostic Breakdown */}
           <div style={{
-            background: 'rgba(10, 18, 36, 0.75)',
+            background: 'rgba(11, 15, 25, 0.75)',
             border: '1px solid rgba(0, 240, 255, 0.22)',
             borderRadius: '14px',
             padding: '1.15rem 1.25rem',
             position: 'relative',
-            boxShadow: '0 8px 24px rgba(0,0,0,0.5)',
+            boxShadow: '0 8px 24px rgba(0, 0, 0,0.5)',
             flex: 1,
             display: 'flex',
             flexDirection: 'column',
@@ -236,7 +236,7 @@ const PretestResults = ({
           }}>
             <CyberCorner color="#00f0ff" size={8} />
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '0.74rem', fontWeight: '800', letterSpacing: '0.08em', color: '#94a3b8', textTransform: 'uppercase' }}>
+              <span style={{ fontSize: '0.74rem', fontWeight: '800', letterSpacing: '0.08em', color: 'rgba(255, 255, 255, 0.72)', textTransform: 'uppercase' }}>
                 DIAGNOSTIC BREAKDOWN
               </span>
               <div style={{ display: 'flex', gap: '3px' }}>
@@ -248,18 +248,18 @@ const PretestResults = ({
 
             {/* Strengths Box */}
             <div style={{
-              background: 'rgba(16, 185, 129, 0.08)',
-              border: '1px solid rgba(34, 197, 94, 0.35)',
+              background: 'rgba(0, 240, 255, 0.08)',
+              border: '1px solid rgba(0, 240, 255, 0.35)',
               borderRadius: '8px',
               padding: '0.65rem 0.85rem'
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem' }}>
-                <span style={{ color: '#4ade80', fontSize: '0.82rem', fontWeight: '800', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <span style={{ color: '#00f0ff', fontSize: '0.82rem', fontWeight: '800', display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <span>💪</span> Skill Strengths
                 </span>
-                <span style={{ fontSize: '0.65rem', color: '#4ade80', fontFamily: 'monospace' }}>« »</span>
+                <span style={{ fontSize: '0.65rem', color: '#00f0ff', fontFamily: 'monospace' }}>« »</span>
               </div>
-              <div style={{ fontSize: '0.78rem', color: '#e2e8f0', lineHeight: '1.45' }}>
+              <div style={{ fontSize: '0.78rem', color: '#ffffff', lineHeight: '1.45' }}>
                 {topStrengths.map(([d]) => (
                   <div key={d} style={{ marginBottom: '2px' }}>{getStrengthAnnotation(d)}</div>
                 ))}
@@ -268,18 +268,18 @@ const PretestResults = ({
 
             {/* Growth Areas Box */}
             <div style={{
-              background: 'rgba(245, 158, 11, 0.08)',
-              border: '1px solid rgba(245, 158, 11, 0.35)',
+              background: 'rgba(0, 240, 255, 0.08)',
+              border: '1px solid rgba(0, 240, 255, 0.35)',
               borderRadius: '8px',
               padding: '0.65rem 0.85rem'
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem' }}>
-                <span style={{ color: '#fbbf24', fontSize: '0.82rem', fontWeight: '800', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <span style={{ color: '#00f0ff', fontSize: '0.82rem', fontWeight: '800', display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <span>🎯</span> Growth Areas
                 </span>
-                <span style={{ fontSize: '0.65rem', color: '#fbbf24', fontFamily: 'monospace' }}>» »</span>
+                <span style={{ fontSize: '0.65rem', color: '#00f0ff', fontFamily: 'monospace' }}>» »</span>
               </div>
-              <div style={{ fontSize: '0.78rem', color: '#e2e8f0', lineHeight: '1.45' }}>
+              <div style={{ fontSize: '0.78rem', color: '#ffffff', lineHeight: '1.45' }}>
                 {topGrowth.map(([d]) => (
                   <div key={d} style={{ marginBottom: '2px' }}>{getGrowthAnnotation(d)}</div>
                 ))}
@@ -292,7 +292,7 @@ const PretestResults = ({
 
         {/* ================= COLUMN 2: SKILL BREAKDOWN & RADAR HUD ================= */}
         <div style={{
-          background: 'radial-gradient(circle at 50% 20%, rgba(15, 23, 42, 0.95) 0%, rgba(6, 12, 26, 0.98) 100%)',
+          background: 'radial-gradient(circle at 50% 20%, rgba(11, 15, 25, 0.95) 0%, rgba(11, 15, 25, 0.98) 100%)',
           border: '1px solid rgba(0, 240, 255, 0.28)',
           borderRadius: '16px',
           padding: '1.15rem 1.35rem',
@@ -331,7 +331,7 @@ const PretestResults = ({
             position: 'relative',
             width: '100%',
             height: '315px',
-            background: 'rgba(3, 7, 18, 0.75)',
+            background: 'rgba(11, 15, 25, 0.75)',
             borderRadius: '12px',
             border: '1px solid rgba(0, 240, 255, 0.2)',
             display: 'flex',
@@ -353,8 +353,8 @@ const PretestResults = ({
               <defs>
                 <radialGradient id="radarFillGrad" cx="50%" cy="50%" r="50%">
                   <stop offset="0%" stopColor="rgba(0, 240, 255, 0.55)" />
-                  <stop offset="60%" stopColor="rgba(56, 189, 248, 0.3)" />
-                  <stop offset="100%" stopColor="rgba(34, 197, 94, 0.15)" />
+                  <stop offset="60%" stopColor="rgba(0, 240, 255, 0.3)" />
+                  <stop offset="100%" stopColor="rgba(0, 240, 255, 0.15)" />
                 </radialGradient>
                 <filter id="neonRadarGlow" x="-20%" y="-20%" width="140%" height="140%">
                   <feGaussianBlur stdDeviation="3" result="blur" />
@@ -364,7 +364,7 @@ const PretestResults = ({
                   </feMerge>
                 </filter>
                 <filter id="badgeShadow" x="-20%" y="-20%" width="140%" height="140%">
-                  <feDropShadow dx="0" dy="1" stdDeviation="2" floodColor="#000000" floodOpacity="0.85" />
+                  <feDropShadow dx="0" dy="1" stdDeviation="2" floodColor="#0b0f19" floodOpacity="0.85" />
                 </filter>
               </defs>
 
@@ -386,9 +386,9 @@ const PretestResults = ({
                     strokeDasharray={frac < 1.0 ? "3 3" : "none"} 
                   />
                   <text 
-                    x={cx + 5} 
-                    y={cy - R * frac + 3} 
-                    fill={frac === 1.0 ? "rgba(0, 240, 255, 0.95)" : "rgba(148, 163, 184, 0.8)"} 
+                    x={cx + R * frac * 0.707 + 4} 
+                    y={cy - R * frac * 0.707 - 2} 
+                    fill={frac === 1.0 ? "rgba(0, 240, 255, 0.85)" : "rgba(255, 255, 255, 0.55)"} 
                     fontSize="9" 
                     fontWeight="700" 
                     fontFamily="monospace"
@@ -403,20 +403,20 @@ const PretestResults = ({
               <line x1={cx} y1={cy - R - 20} x2={cx} y2={cy + R + 20} stroke="rgba(0, 240, 255, 0.35)" strokeWidth="1.2" />
 
               {/* Axis Labels (Two-line stacked side labels to ensure perfect fit without edge clipping) */}
-              <text x={cx} y={cy - R - 14} textAnchor="middle" fill="#22c55e" fontSize="13" fontWeight="900" letterSpacing="0.04em" filter="url(#badgeShadow)">
+              <text x={cx} y={cy - R - 14} textAnchor="middle" fill="#00f0ff" fontSize="13" fontWeight="900" letterSpacing="0.04em" filter="url(#badgeShadow)">
                 Executive Strategy
               </text>
 
               <g filter="url(#badgeShadow)">
-                <text x={cx + R + 14} y={cy - 6} textAnchor="start" fill="#38bdf8" fontSize="12" fontWeight="900" letterSpacing="0.03em">
+                <text x={cx + R + 14} y={cy - 6} textAnchor="start" fill="#00f0ff" fontSize="12" fontWeight="900" letterSpacing="0.03em">
                   Logical
                 </text>
-                <text x={cx + R + 14} y={cy + 10} textAnchor="start" fill="#38bdf8" fontSize="12" fontWeight="900" letterSpacing="0.03em">
+                <text x={cx + R + 14} y={cy + 10} textAnchor="start" fill="#00f0ff" fontSize="12" fontWeight="900" letterSpacing="0.03em">
                   Reasoning
                 </text>
               </g>
 
-              <text x={cx} y={cy + R + 26} textAnchor="middle" fill="#f43f5e" fontSize="13" fontWeight="900" letterSpacing="0.04em" filter="url(#badgeShadow)">
+              <text x={cx} y={cy + R + 26} textAnchor="middle" fill="#00f0ff" fontSize="13" fontWeight="900" letterSpacing="0.04em" filter="url(#badgeShadow)">
                 Reflexes & Focus
               </text>
 
@@ -439,22 +439,22 @@ const PretestResults = ({
               />
 
               {/* Colored Vertex Dots with Glow */}
-              <circle cx={pt_top.x} cy={pt_top.y} r="5.5" fill="#22c55e" stroke="#ffffff" strokeWidth="2" filter="url(#badgeShadow)" />
-              <circle cx={pt_right.x} cy={pt_right.y} r="5.5" fill="#38bdf8" stroke="#ffffff" strokeWidth="2" filter="url(#badgeShadow)" />
-              <circle cx={pt_bottom.x} cy={pt_bottom.y} r="5.5" fill="#f43f5e" stroke="#ffffff" strokeWidth="2" filter="url(#badgeShadow)" />
+              <circle cx={pt_top.x} cy={pt_top.y} r="5.5" fill="#00f0ff" stroke="#ffffff" strokeWidth="2" filter="url(#badgeShadow)" />
+              <circle cx={pt_right.x} cy={pt_right.y} r="5.5" fill="#00f0ff" stroke="#ffffff" strokeWidth="2" filter="url(#badgeShadow)" />
+              <circle cx={pt_bottom.x} cy={pt_bottom.y} r="5.5" fill="#00f0ff" stroke="#ffffff" strokeWidth="2" filter="url(#badgeShadow)" />
               <circle cx={pt_left.x} cy={pt_left.y} r="5.5" fill="#00f0ff" stroke="#ffffff" strokeWidth="2" filter="url(#badgeShadow)" />
 
               {/* Real Score Badges Cleanly Positioned on/above Vertices */}
-              <text x={pt_top.x} y={pt_top.y - 10} textAnchor="middle" fill="#4ade80" fontSize="12" fontWeight="900" filter="url(#badgeShadow)">
+              <text x={pt_top.x} y={pt_top.y - 10} textAnchor="middle" fill="#00f0ff" fontSize="12" fontWeight="900" filter="url(#badgeShadow)">
                 {Math.round(scores.executive_strategy)}%
               </text>
-              <text x={pt_right.x} y={pt_right.y - 10} textAnchor="middle" fill="#38bdf8" fontSize="12" fontWeight="900" filter="url(#badgeShadow)">
+              <text x={pt_right.x} y={pt_right.y - 10} textAnchor="middle" fill="#00f0ff" fontSize="12" fontWeight="900" filter="url(#badgeShadow)">
                 {Math.round(scores.logical_mathematical)}%
               </text>
-              <text x={pt_bottom.x} y={pt_bottom.y + 18} textAnchor="middle" fill="#fb7185" fontSize="12" fontWeight="900" filter="url(#badgeShadow)">
+              <text x={pt_bottom.x} y={pt_bottom.y + 18} textAnchor="middle" fill="#00f0ff" fontSize="12" fontWeight="900" filter="url(#badgeShadow)">
                 {Math.round(scores.reflexes_and_focus)}%
               </text>
-              <text x={pt_left.x} y={pt_left.y - 10} textAnchor="middle" fill="#22d3ee" fontSize="12" fontWeight="900" filter="url(#badgeShadow)">
+              <text x={pt_left.x} y={pt_left.y - 10} textAnchor="middle" fill="#00f0ff" fontSize="12" fontWeight="900" filter="url(#badgeShadow)">
                 {Math.round(scores.spatial_visual_memory)}%
               </text>
             </svg>
@@ -467,107 +467,54 @@ const PretestResults = ({
             gap: '0.6rem',
             marginTop: '0.75rem'
           }}>
-            {/* Top-Left: Executive Strategy */}
-            <div style={{
-              background: 'rgba(8, 14, 28, 0.75)',
-              border: '1px solid rgba(34, 197, 94, 0.4)',
-              borderRadius: '8px',
-              padding: '0.55rem 0.75rem',
-              boxShadow: '0 0 10px rgba(34, 197, 94, 0.08)'
-            }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                <span style={{ fontSize: '0.76rem', fontWeight: '800', color: '#e2e8f0', display: 'flex', alignItems: 'center', gap: '5px' }}>
-                  <TargetIcon color="#22c55e" size={13} /> Executive Strategy
-                </span>
-                <span style={{ 
-                  fontSize: '0.58rem', 
-                  fontWeight: '900', 
-                  background: 'rgba(34, 197, 94, 0.18)', 
-                  color: '#22c55e', 
-                  border: '1px solid rgba(34, 197, 94, 0.5)', 
-                  padding: '1px 5px', 
-                  borderRadius: '4px',
-                  letterSpacing: '0.04em'
+            {[
+              { id: 'executive_strategy', label: 'Executive Strategy', Icon: TargetIcon, score: scores.executive_strategy },
+              { id: 'logical_mathematical', label: 'Logical Reasoning', Icon: LightbulbIcon, score: scores.logical_mathematical },
+              { id: 'reflexes_and_focus', label: 'Reflexes & Focus', Icon: BoltIcon, score: scores.reflexes_and_focus },
+              { id: 'spatial_visual_memory', label: 'Memory & Recall', Icon: BrainIcon, score: scores.spatial_visual_memory },
+            ].map(({ id, label, Icon, score }) => {
+              const isWeakest = weakestDomain === id;
+              const rounded = Math.round(score);
+              return (
+                <div key={id} style={{
+                  background: 'rgba(11, 15, 25, 0.92)',
+                  border: isWeakest ? '1.5px solid #00f0ff' : '1px solid rgba(0, 240, 255, 0.35)',
+                  borderRadius: '8px',
+                  padding: '0.55rem 0.75rem',
+                  boxShadow: isWeakest ? '0 0 12px rgba(0, 240, 255, 0.16)' : 'none'
                 }}>
-                  TARGET FOCUS
-                </span>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <div style={{ flex: 1, height: '7px', background: 'rgba(0,0,0,0.5)', borderRadius: '4px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.06)' }}>
-                  <div style={{ width: `${scores.executive_strategy}%`, height: '100%', background: 'linear-gradient(90deg, #10b981, #22c55e)', boxShadow: '0 0 8px rgba(34, 197, 94, 0.5)' }} />
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px', gap: '6px' }}>
+                    <span style={{ fontSize: '0.76rem', fontWeight: '800', color: '#ffffff', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                      <Icon color="#00f0ff" size={13} /> {label}
+                    </span>
+                    {isWeakest ? (
+                      <span style={{
+                        fontSize: '0.58rem',
+                        fontWeight: '900',
+                        background: '#00f0ff',
+                        color: '#0b0f19',
+                        padding: '2px 6px',
+                        borderRadius: '4px',
+                        letterSpacing: '0.04em',
+                        whiteSpace: 'nowrap'
+                      }}>
+                        TARGET FOCUS
+                      </span>
+                    ) : (
+                      <span style={{ fontSize: '0.72rem', fontWeight: '700', color: 'rgba(255, 255, 255, 0.72)', whiteSpace: 'nowrap' }}>
+                        — {rounded}/100
+                      </span>
+                    )}
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <div style={{ flex: 1, height: '7px', background: 'rgba(255, 255, 255, 0.08)', borderRadius: '4px', overflow: 'hidden', border: '1px solid rgba(0, 240, 255, 0.2)' }}>
+                      <div style={{ width: `${score}%`, height: '100%', background: '#00f0ff', boxShadow: '0 0 8px rgba(0, 240, 255, 0.5)' }} />
+                    </div>
+                    <span style={{ fontSize: '0.74rem', fontWeight: '800', color: '#00f0ff' }}>{rounded}%</span>
+                  </div>
                 </div>
-                <span style={{ fontSize: '0.74rem', fontWeight: '800', color: '#22c55e' }}>{Math.round(scores.executive_strategy)}%</span>
-              </div>
-            </div>
-
-            {/* Top-Right: Logical Reasoning */}
-            <div style={{
-              background: 'rgba(8, 14, 28, 0.75)',
-              border: '1px solid rgba(56, 189, 248, 0.35)',
-              borderRadius: '8px',
-              padding: '0.55rem 0.75rem'
-            }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                <span style={{ fontSize: '0.76rem', fontWeight: '800', color: '#e2e8f0', display: 'flex', alignItems: 'center', gap: '5px' }}>
-                  <LightbulbIcon color="#38bdf8" size={13} /> Logical Reasoning
-                </span>
-                <span style={{ fontSize: '0.72rem', fontWeight: '700', color: '#94a3b8' }}>
-                  — {Math.round(scores.logical_mathematical)}/100
-                </span>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <div style={{ flex: 1, height: '7px', background: 'rgba(0,0,0,0.5)', borderRadius: '4px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.06)' }}>
-                  <div style={{ width: `${scores.logical_mathematical}%`, height: '100%', background: 'linear-gradient(90deg, #0284c7, #38bdf8)', boxShadow: '0 0 8px rgba(56, 189, 248, 0.4)' }} />
-                </div>
-                <span style={{ fontSize: '0.74rem', fontWeight: '800', color: '#38bdf8' }}>{Math.round(scores.logical_mathematical)}%</span>
-              </div>
-            </div>
-
-            {/* Bottom-Left: Reflexes & Focus */}
-            <div style={{
-              background: 'rgba(8, 14, 28, 0.75)',
-              border: '1px solid rgba(244, 63, 94, 0.35)',
-              borderRadius: '8px',
-              padding: '0.55rem 0.75rem'
-            }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                <span style={{ fontSize: '0.76rem', fontWeight: '800', color: '#e2e8f0', display: 'flex', alignItems: 'center', gap: '5px' }}>
-                  <BoltIcon color="#f43f5e" size={13} /> Reflexes & Focus
-                </span>
-                <span style={{ fontSize: '0.72rem', fontWeight: '700', color: '#94a3b8' }}>
-                  — {Math.round(scores.reflexes_and_focus)}/100
-                </span>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <div style={{ flex: 1, height: '7px', background: 'rgba(0,0,0,0.5)', borderRadius: '4px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.06)' }}>
-                  <div style={{ width: `${scores.reflexes_and_focus}%`, height: '100%', background: 'linear-gradient(90deg, #e11d48, #f43f5e)', boxShadow: '0 0 8px rgba(244, 63, 94, 0.4)' }} />
-                </div>
-                <span style={{ fontSize: '0.74rem', fontWeight: '800', color: '#f43f5e' }}>{Math.round(scores.reflexes_and_focus)}%</span>
-              </div>
-            </div>
-
-            {/* Bottom-Right: Memory & Recall */}
-            <div style={{
-              background: 'rgba(8, 14, 28, 0.75)',
-              border: '1px solid rgba(0, 240, 255, 0.35)',
-              borderRadius: '8px',
-              padding: '0.55rem 0.75rem'
-            }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                <span style={{ fontSize: '0.76rem', fontWeight: '800', color: '#e2e8f0', display: 'flex', alignItems: 'center', gap: '5px' }}>
-                  <BrainIcon color="#00f0ff" size={13} /> Memory & Recall
-                </span>
-                <span style={{ fontSize: '0.72rem', fontWeight: '700', color: '#94a3b8' }}>
-                  — {Math.round(scores.spatial_visual_memory)}/100
-                </span>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <div style={{ flex: 1, height: '7px', background: 'rgba(0,0,0,0.5)', borderRadius: '4px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.06)' }}>
-                  <div style={{ width: `${scores.spatial_visual_memory}%`, height: '100%', background: 'linear-gradient(90deg, #0891b2, #00f0ff)', boxShadow: '0 0 8px rgba(0, 240, 255, 0.4)' }} />
-                </div>
-                <span style={{ fontSize: '0.74rem', fontWeight: '800', color: '#00f0ff' }}>{Math.round(scores.spatial_visual_memory)}%</span>
-              </div>
-            </div>
+              );
+            })}
           </div>
         </div>
 
@@ -580,12 +527,12 @@ const PretestResults = ({
         }}>
           {/* Main Training Plan Card */}
           <div style={{
-            background: 'rgba(10, 18, 36, 0.75)',
+            background: 'rgba(11, 15, 25, 0.75)',
             border: '1px solid rgba(0, 240, 255, 0.22)',
             borderRadius: '14px',
             padding: '1.15rem 1.25rem',
             position: 'relative',
-            boxShadow: '0 8px 24px rgba(0,0,0,0.5)',
+            boxShadow: '0 8px 24px rgba(0, 0, 0,0.5)',
             flex: 1,
             display: 'flex',
             flexDirection: 'column',
@@ -598,7 +545,7 @@ const PretestResults = ({
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <span style={{ fontSize: '14px' }}>⚙️</span>
-                <span style={{ fontSize: '0.74rem', fontWeight: '900', letterSpacing: '0.06em', color: '#e2e8f0', textTransform: 'uppercase' }}>
+                <span style={{ fontSize: '0.74rem', fontWeight: '900', letterSpacing: '0.06em', color: '#ffffff', textTransform: 'uppercase' }}>
                   PERSONALIZED TRAINING PLAN
                 </span>
               </div>
@@ -606,12 +553,12 @@ const PretestResults = ({
                 width: '26px', 
                 height: '26px', 
                 borderRadius: '6px', 
-                background: 'rgba(168, 85, 247, 0.15)', 
-                border: '1px solid rgba(168, 85, 247, 0.4)',
+                background: 'rgba(0, 240, 255, 0.15)', 
+                border: '1px solid rgba(0, 240, 255, 0.4)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                boxShadow: '0 0 10px rgba(168, 85, 247, 0.2)'
+                boxShadow: '0 0 10px rgba(0, 240, 255, 0.2)'
               }}>
                 <span style={{ fontSize: '13px' }}>🧠</span>
               </div>
@@ -619,19 +566,19 @@ const PretestResults = ({
 
             {/* Plan Recommendation Body */}
             <div style={{
-              background: 'rgba(2, 6, 23, 0.6)',
+              background: 'rgba(11, 15, 25, 0.6)',
               border: '1px solid rgba(0, 240, 255, 0.14)',
               borderRadius: '10px',
               padding: '0.9rem',
               fontSize: '0.82rem',
-              color: '#cbd5e1',
+              color: 'rgba(255, 255, 255, 0.72)',
               lineHeight: '1.55'
             }}>
               <p style={{ margin: '0 0 0.5rem 0' }}>
                 Based on your profile, the best way to level up your brain is to practice{' '}
                 <strong style={{ color: weakestTheme.color }}>{weakestTheme.name}</strong>.
               </p>
-              <p style={{ margin: 0, color: '#94a3b8' }}>
+              <p style={{ margin: 0, color: 'rgba(255, 255, 255, 0.72)' }}>
                 We recommend starting with the{' '}
                 <strong style={{ color: '#00f0ff' }}>{friendlyGameName}</strong> exercise to build those neural pathways!
               </p>
@@ -642,8 +589,8 @@ const PretestResults = ({
               <button
                 onClick={onStartPrescribedGame}
                 style={{
-                  background: 'linear-gradient(135deg, #10b981 0%, #06b6d4 100%)',
-                  color: '#021814',
+                  background: 'linear-gradient(135deg, #00f0ff 0%, #00f0ff 100%)',
+                  color: '#0b0f19',
                   border: 'none',
                   borderRadius: '10px',
                   padding: '0.85rem 1rem',
@@ -655,17 +602,17 @@ const PretestResults = ({
                   alignItems: 'center',
                   justifyContent: 'center',
                   gap: '8px',
-                  boxShadow: '0 0 20px rgba(16, 185, 129, 0.4)',
+                  boxShadow: '0 0 20px rgba(0, 240, 255, 0.4)',
                   transition: 'all 0.2s ease',
                   textTransform: 'uppercase'
                 }}
                 onMouseOver={(e) => {
                   e.currentTarget.style.transform = 'translateY(-2px)';
-                  e.currentTarget.style.boxShadow = '0 0 28px rgba(16, 185, 129, 0.65)';
+                  e.currentTarget.style.boxShadow = '0 0 28px rgba(0, 240, 255, 0.65)';
                 }}
                 onMouseOut={(e) => {
                   e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.boxShadow = '0 0 20px rgba(16, 185, 129, 0.4)';
+                  e.currentTarget.style.boxShadow = '0 0 20px rgba(0, 240, 255, 0.4)';
                 }}
               >
                 START {friendlyGameName.toUpperCase()} TRAINING
@@ -675,9 +622,9 @@ const PretestResults = ({
                 <button
                   onClick={onProceedToDashboard}
                   style={{
-                    background: 'rgba(15, 23, 42, 0.8)',
-                    color: '#e2e8f0',
-                    border: '1px solid rgba(56, 189, 248, 0.35)',
+                    background: 'rgba(11, 15, 25, 0.8)',
+                    color: '#ffffff',
+                    border: '1px solid rgba(0, 240, 255, 0.35)',
                     borderRadius: '10px',
                     padding: '0.75rem 1rem',
                     fontWeight: '700',
@@ -696,9 +643,9 @@ const PretestResults = ({
                     e.currentTarget.style.background = 'rgba(0, 240, 255, 0.08)';
                   }}
                   onMouseOut={(e) => {
-                    e.currentTarget.style.borderColor = 'rgba(56, 189, 248, 0.35)';
-                    e.currentTarget.style.color = '#e2e8f0';
-                    e.currentTarget.style.background = 'rgba(15, 23, 42, 0.8)';
+                    e.currentTarget.style.borderColor = 'rgba(0, 240, 255, 0.35)';
+                    e.currentTarget.style.color = '#ffffff';
+                    e.currentTarget.style.background = 'rgba(11, 15, 25, 0.8)';
                   }}
                 >
                   Proceed to Dashboard &rarr;

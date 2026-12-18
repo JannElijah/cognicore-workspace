@@ -1,7 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { DOMAIN_INFO, DOMAINS_LIST, DOMAIN_THEMES } from '../utils/constants.jsx';
-import useCogniStore from '../store/useCogniStore';
-import { API_BASE } from '../utils/apiClient.js';
 import { getCustomPrescribedGame, setCustomPrescribedGame } from '../utils/authSession.js';
 
 // Cyber Corner Brackets
@@ -127,28 +125,8 @@ const CyberDashboard = ({
   isMobile,
   audioEngine
 }) => {
-  const { token, fetchInventory } = useCogniStore();
-
   // Active Category Filter Tab
   const [activeTab, setActiveTab] = useState(weakestDomain || 'executive_strategy');
-
-  // Scientific Validity Modal State
-  const [validityModalGame, setValidityModalGame] = useState(null);
-
-  // Quests State
-  const [quests, setQuests] = useState([]);
-  const [questsLoading, setQuestsLoading] = useState(true);
-
-  // Keyboard listener for Escape to close validity modal
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        setValidityModalGame(null);
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
 
   // Sync tab with weakest domain initially
   useEffect(() => {
@@ -156,61 +134,6 @@ const CyberDashboard = ({
       setActiveTab(weakestDomain);
     }
   }, [weakestDomain]);
-
-  // Fetch Daily Quests
-  useEffect(() => {
-    const fetchQuests = async () => {
-      try {
-        const res = await fetch(`${API_BASE}/api/quests`, {
-          headers: { 'Authorization': `Bearer ${token}` }
-        });
-        if (res.ok) {
-          const data = await res.json();
-          if (data.status === 'success' && data.quests?.length > 0) {
-            setQuests(data.quests);
-          } else {
-            setQuests([
-              { id: 'q1', task_description: 'Play 3 Training Games', current_amount: 0, target_amount: 3, reward_coins: 50, is_completed: 0 },
-              { id: 'q2', task_description: 'Achieve 80% Accuracy', current_amount: 0, target_amount: 1, reward_coins: 75, is_completed: 0 },
-              { id: 'q3', task_description: 'Reaction time < 800ms', current_amount: 0, target_amount: 1, reward_coins: 60, is_completed: 0 }
-            ]);
-          }
-        } else {
-          setQuests([
-            { id: 'q1', task_description: 'Play 3 Training Games', current_amount: 0, target_amount: 3, reward_coins: 50, is_completed: 0 },
-            { id: 'q2', task_description: 'Achieve 80% Accuracy', current_amount: 0, target_amount: 1, reward_coins: 75, is_completed: 0 },
-            { id: 'q3', task_description: 'Reaction time < 800ms', current_amount: 0, target_amount: 1, reward_coins: 60, is_completed: 0 }
-          ]);
-        }
-      } catch (err) {
-        setQuests([
-          { id: 'q1', task_description: 'Play 3 Training Games', current_amount: 0, target_amount: 3, reward_coins: 50, is_completed: 0 },
-          { id: 'q2', task_description: 'Achieve 80% Accuracy', current_amount: 0, target_amount: 1, reward_coins: 75, is_completed: 0 },
-          { id: 'q3', task_description: 'Reaction time < 800ms', current_amount: 0, target_amount: 1, reward_coins: 60, is_completed: 0 }
-        ]);
-      } finally {
-        setQuestsLoading(false);
-      }
-    };
-
-    fetchQuests();
-  }, [token]);
-
-  const handleClaimQuest = async (questId) => {
-    try {
-      audioEngine?.playClick();
-      setQuests(prev => prev.map(q => q.id === questId ? { ...q, is_completed: 1 } : q));
-      const res = await fetch(`${API_BASE}/api/quests/claim/${questId}`, {
-        method: 'POST',
-        headers: { 'Authorization': `Bearer ${token}` }
-      });
-      if (res.ok) {
-        fetchInventory?.();
-      }
-    } catch (e) {
-      console.error(e);
-    }
-  };
 
   // User-controllable Prescribed Game State
   const [currentPrescribedGame, setCurrentPrescribedGame] = useState(() => {
@@ -276,31 +199,31 @@ const CyberDashboard = ({
       width: '100%',
       margin: '0 auto',
       boxSizing: 'border-box',
-      color: '#f8fafc',
+      color: '#ffffff',
       fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
     }}>
 
       {/* Post-Test Notice Banner (When Training is Completed) */}
       {hasPlayedPrescribed && (
         <div style={{
-          background: 'linear-gradient(90deg, rgba(16, 185, 129, 0.2) 0%, rgba(6, 182, 212, 0.2) 100%)',
-          border: '1px solid rgba(16, 185, 129, 0.6)',
+          background: 'linear-gradient(90deg, rgba(0, 240, 255, 0.2) 0%, rgba(0, 240, 255, 0.2) 100%)',
+          border: '1px solid rgba(0, 240, 255, 0.6)',
           borderRadius: '12px',
           padding: '0.85rem 1.25rem',
           marginBottom: '1.25rem',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          boxShadow: '0 0 20px rgba(16, 185, 129, 0.25)',
+          boxShadow: '0 0 20px rgba(0, 240, 255, 0.25)',
           animation: 'fadeIn 0.3s ease-out'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <span style={{ fontSize: '1.4rem' }}>🏆</span>
             <div>
-              <div style={{ fontWeight: '800', color: '#4ade80', fontSize: '0.95rem' }}>
+              <div style={{ fontWeight: '800', color: '#00f0ff', fontSize: '0.95rem' }}>
                 Prescribed Training Completed!
               </div>
-              <div style={{ fontSize: '0.8rem', color: '#cbd5e1' }}>
+              <div style={{ fontSize: '0.8rem', color: 'rgba(255, 255, 255, 0.72)' }}>
                 Your cognitive post-test evaluation is now unlocked. Take the assessment to measure skill deltas.
               </div>
             </div>
@@ -308,8 +231,8 @@ const CyberDashboard = ({
           <button
             onClick={onStartPostTest}
             style={{
-              background: 'linear-gradient(135deg, #10b981 0%, #06b6d4 100%)',
-              color: '#021814',
+              background: 'linear-gradient(135deg, #00f0ff 0%, #00f0ff 100%)',
+              color: '#0b0f19',
               border: 'none',
               padding: '0.65rem 1.25rem',
               borderRadius: '8px',
@@ -317,7 +240,7 @@ const CyberDashboard = ({
               fontSize: '0.85rem',
               cursor: 'pointer',
               letterSpacing: '0.04em',
-              boxShadow: '0 0 15px rgba(16, 185, 129, 0.4)'
+              boxShadow: '0 0 15px rgba(0, 240, 255, 0.4)'
             }}
           >
             Take Post-Test Questionnaire &rarr;
@@ -339,7 +262,7 @@ const CyberDashboard = ({
 
           {/* Card 1: Your Archetype & Cognitive Radar HUD */}
           <div style={{
-            background: 'radial-gradient(circle at 50% 10%, rgba(15, 23, 42, 0.95) 0%, rgba(6, 12, 26, 0.98) 100%)',
+            background: 'radial-gradient(circle at 50% 10%, rgba(11, 15, 25, 0.95) 0%, rgba(11, 15, 25, 0.98) 100%)',
             border: '1px solid rgba(0, 240, 255, 0.28)',
             borderRadius: '16px',
             padding: '1.15rem',
@@ -365,11 +288,11 @@ const CyberDashboard = ({
                 <span style={{ fontSize: '18px' }}>🧠</span>
               </div>
               <div>
-                <div style={{ fontSize: '0.68rem', fontWeight: '800', letterSpacing: '0.08em', color: '#94a3b8', textTransform: 'uppercase' }}>
+                <div style={{ fontSize: '0.68rem', fontWeight: '800', letterSpacing: '0.08em', color: 'rgba(255, 255, 255, 0.72)', textTransform: 'uppercase' }}>
                   YOUR ARCHETYPE:
                 </div>
                 <div style={{ fontSize: '1.28rem', fontWeight: '900', color: '#ffffff', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  {archetypeTitle} <span style={{ fontSize: '1rem', color: '#38bdf8' }}>💡</span>
+                  {archetypeTitle} <span style={{ fontSize: '1rem', color: '#00f0ff' }}>💡</span>
                 </div>
               </div>
             </div>
@@ -379,7 +302,7 @@ const CyberDashboard = ({
               position: 'relative',
               width: '100%',
               height: '225px',
-              background: 'rgba(3, 7, 18, 0.7)',
+              background: 'rgba(11, 15, 25, 0.7)',
               borderRadius: '10px',
               border: '1px solid rgba(0, 240, 255, 0.14)',
               display: 'flex',
@@ -400,8 +323,8 @@ const CyberDashboard = ({
                 <defs>
                   <radialGradient id="dashRadarGrad" cx="50%" cy="50%" r="50%">
                     <stop offset="0%" stopColor="rgba(0, 240, 255, 0.5)" />
-                    <stop offset="60%" stopColor="rgba(56, 189, 248, 0.25)" />
-                    <stop offset="100%" stopColor="rgba(34, 197, 94, 0.12)" />
+                    <stop offset="60%" stopColor="rgba(0, 240, 255, 0.25)" />
+                    <stop offset="100%" stopColor="rgba(0, 240, 255, 0.12)" />
                   </radialGradient>
                   <filter id="dashNeonGlow" x="-20%" y="-20%" width="140%" height="140%">
                     <feGaussianBlur stdDeviation="2.5" result="blur" />
@@ -435,21 +358,21 @@ const CyberDashboard = ({
                   Spatial-Visual Memory
                 </text>
 
-                <text x={rcx + rR + 8} y={rcy - 4} textAnchor="start" fill="#38bdf8" fontSize="9" fontWeight="800" letterSpacing="0.02em">
+                <text x={rcx + rR + 8} y={rcy - 4} textAnchor="start" fill="#00f0ff" fontSize="9" fontWeight="800" letterSpacing="0.02em">
                   Logical
                 </text>
-                <text x={rcx + rR + 8} y={rcy + 8} textAnchor="start" fill="#38bdf8" fontSize="9" fontWeight="800" letterSpacing="0.02em">
+                <text x={rcx + rR + 8} y={rcy + 8} textAnchor="start" fill="#00f0ff" fontSize="9" fontWeight="800" letterSpacing="0.02em">
                   Reasoning
                 </text>
 
-                <text x={rcx} y={rcy + rR + 16} textAnchor="middle" fill="#22c55e" fontSize="9.5" fontWeight="800" letterSpacing="0.03em">
+                <text x={rcx} y={rcy + rR + 16} textAnchor="middle" fill="#00f0ff" fontSize="9.5" fontWeight="800" letterSpacing="0.03em">
                   Executive Strategy
                 </text>
 
-                <text x={rcx - rR - 8} y={rcy - 4} textAnchor="end" fill="#f43f5e" fontSize="9" fontWeight="800" letterSpacing="0.02em">
+                <text x={rcx - rR - 8} y={rcy - 4} textAnchor="end" fill="#00f0ff" fontSize="9" fontWeight="800" letterSpacing="0.02em">
                   Reflexes
                 </text>
-                <text x={rcx - rR - 8} y={rcy + 8} textAnchor="end" fill="#f43f5e" fontSize="9" fontWeight="800" letterSpacing="0.02em">
+                <text x={rcx - rR - 8} y={rcy + 8} textAnchor="end" fill="#00f0ff" fontSize="9" fontWeight="800" letterSpacing="0.02em">
                   & Focus
                 </text>
 
@@ -464,9 +387,9 @@ const CyberDashboard = ({
 
                 {/* Vertex Dots */}
                 <circle cx={r_top.x} cy={r_top.y} r="4" fill="#00f0ff" stroke="#ffffff" strokeWidth="1.5" />
-                <circle cx={r_right.x} cy={r_right.y} r="4" fill="#38bdf8" stroke="#ffffff" strokeWidth="1.5" />
-                <circle cx={r_bottom.x} cy={r_bottom.y} r="4" fill="#22c55e" stroke="#ffffff" strokeWidth="1.5" />
-                <circle cx={r_left.x} cy={r_left.y} r="4" fill="#f43f5e" stroke="#ffffff" strokeWidth="1.5" />
+                <circle cx={r_right.x} cy={r_right.y} r="4" fill="#00f0ff" stroke="#ffffff" strokeWidth="1.5" />
+                <circle cx={r_bottom.x} cy={r_bottom.y} r="4" fill="#00f0ff" stroke="#ffffff" strokeWidth="1.5" />
+                <circle cx={r_left.x} cy={r_left.y} r="4" fill="#00f0ff" stroke="#ffffff" strokeWidth="1.5" />
               </svg>
             </div>
 
@@ -485,122 +408,33 @@ const CyberDashboard = ({
                 <div style={{ width: '6px', height: '3px', background: '#00f0ff', borderRadius: '1px' }} />
                 <div style={{ width: '6px', height: '3px', background: '#00f0ff', borderRadius: '1px' }} />
               </div>
-              <span style={{ color: '#94a3b8' }}>COGNITIVE STATUS:</span>
-              <span style={{ color: '#22c55e', fontWeight: '800' }}>ACTIVE</span>
+              <span style={{ color: 'rgba(255, 255, 255, 0.72)' }}>COGNITIVE STATUS:</span>
+              <span style={{ color: '#00f0ff', fontWeight: '800' }}>ACTIVE</span>
             </div>
           </div>
 
-          {/* Card 2: Daily Quests */}
-          <div style={{
-            background: 'rgba(10, 18, 36, 0.75)',
-            border: '1px solid rgba(0, 240, 255, 0.22)',
-            borderRadius: '16px',
-            padding: '1.15rem',
-            position: 'relative',
-            boxShadow: '0 8px 24px rgba(0, 0, 0, 0.5)'
-          }}>
-            <CyberCorner color="#00f0ff" size={8} />
-
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '0.9rem' }}>
-              <span style={{ fontSize: '15px' }}>📋</span>
-              <span style={{ fontSize: '0.86rem', fontWeight: '800', letterSpacing: '0.06em', color: '#ffffff', textTransform: 'uppercase' }}>
-                Daily Quests
-              </span>
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
-              {questsLoading ? (
-                <div style={{ color: '#94a3b8', fontSize: '0.8rem', padding: '1rem', textAlign: 'center' }}>
-                  Loading telemetry quests...
-                </div>
-              ) : (
-                quests.map(quest => {
-                  const progress = Math.min(quest.current_amount || 0, quest.target_amount || 1);
-                  const target = quest.target_amount || 1;
-                  const percent = Math.min(100, Math.floor((progress / target) * 100));
-                  const isCompleted = quest.is_completed === 1 || quest.is_completed === true;
-                  const canClaim = progress >= target && !isCompleted;
-
-                  return (
-                    <div key={quest.id} style={{
-                      background: 'rgba(3, 7, 18, 0.6)',
-                      border: '1px solid rgba(255, 255, 255, 0.07)',
-                      borderRadius: '10px',
-                      padding: '0.75rem 0.85rem'
-                    }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.45rem' }}>
-                        <span style={{ fontSize: '0.8rem', color: '#e2e8f0', fontWeight: '600' }}>
-                          {quest.task_description} <span style={{ color: '#94a3b8', fontSize: '0.74rem' }}>({progress}/{target})</span>
-                        </span>
-                        {canClaim ? (
-                          <button
-                            onClick={() => handleClaimQuest(quest.id)}
-                            style={{
-                              background: '#22c55e',
-                              color: '#021814',
-                              border: 'none',
-                              padding: '2px 8px',
-                              borderRadius: '4px',
-                              fontSize: '0.7rem',
-                              fontWeight: '800',
-                              cursor: 'pointer',
-                              boxShadow: '0 0 8px rgba(34, 197, 94, 0.4)'
-                            }}
-                          >
-                            Claim
-                          </button>
-                        ) : isCompleted ? (
-                          <span style={{ fontSize: '0.68rem', color: '#4ade80', fontWeight: '700' }}>✓ Claimed</span>
-                        ) : (
-                          <span style={{ fontSize: '0.68rem', color: '#64748b', fontWeight: '700' }}>Claim</span>
-                        )}
-                      </div>
-
-                      {/* Progress Bar */}
-                      <div style={{
-                        width: '100%',
-                        height: '6px',
-                        background: 'rgba(0, 0, 0, 0.5)',
-                        borderRadius: '3px',
-                        overflow: 'hidden',
-                        border: '1px solid rgba(255, 255, 255, 0.05)'
-                      }}>
-                        <div style={{
-                          width: `${percent}%`,
-                          height: '100%',
-                          background: percent >= 100 ? '#22c55e' : 'linear-gradient(90deg, #0284c7, #00f0ff)',
-                          transition: 'width 0.4s ease'
-                        }} />
-                      </div>
-                    </div>
-                  );
-                })
-              )}
-            </div>
           </div>
-
-        </div>
 
         {/* ================= RIGHT / MAIN COLUMN ================= */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', width: '100%', minWidth: 0 }}>
 
           {/* 1. DAILY PRESCRIBED WORKOUT (Top Banner) */}
           <div style={{
-            background: 'radial-gradient(circle at 70% 30%, rgba(24, 12, 38, 0.95) 0%, rgba(8, 10, 24, 0.98) 100%)',
-            border: '1.5px solid rgba(216, 70, 239, 0.55)',
+            background: 'radial-gradient(circle at 70% 30%, rgba(11, 15, 25, 0.95) 0%, rgba(11, 15, 25, 0.98) 100%)',
+            border: '1.5px solid rgba(0, 240, 255, 0.4)',
             borderRadius: '16px',
             padding: '1.25rem 1.45rem',
             position: 'relative',
-            boxShadow: '0 12px 35px rgba(0, 0, 0, 0.6), 0 0 25px rgba(216, 70, 239, 0.12)',
+            boxShadow: '0 12px 35px rgba(0, 0, 0, 0.6), 0 0 25px rgba(0, 240, 255, 0.12)',
             width: '100%',
             boxSizing: 'border-box'
           }}>
-            <CyberCorner color="#d946ef" size={10} />
+            <CyberCorner color="#00f0ff" size={10} />
 
             {/* Header */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '0.85rem' }}>
-              <span style={{ color: '#d946ef', fontSize: '13px' }}>♀</span>
-              <span style={{ fontSize: '0.78rem', fontWeight: '900', letterSpacing: '0.08em', color: '#e879f9', textTransform: 'uppercase' }}>
+              <span style={{ color: '#00f0ff', fontSize: '13px' }}>♀</span>
+              <span style={{ fontSize: '0.78rem', fontWeight: '900', letterSpacing: '0.08em', color: '#00f0ff', textTransform: 'uppercase' }}>
                 DAILY PRESCRIBED WORKOUT
               </span>
             </div>
@@ -611,12 +445,12 @@ const CyberDashboard = ({
                 width: '48px',
                 height: '48px',
                 borderRadius: '12px',
-                background: 'rgba(34, 197, 94, 0.15)',
-                border: '1.5px solid rgba(34, 197, 94, 0.45)',
+                background: 'rgba(0, 240, 255, 0.15)',
+                border: '1.5px solid rgba(0, 240, 255, 0.45)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                boxShadow: '0 0 15px rgba(34, 197, 94, 0.25)',
+                boxShadow: '0 0 15px rgba(0, 240, 255, 0.25)',
                 fontSize: '22px',
                 flexShrink: 0
               }}>
@@ -626,7 +460,7 @@ const CyberDashboard = ({
                 <h3 style={{ margin: '0 0 0.35rem 0', fontSize: '1.35rem', fontWeight: '900', color: '#ffffff' }}>
                   {prescribedGameObj.title}
                 </h3>
-                <p style={{ margin: 0, fontSize: '0.85rem', color: '#cbd5e1', lineHeight: '1.5' }}>
+                <p style={{ margin: 0, fontSize: '0.85rem', color: 'rgba(255, 255, 255, 0.72)', lineHeight: '1.5' }}>
                   {prescribedGameObj.objective}
                 </p>
               </div>
@@ -640,8 +474,8 @@ const CyberDashboard = ({
               }}
               style={{
                 width: '100%',
-                background: 'linear-gradient(90deg, #00f0ff 0%, #a855f7 50%, #ec4899 100%)',
-                color: '#021017',
+                background: 'linear-gradient(90deg, #00f0ff 0%, #00f0ff 50%, #00f0ff 100%)',
+                color: '#0b0f19',
                 border: 'none',
                 borderRadius: '12px',
                 padding: '0.85rem 1.25rem',
@@ -692,11 +526,11 @@ const CyberDashboard = ({
                     setActiveTab(tab.id);
                   }}
                   style={{
-                    background: isActive ? 'rgba(0, 240, 255, 0.14)' : 'rgba(15, 23, 42, 0.7)',
+                    background: isActive ? 'rgba(0, 240, 255, 0.14)' : 'rgba(11, 15, 25, 0.7)',
                     border: isActive ? '2px solid #00f0ff' : '1px solid rgba(255, 255, 255, 0.1)',
                     borderRadius: '12px',
                     padding: '0.7rem 0.5rem',
-                    color: isActive ? '#ffffff' : '#94a3b8',
+                    color: isActive ? '#ffffff' : 'rgba(255, 255, 255, 0.72)',
                     fontWeight: isActive ? '900' : '700',
                     fontSize: '0.88rem',
                     letterSpacing: '0.03em',
@@ -711,13 +545,13 @@ const CyberDashboard = ({
                   onMouseOver={(e) => {
                     if (!isActive) {
                       e.currentTarget.style.borderColor = 'rgba(0, 240, 255, 0.4)';
-                      e.currentTarget.style.color = '#e2e8f0';
+                      e.currentTarget.style.color = '#ffffff';
                     }
                   }}
                   onMouseOut={(e) => {
                     if (!isActive) {
                       e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.1)';
-                      e.currentTarget.style.color = '#94a3b8';
+                      e.currentTarget.style.color = 'rgba(255, 255, 255, 0.72)';
                     }
                   }}
                 >
@@ -743,18 +577,18 @@ const CyberDashboard = ({
                 <div
                   key={game.id}
                   style={{
-                    background: 'radial-gradient(circle at 80% 20%, rgba(15, 23, 42, 0.9) 0%, rgba(8, 12, 26, 0.95) 100%)',
-                    border: `1.5px solid ${isPrescribed ? '#22c55e' : theme.color + '55'}`,
+                    background: 'radial-gradient(circle at 80% 20%, rgba(11, 15, 25, 0.9) 0%, rgba(11, 15, 25, 0.95) 100%)',
+                    border: `1.5px solid ${isPrescribed ? '#00f0ff' : 'rgba(0, 240, 255, 0.35)'}`,
                     borderRadius: '14px',
                     padding: '1.15rem',
                     position: 'relative',
-                    boxShadow: isPrescribed ? '0 0 20px rgba(34, 197, 94, 0.2)' : '0 6px 20px rgba(0,0,0,0.4)',
+                    boxShadow: isPrescribed ? '0 0 20px rgba(0, 240, 255, 0.2)' : '0 6px 20px rgba(0, 0, 0,0.4)',
                     display: 'flex',
                     flexDirection: 'column',
                     gap: '0.85rem'
                   }}
                 >
-                  <CyberCorner color={isPrescribed ? '#22c55e' : theme.color} size={8} />
+                  <CyberCorner color={isPrescribed ? '#00f0ff' : theme.color} size={8} />
 
                   {/* Header Row: Icon + Title + Badge */}
                   <div>
@@ -764,8 +598,8 @@ const CyberDashboard = ({
                           width: '38px',
                           height: '38px',
                           borderRadius: '8px',
-                          background: `${theme.color}18`,
-                          border: `1px solid ${theme.color}45`,
+                          background: `rgba(0, 240, 255, 0.1)`,
+                          border: `1px solid rgba(0, 240, 255, 0.28)`,
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -783,9 +617,9 @@ const CyberDashboard = ({
                         <span style={{
                           fontSize: '0.62rem',
                           fontWeight: '800',
-                          background: 'rgba(34, 197, 94, 0.15)',
-                          color: '#4ade80',
-                          border: '1px solid rgba(34, 197, 94, 0.5)',
+                          background: 'rgba(0, 240, 255, 0.15)',
+                          color: '#00f0ff',
+                          border: '1px solid rgba(0, 240, 255, 0.5)',
                           padding: '2px 6px',
                           borderRadius: '4px',
                           letterSpacing: '0.04em',
@@ -798,9 +632,9 @@ const CyberDashboard = ({
                           <span style={{
                             fontSize: '0.62rem',
                             fontWeight: '800',
-                            background: `${theme.color}18`,
+                            background: `rgba(0, 240, 255, 0.1)`,
                             color: theme.color,
-                            border: `1px solid ${theme.color}45`,
+                            border: `1px solid rgba(0, 240, 255, 0.28)`,
                             padding: '2px 6px',
                             borderRadius: '4px',
                             letterSpacing: '0.04em',
@@ -817,7 +651,7 @@ const CyberDashboard = ({
                             style={{
                               background: 'rgba(255, 255, 255, 0.05)',
                               border: '1px solid rgba(255, 255, 255, 0.2)',
-                              color: '#94a3b8',
+                              color: 'rgba(255, 255, 255, 0.72)',
                               borderRadius: '4px',
                               padding: '2px 6px',
                               fontSize: '0.62rem',
@@ -829,13 +663,13 @@ const CyberDashboard = ({
                               transition: 'all 0.15s ease'
                             }}
                             onMouseOver={(e) => {
-                              e.currentTarget.style.borderColor = '#22c55e';
-                              e.currentTarget.style.color = '#4ade80';
-                              e.currentTarget.style.background = 'rgba(34, 197, 94, 0.15)';
+                              e.currentTarget.style.borderColor = '#00f0ff';
+                              e.currentTarget.style.color = '#00f0ff';
+                              e.currentTarget.style.background = 'rgba(0, 240, 255, 0.15)';
                             }}
                             onMouseOut={(e) => {
                               e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.2)';
-                              e.currentTarget.style.color = '#94a3b8';
+                              e.currentTarget.style.color = 'rgba(255, 255, 255, 0.72)';
                               e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)';
                             }}
                           >
@@ -847,53 +681,14 @@ const CyberDashboard = ({
                     </div>
 
                     {/* Objective Description */}
-                    <p style={{ margin: '0', fontSize: '0.82rem', color: '#94a3b8', lineHeight: '1.45' }}>
+                    <p style={{ margin: '0', fontSize: '0.82rem', color: 'rgba(255, 255, 255, 0.72)', lineHeight: '1.45' }}>
                       {game.objective}
                     </p>
                   </div>
 
                   {/* Card Actions (Pinned cleanly at the bottom) */}
                   <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
-                    {/* View Scientific Validity Button (Opens Modal) */}
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        audioEngine?.playClick();
-                        setValidityModalGame({ game, domain: currentDomainObj, info: currentDomainInfo });
-                      }}
-                      style={{
-                        background: 'rgba(0, 240, 255, 0.06)',
-                        border: '1px solid rgba(0, 240, 255, 0.28)',
-                        borderRadius: '8px',
-                        padding: '0.5rem 0.75rem',
-                        color: '#38bdf8',
-                        fontSize: '0.74rem',
-                        fontWeight: '800',
-                        letterSpacing: '0.04em',
-                        textTransform: 'uppercase',
-                        cursor: 'pointer',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        gap: '6px',
-                        transition: 'all 0.2s ease',
-                        outline: 'none'
-                      }}
-                      onMouseOver={(e) => {
-                        e.currentTarget.style.background = 'rgba(0, 240, 255, 0.16)';
-                        e.currentTarget.style.borderColor = '#00f0ff';
-                        e.currentTarget.style.boxShadow = '0 0 12px rgba(0, 240, 255, 0.25)';
-                      }}
-                      onMouseOut={(e) => {
-                        e.currentTarget.style.background = 'rgba(0, 240, 255, 0.06)';
-                        e.currentTarget.style.borderColor = 'rgba(0, 240, 255, 0.28)';
-                        e.currentTarget.style.boxShadow = 'none';
-                      }}
-                    >
-                      <span style={{ fontSize: '13px' }}>🔬</span>
-                      <span>View Scientific Validity</span>
-                    </button>
+
 
                     {/* Launch Game Button */}
                     <button
@@ -903,11 +698,11 @@ const CyberDashboard = ({
                         onLaunchGame(game, currentDomainObj);
                       }}
                       style={{
-                        background: isPrescribed ? 'linear-gradient(135deg, rgba(34, 197, 94, 0.9) 0%, rgba(16, 185, 129, 0.9) 100%)' : 'rgba(15, 23, 42, 0.85)',
+                        background: isPrescribed ? '#00f0ff' : 'rgba(11, 15, 25, 0.85)',
                         border: isPrescribed ? 'none' : '1px solid rgba(0, 240, 255, 0.4)',
                         borderRadius: '8px',
                         padding: '0.65rem 0.85rem',
-                        color: isPrescribed ? '#021814' : '#ffffff',
+                        color: isPrescribed ? '#0b0f19' : '#00f0ff',
                         fontSize: '0.84rem',
                         fontWeight: '900',
                         letterSpacing: '0.03em',
@@ -917,7 +712,7 @@ const CyberDashboard = ({
                         justifyContent: 'center',
                         gap: '6px',
                         transition: 'all 0.2s ease',
-                        boxShadow: isPrescribed ? '0 0 15px rgba(34, 197, 94, 0.4)' : 'none'
+                        boxShadow: isPrescribed ? '0 0 15px rgba(0, 240, 255, 0.4)' : 'none'
                       }}
                       onMouseOver={(e) => {
                         if (!isPrescribed) {
@@ -929,7 +724,7 @@ const CyberDashboard = ({
                       onMouseOut={(e) => {
                         if (!isPrescribed) {
                           e.currentTarget.style.borderColor = 'rgba(0, 240, 255, 0.4)';
-                          e.currentTarget.style.background = 'rgba(15, 23, 42, 0.85)';
+                          e.currentTarget.style.background = 'rgba(11, 15, 25, 0.85)';
                           e.currentTarget.style.boxShadow = 'none';
                         }
                       }}
@@ -946,235 +741,6 @@ const CyberDashboard = ({
         </div>
 
       </div>
-
-      {/* ================= SCIENTIFIC VALIDITY RESEARCH DOSSIER MODAL ================= */}
-      {validityModalGame && (
-        <div
-          style={{
-            position: 'fixed',
-            inset: 0,
-            background: 'rgba(3, 7, 18, 0.85)',
-            backdropFilter: 'blur(12px)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            zIndex: 9999,
-            padding: '1.25rem',
-            animation: 'fadeIn 0.2s ease-out'
-          }}
-          onClick={() => setValidityModalGame(null)}
-        >
-          <div
-            style={{
-              background: 'radial-gradient(circle at 50% 0%, rgba(15, 23, 42, 0.98) 0%, rgba(6, 12, 26, 0.99) 100%)',
-              border: '1.5px solid #00f0ff',
-              borderRadius: '16px',
-              maxWidth: '640px',
-              width: '100%',
-              padding: '1.75rem',
-              position: 'relative',
-              boxShadow: '0 25px 60px rgba(0, 0, 0, 0.8), 0 0 35px rgba(0, 240, 255, 0.25)',
-              boxSizing: 'border-box'
-            }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <CyberCorner color="#00f0ff" size={12} />
-
-            {/* Header */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.25rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <div style={{
-                  width: '46px',
-                  height: '46px',
-                  borderRadius: '12px',
-                  background: 'rgba(0, 240, 255, 0.12)',
-                  border: '1.5px solid rgba(0, 240, 255, 0.5)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontSize: '22px',
-                  boxShadow: '0 0 15px rgba(0, 240, 255, 0.3)'
-                }}>
-                  {validityModalGame.game.icon}
-                </div>
-                <div>
-                  <div style={{ fontSize: '0.72rem', fontWeight: '800', letterSpacing: '0.08em', color: '#38bdf8', textTransform: 'uppercase' }}>
-                    SCIENTIFIC VALIDITY & EMPIRICAL FOUNDATION
-                  </div>
-                  <h3 style={{ margin: '0.2rem 0 0 0', fontSize: '1.35rem', fontWeight: '900', color: '#ffffff' }}>
-                    {validityModalGame.game.title}
-                  </h3>
-                </div>
-              </div>
-
-              <button
-                onClick={() => setValidityModalGame(null)}
-                style={{
-                  background: 'rgba(255, 255, 255, 0.06)',
-                  border: '1px solid rgba(255, 255, 255, 0.15)',
-                  borderRadius: '8px',
-                  width: '32px',
-                  height: '32px',
-                  color: '#94a3b8',
-                  fontSize: '16px',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  transition: 'all 0.15s ease'
-                }}
-                onMouseOver={(e) => {
-                  e.currentTarget.style.color = '#ffffff';
-                  e.currentTarget.style.borderColor = '#00f0ff';
-                }}
-                onMouseOut={(e) => {
-                  e.currentTarget.style.color = '#94a3b8';
-                  e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.15)';
-                }}
-              >
-                ✕
-              </button>
-            </div>
-
-            {/* Target Cognitive Domain Tag */}
-            <div style={{ display: 'flex', gap: '8px', marginBottom: '1.25rem', flexWrap: 'wrap' }}>
-              <span style={{
-                background: 'rgba(0, 240, 255, 0.12)',
-                border: '1px solid rgba(0, 240, 255, 0.4)',
-                borderRadius: '6px',
-                padding: '4px 10px',
-                fontSize: '0.75rem',
-                fontWeight: '800',
-                color: '#00f0ff',
-                letterSpacing: '0.04em',
-                textTransform: 'uppercase'
-              }}>
-                Domain: {validityModalGame.info?.title || validityModalGame.domain?.title}
-              </span>
-              <span style={{
-                background: 'rgba(34, 197, 94, 0.12)',
-                border: '1px solid rgba(34, 197, 94, 0.4)',
-                borderRadius: '6px',
-                padding: '4px 10px',
-                fontSize: '0.75rem',
-                fontWeight: '800',
-                color: '#4ade80',
-                letterSpacing: '0.04em',
-                textTransform: 'uppercase'
-              }}>
-                Peer-Reviewed Empirical Literature
-              </span>
-            </div>
-
-            {/* Citation Box */}
-            <div style={{
-              background: 'rgba(3, 7, 18, 0.75)',
-              border: '1px solid rgba(0, 240, 255, 0.2)',
-              borderRadius: '10px',
-              padding: '1.15rem',
-              marginBottom: '1.25rem'
-            }}>
-              <div style={{ fontSize: '0.7rem', fontWeight: '800', color: '#38bdf8', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '0.4rem' }}>
-                📖 Empirical Literature Reference
-              </div>
-              <div style={{ fontSize: '0.8rem', fontWeight: '700', color: '#c084fc', marginBottom: '0.5rem' }}>
-                {GAME_VALIDITY_CITATIONS[validityModalGame.game.id]?.studyTitle || "Psychometric Assessment Study"}
-              </div>
-              <p style={{ margin: 0, fontSize: '0.88rem', color: '#e2e8f0', lineHeight: '1.65' }}>
-                {GAME_VALIDITY_CITATIONS[validityModalGame.game.id]?.summary || GAME_VALIDITY_CITATIONS[validityModalGame.game.id] || "Scientifically validated psychometric serious game assessment module."}
-              </p>
-            </div>
-
-            {/* Evaluated Cognitive Constructs */}
-            {GAME_VALIDITY_CITATIONS[validityModalGame.game.id]?.constructs && (
-              <div style={{ marginBottom: '1.15rem' }}>
-                <div style={{ fontSize: '0.7rem', fontWeight: '800', color: '#94a3b8', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '0.45rem' }}>
-                  🧠 Cognitive Constructs Evaluated
-                </div>
-                <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-                  {GAME_VALIDITY_CITATIONS[validityModalGame.game.id].constructs.map((c, i) => (
-                    <span key={i} style={{
-                      background: 'rgba(255, 255, 255, 0.05)',
-                      border: '1px solid rgba(255, 255, 255, 0.12)',
-                      borderRadius: '6px',
-                      padding: '3px 8px',
-                      fontSize: '0.74rem',
-                      color: '#cbd5e1',
-                      fontWeight: '600'
-                    }}>
-                      {c}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Clinical Equivalents */}
-            {GAME_VALIDITY_CITATIONS[validityModalGame.game.id]?.clinicalEquivalents && (
-              <div style={{ marginBottom: '1.45rem' }}>
-                <div style={{ fontSize: '0.7rem', fontWeight: '800', color: '#94a3b8', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '0.45rem' }}>
-                  ⚖️ Standardized Psychometric Equivalents
-                </div>
-                <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-                  {GAME_VALIDITY_CITATIONS[validityModalGame.game.id].clinicalEquivalents.map((eq, i) => (
-                    <span key={i} style={{
-                      background: 'rgba(168, 85, 247, 0.12)',
-                      border: '1px solid rgba(168, 85, 247, 0.35)',
-                      borderRadius: '6px',
-                      padding: '3px 8px',
-                      fontSize: '0.74rem',
-                      color: '#c084fc',
-                      fontWeight: '600'
-                    }}>
-                      {eq}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Action CTA Buttons */}
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
-              <button
-                onClick={() => setValidityModalGame(null)}
-                style={{
-                  background: 'rgba(255, 255, 255, 0.08)',
-                  border: '1px solid rgba(255, 255, 255, 0.15)',
-                  color: '#e2e8f0',
-                  padding: '0.65rem 1.25rem',
-                  borderRadius: '8px',
-                  fontSize: '0.85rem',
-                  fontWeight: '700',
-                  cursor: 'pointer'
-                }}
-              >
-                Close
-              </button>
-              <button
-                onClick={() => {
-                  const g = validityModalGame.game;
-                  const d = validityModalGame.domain;
-                  setValidityModalGame(null);
-                  onLaunchGame(g, d);
-                }}
-                style={{
-                  background: 'linear-gradient(135deg, #00f0ff 0%, #0284c7 100%)',
-                  border: 'none',
-                  color: '#021814',
-                  padding: '0.65rem 1.25rem',
-                  borderRadius: '8px',
-                  fontSize: '0.85rem',
-                  fontWeight: '900',
-                  cursor: 'pointer',
-                  boxShadow: '0 0 15px rgba(0, 240, 255, 0.35)'
-                }}
-              >
-                Launch This Game &rarr;
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
 
     </div>
   );

@@ -16,10 +16,10 @@ const ACHIEVEMENT_META = {
 };
 
 const RARITY_STYLES = {
-  common: { gradient: 'linear-gradient(135deg, #64748b, #94a3b8)', glow: 'rgba(148, 163, 184, 0.4)', label: 'Common' },
-  rare: { gradient: 'linear-gradient(135deg, #3b82f6, #60a5fa)', glow: 'rgba(59, 130, 246, 0.5)', label: 'Rare' },
-  epic: { gradient: 'linear-gradient(135deg, var(--color-secondary), #c084fc)', glow: 'rgba(var(--rgb-secondary), 0.5)', label: 'Epic' },
-  legendary: { gradient: 'linear-gradient(135deg, #f59e0b, #fbbf24)', glow: 'rgba(245, 158, 11, 0.6)', label: 'Legendary' },
+  common: { gradient: 'linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.72))', glow: 'rgba(255, 255, 255, 0.4)', label: 'Common' },
+  rare: { gradient: 'linear-gradient(135deg, #00f0ff, #00f0ff)', glow: 'rgba(0, 240, 255, 0.5)', label: 'Rare' },
+  epic: { gradient: 'linear-gradient(135deg, var(--color-secondary), #00f0ff)', glow: 'rgba(var(--rgb-secondary), 0.5)', label: 'Epic' },
+  legendary: { gradient: 'linear-gradient(135deg, #00f0ff, #00f0ff)', glow: 'rgba(0, 240, 255, 0.6)', label: 'Legendary' },
 };
 
 export default function AchievementToast({ achievementIds, onDone }) {
@@ -67,12 +67,12 @@ export default function AchievementToast({ achievementIds, onDone }) {
       pointerEvents: 'none',
     }}>
       <div style={{
-        background: 'rgba(15, 23, 42, 0.95)',
+        background: 'rgba(11, 15, 25, 0.95)',
         border: `2px solid ${rarity.glow.replace(/[\d.]+\)$/, '0.6)')}`,
         borderRadius: '16px',
         padding: '1.25rem 1.5rem',
         display: 'flex', alignItems: 'center', gap: '1rem',
-        boxShadow: `0 0 30px ${rarity.glow}, 0 20px 40px rgba(0,0,0,0.4)`,
+        boxShadow: `0 0 30px ${rarity.glow}, 0 20px 40px rgba(0, 0, 0,0.4)`,
         backdropFilter: 'blur(12px)',
         minWidth: '340px', maxWidth: '420px',
       }}>
@@ -94,13 +94,13 @@ export default function AchievementToast({ achievementIds, onDone }) {
           }}>
             <span style={{
               fontSize: '0.65rem', fontWeight: 'bold', textTransform: 'uppercase',
-              letterSpacing: '0.1em', color: '#fbbf24',
+              letterSpacing: '0.1em', color: '#00f0ff',
             }}>
               🏆 Achievement Unlocked!
             </span>
           </div>
           <div style={{
-            color: '#f8fafc', fontSize: '1.05rem', fontWeight: 'bold',
+            color: '#ffffff', fontSize: '1.05rem', fontWeight: 'bold',
             marginBottom: '0.3rem',
           }}>
             {meta.title}
@@ -114,8 +114,8 @@ export default function AchievementToast({ achievementIds, onDone }) {
             }}>
               {rarity.label}
             </span>
-            <span style={{ color: '#475569', fontSize: '0.7rem' }}>•</span>
-            <span style={{ color: '#fbbf24', fontSize: '0.75rem', fontWeight: '600' }}>
+            <span style={{ color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.7rem' }}>•</span>
+            <span style={{ color: '#00f0ff', fontSize: '0.75rem', fontWeight: '600' }}>
               🎁 {meta.reward}
             </span>
           </div>

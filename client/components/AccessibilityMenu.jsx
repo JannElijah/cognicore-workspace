@@ -39,38 +39,38 @@ export default function AccessibilityMenu() {
           bottom: '100%',
           right: '0',
           marginBottom: '1rem',
-          background: 'rgba(15, 23, 42, 0.95)',
+          background: 'rgba(11, 15, 25, 0.95)',
           backdropFilter: 'blur(16px)',
-          border: '2px solid rgba(168, 85, 247, 0.5)',
+          border: '2px solid rgba(0, 240, 255, 0.5)',
           borderRadius: '12px',
           padding: '1.25rem',
           width: '260px',
-          boxShadow: '0 10px 30px rgba(0,0,0,0.5), 0 0 15px rgba(168, 85, 247, 0.3)',
+          boxShadow: '0 10px 30px rgba(0, 0, 0,0.5), 0 0 15px rgba(0, 240, 255, 0.3)',
           display: 'flex',
           flexDirection: 'column',
           gap: '1rem',
           animation: 'fadeIn 0.2s ease-out'
         }}>
-          <h3 style={{ margin: 0, color: '#ffffff', fontSize: '1.1rem', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <h3 style={{ margin: 0, color: '#ffffff', fontSize: '1.1rem', borderBottom: '1px solid rgba(255, 255, 255,0.1)', paddingBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             ♿ Accessibility (PWD)
           </h3>
           
-          <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', cursor: 'pointer', color: '#cbd5e1', fontSize: '0.9rem' }}>
+          <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', cursor: 'pointer', color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.9rem' }}>
             <span>High Contrast Mode</span>
             <input type="checkbox" checked={highContrast} onChange={(e) => setHighContrast(e.target.checked)} style={{ transform: 'scale(1.2)' }} />
           </label>
           
-          <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', cursor: 'pointer', color: '#cbd5e1', fontSize: '0.9rem' }}>
+          <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', cursor: 'pointer', color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.9rem' }}>
             <span>Color Blind Filter</span>
             <input type="checkbox" checked={colorBlind} onChange={(e) => setColorBlind(e.target.checked)} style={{ transform: 'scale(1.2)' }} />
           </label>
           
-          <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', cursor: 'pointer', color: '#cbd5e1', fontSize: '0.9rem' }}>
+          <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', cursor: 'pointer', color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.9rem' }}>
             <span>Dyslexia Font</span>
             <input type="checkbox" checked={dyslexiaFont} onChange={(e) => setDyslexiaFont(e.target.checked)} style={{ transform: 'scale(1.2)' }} />
           </label>
           
-          <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', cursor: 'pointer', color: '#cbd5e1', fontSize: '0.9rem' }}>
+          <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', cursor: 'pointer', color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.9rem' }}>
             <span>Reduced Motion</span>
             <input type="checkbox" checked={reducedMotion} onChange={(e) => setReducedMotion(e.target.checked)} style={{ transform: 'scale(1.2)' }} />
           </label>
@@ -81,8 +81,8 @@ export default function AccessibilityMenu() {
       <button
         onClick={() => setIsOpen(!isOpen)}
         style={{
-          background: 'linear-gradient(135deg, var(--color-primary), var(--color-secondary))',
-          color: '#ffffff',
+          background: '#00f0ff',
+          color: '#0b0f19',
           border: 'none',
           borderRadius: '50%',
           width: '56px',

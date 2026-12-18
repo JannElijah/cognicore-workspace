@@ -53,7 +53,8 @@ def generate_post_test_ai_feedback(pre_scores, post_scores, post_metadata=None):
         for q_id, q_data in sorted_items:
             if isinstance(q_data, dict):
                 rts.append(q_data.get('rt', 0))
-                confidences.append(q_data.get('confidence', 3))
+                conf = q_data.get('confidence')
+                confidences.append(conf if conf is not None else 3)
                 correctness.append(q_data.get('isCorrect', False))
                 
         valid_q = len(rts)

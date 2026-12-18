@@ -20,7 +20,7 @@ function formatDomainLabel(domain = '') {
  */
 export const OverlayDiagrams = {
     /** Draw a rounded pill button/chip into `container`. */
-    pill(scene, container, x, y, w, h, label, { fill = 0x1e293b, alpha = 0.95, stroke = 0x475569, strokeWidth = 1.5, textColor = '#f8fafc', fontSize = '14px', radius = 8 } = {}) {
+    pill(scene, container, x, y, w, h, label, { fill = 0x0b0f19, alpha = 0.95, stroke = 0x00f0ff, strokeWidth = 1.5, textColor = '#ffffff', fontSize = '14px', radius = 8 } = {}) {
         const g = scene.add.graphics();
         g.fillStyle(fill, alpha);
         g.lineStyle(strokeWidth, stroke, 1);
@@ -68,9 +68,9 @@ export const OverlayDiagrams = {
                 const x = startX + c * (cellSize + gap);
                 const y = startY + r * (cellSize + gap);
                 const spec = specMap.get(`${r},${c}`) || {};
-                const fill = spec.fill ?? 0x1e293b;
+                const fill = spec.fill ?? 0x0b0f19;
                 const alpha = spec.alpha ?? 0.65;
-                const stroke = spec.stroke ?? 0x334155;
+                const stroke = spec.stroke ?? 0x00f0ff;
 
                 g.fillStyle(fill, alpha);
                 g.lineStyle(spec.strokeWidth ?? 1.5, stroke, 1);
@@ -93,11 +93,11 @@ export const OverlayDiagrams = {
 
     /** Draw a check/cross status badge. */
     statusBadge(scene, container, x, y, ok = true, label = null) {
-        const color = ok ? 0x10b981 : 0xef4444;
+        const color = ok ? 0x00f0ff : 0x0b0f19;
         const sym = ok ? '✓' : '✕';
         const g = scene.add.graphics();
         g.fillStyle(color, 0.95);
-        g.lineStyle(2, 0xffffff, 0.9);
+        g.lineStyle(2, ok ? 0xffffff : 0x00f0ff, 0.9);
         g.fillCircle(x, y, 12);
         g.strokeCircle(x, y, 12);
         container.add(g);
@@ -106,7 +106,7 @@ export const OverlayDiagrams = {
             fontFamily: 'system-ui, -apple-system, sans-serif',
             fontSize: '13px',
             fontStyle: 'bold',
-            fill: '#ffffff'
+            fill: ok ? '#0b0f19' : '#ffffff'
         }).setOrigin(0.5);
         container.add(t);
 
@@ -115,14 +115,14 @@ export const OverlayDiagrams = {
                 fontFamily: 'system-ui, -apple-system, sans-serif',
                 fontSize: '13px',
                 fontStyle: 'bold',
-                fill: ok ? '#34d399' : '#f87171'
+                fill: ok ? '#00f0ff' : '#ffffff'
             }).setOrigin(0, 0.5);
             container.add(lt);
         }
     },
 
     /** Draw a stylized pointer/click indicator at (x, y). */
-    tapCursor(scene, container, x, y, accentHex = 0x38bdf8) {
+    tapCursor(scene, container, x, y, accentHex = 0x00f0ff) {
         const g = scene.add.graphics();
         g.lineStyle(2, accentHex, 0.65);
         g.strokeCircle(x, y, 12);
@@ -130,7 +130,7 @@ export const OverlayDiagrams = {
         g.strokeCircle(x, y, 20);
         // Clean pointer arrow polygon
         g.fillStyle(0xffffff, 0.96);
-        g.lineStyle(1.5, 0x0f172a, 1);
+        g.lineStyle(1.5, 0x0b0f19, 1);
         g.fillPoints([
             { x, y },
             { x: x + 2, y: y + 18 },
@@ -153,16 +153,17 @@ export const OverlayDiagrams = {
     }
 };
 
-export function createTutorialOverlay(scene, { title, domain = '', subtitle, lead, cards, tip, instructions, themeColorHex = 0x38bdf8, onStart }) {
+export function createTutorialOverlay(scene, { title, domain = '', subtitle, lead, cards, tip, instructions, themeColorHex = 0x00f0ff, onStart }) {
     scene.isTutorialActive = true;
     const width = scene.scale.width;
     const height = scene.scale.height;
     const BASE_DEPTH = 2000; // Guarantee modal is on top of all scene elements
+    const normalizedThemeHex = 0x00f0ff;
 
     // 1. Transparent blocking backdrop
     const overlayBg = scene.add.graphics();
     overlayBg.setDepth(BASE_DEPTH);
-    overlayBg.fillStyle(0x09090b, 0.92);
+    overlayBg.fillStyle(0x0b0f19, 0.92);
     overlayBg.fillRect(0, 0, width, height);
     overlayBg.setInteractive(new Phaser.Geom.Rectangle(0, 0, width, height), Phaser.Geom.Rectangle.Contains);
 
@@ -176,8 +177,8 @@ export function createTutorialOverlay(scene, { title, domain = '', subtitle, lea
     const modalX = (width - modalW) / 2;
     const modalY = (height - modalH) / 2;
 
-    modal.lineStyle(2.5, themeColorHex, 0.95);
-    modal.fillStyle(0x0a1024, 0.98);
+    modal.lineStyle(2.5, normalizedThemeHex, 0.95);
+    modal.fillStyle(0x0b0f19, 0.98);
     modal.fillRoundedRect(modalX, modalY, modalW, modalH, 18);
     modal.strokeRoundedRect(modalX, modalY, modalW, modalH, 18);
 
@@ -189,7 +190,7 @@ export function createTutorialOverlay(scene, { title, domain = '', subtitle, lea
     modal.lineBetween(modalX + modalW, modalY, modalX + modalW, modalY + 16);
     uiContainer.add(modal);
 
-    const themeColorStr = '#' + themeColorHex.toString(16).padStart(6, '0');
+    const themeColorStr = '#00f0ff';
     const isVisualMode = Array.isArray(cards) && cards.length > 0;
 
     // Title text (Phaser requires numeric letterSpacing; fontStyle renders bold)
@@ -197,7 +198,7 @@ export function createTutorialOverlay(scene, { title, domain = '', subtitle, lea
         fontFamily: 'system-ui, -apple-system, sans-serif',
         fontSize: isVisualMode ? '36px' : '42px',
         fontStyle: 'bold',
-        fill: themeColorStr,
+        fill: '#ffffff',
         letterSpacing: 2
     }).setOrigin(0.5);
     uiContainer.add(titleText);
@@ -208,7 +209,7 @@ export function createTutorialOverlay(scene, { title, domain = '', subtitle, lea
         fontFamily: 'system-ui, -apple-system, sans-serif',
         fontSize: isVisualMode ? '15px' : '18px',
         fontStyle: 'bold',
-        fill: '#38bdf8',
+        fill: themeColorStr,
         letterSpacing: 1
     }).setOrigin(0.5);
     uiContainer.add(domainText);
@@ -216,7 +217,7 @@ export function createTutorialOverlay(scene, { title, domain = '', subtitle, lea
     // Divider
     const dividerY = modalY + (isVisualMode ? 96 : 118);
     const divider = scene.add.graphics();
-    divider.lineStyle(1.5, 0x1e293b, 1);
+    divider.lineStyle(1.5, 0x00f0ff, 0.25);
     divider.lineBetween(modalX + 36, dividerY, modalX + modalW - 36, dividerY);
     uiContainer.add(divider);
 
@@ -235,7 +236,7 @@ export function createTutorialOverlay(scene, { title, domain = '', subtitle, lea
                 fontFamily: 'system-ui, -apple-system, sans-serif',
                 fontSize: '18px',
                 fontStyle: 'bold',
-                fill: '#f1f5f9',
+                fill: '#ffffff',
                 wordWrap: { width: modalW - 84 },
                 align: 'center'
             }).setOrigin(0.5, 0);
@@ -248,8 +249,8 @@ export function createTutorialOverlay(scene, { title, domain = '', subtitle, lea
         if (tip) {
             const tipY = btnY - btnH / 2 - 26;
             const tipBg = scene.add.graphics();
-            tipBg.fillStyle(0x0f172a, 0.9);
-            tipBg.lineStyle(1, 0x38bdf8, 0.45);
+            tipBg.fillStyle(0x0b0f19, 0.9);
+            tipBg.lineStyle(1, 0x00f0ff, 0.45);
             tipBg.fillRoundedRect(modalX + 36, tipY - 17, modalW - 72, 34, 8);
             tipBg.strokeRoundedRect(modalX + 36, tipY - 17, modalW - 72, 34, 8);
             uiContainer.add(tipBg);
@@ -258,7 +259,7 @@ export function createTutorialOverlay(scene, { title, domain = '', subtitle, lea
                 fontFamily: 'system-ui, -apple-system, sans-serif',
                 fontSize: '14px',
                 fontStyle: 'bold',
-                fill: '#7dd3fc',
+                fill: '#00f0ff',
                 align: 'center'
             }).setOrigin(0.5);
             uiContainer.add(tipText);
@@ -276,11 +277,11 @@ export function createTutorialOverlay(scene, { title, domain = '', subtitle, lea
         cards.forEach((card, idx) => {
             const cardLeft = firstCardLeft + idx * (cardW + gap);
             const cardCx = cardLeft + cardW / 2;
-            const accentStr = card.color || themeColorStr;
-            const accentHex = Phaser.Display.Color.HexStringToColor(accentStr).color;
+            const accentStr = themeColorStr;
+            const accentHex = normalizedThemeHex;
 
             const cardBg = scene.add.graphics();
-            cardBg.fillStyle(0x0f172a, 0.96);
+            cardBg.fillStyle(0x0b0f19, 0.96);
             cardBg.lineStyle(2, accentHex, 0.85);
             cardBg.fillRoundedRect(cardLeft, contentTop, cardW, cardH, 14);
             cardBg.strokeRoundedRect(cardLeft, contentTop, cardW, cardH, 14);
@@ -303,8 +304,8 @@ export function createTutorialOverlay(scene, { title, domain = '', subtitle, lea
             const diagCy = contentTop + 52 + diagH / 2 + 4;
 
             const diagBg = scene.add.graphics();
-            diagBg.fillStyle(0x020617, 0.78);
-            diagBg.lineStyle(1, 0x1e293b, 0.9);
+            diagBg.fillStyle(0x0b0f19, 0.9);
+            diagBg.lineStyle(1, 0x00f0ff, 0.35);
             diagBg.fillRoundedRect(cardCx - diagW / 2, diagCy - diagH / 2, diagW, diagH, 10);
             diagBg.strokeRoundedRect(cardCx - diagW / 2, diagCy - diagH / 2, diagW, diagH, 10);
             uiContainer.add(diagBg);
@@ -328,11 +329,11 @@ export function createTutorialOverlay(scene, { title, domain = '', subtitle, lea
                 fontFamily: 'system-ui, -apple-system, sans-serif',
                 fontSize: '15px',
                 fontStyle: 'normal',
-                fill: '#cbd5e1',
+                fill: '#ffffff',
                 wordWrap: { width: cardW - 28 },
                 align: 'center',
                 lineSpacing: 4
-            }).setOrigin(0.5, 0);
+            }).setAlpha(0.78).setOrigin(0.5, 0);
             uiContainer.add(bodyText);
         });
     } else {
@@ -343,7 +344,7 @@ export function createTutorialOverlay(scene, { title, domain = '', subtitle, lea
             fontFamily: 'system-ui, -apple-system, sans-serif',
             fontSize: '25px',
             fontStyle: 'bold',
-            fill: '#f1f5f9',
+            fill: '#ffffff',
             lineSpacing: 12,
             wordWrap: { width: modalW - 96 },
             align: 'left'
@@ -361,7 +362,7 @@ export function createTutorialOverlay(scene, { title, domain = '', subtitle, lea
 
     const btnBg = scene.add.graphics();
     btnBg.setDepth(BASE_DEPTH + 3);
-    btnBg.fillStyle(themeColorHex, 0.85);
+    btnBg.fillStyle(normalizedThemeHex, 0.92);
     btnBg.lineStyle(2, 0xffffff, 0.9);
     btnBg.fillRoundedRect(btnX - btnW / 2, btnY - btnH / 2, btnW, btnH, 10);
     btnBg.strokeRoundedRect(btnX - btnW / 2, btnY - btnH / 2, btnW, btnH, 10);
@@ -370,7 +371,7 @@ export function createTutorialOverlay(scene, { title, domain = '', subtitle, lea
         fontFamily: 'system-ui, -apple-system, sans-serif',
         fontSize: '21px',
         fontStyle: 'bold',
-        fill: '#ffffff',
+        fill: '#0b0f19',
         letterSpacing: 1
     }).setOrigin(0.5).setDepth(BASE_DEPTH + 4);
 
@@ -378,7 +379,7 @@ export function createTutorialOverlay(scene, { title, domain = '', subtitle, lea
 
     btnBg.on('pointerover', () => {
         btnBg.clear();
-        btnBg.fillStyle(themeColorHex, 1.0);
+        btnBg.fillStyle(normalizedThemeHex, 1.0);
         btnBg.lineStyle(2.5, 0xffffff, 1.0);
         btnBg.fillRoundedRect(btnX - btnW / 2, btnY - btnH / 2, btnW, btnH, 10);
         btnBg.strokeRoundedRect(btnX - btnW / 2, btnY - btnH / 2, btnW, btnH, 10);
@@ -386,7 +387,7 @@ export function createTutorialOverlay(scene, { title, domain = '', subtitle, lea
 
     btnBg.on('pointerout', () => {
         btnBg.clear();
-        btnBg.fillStyle(themeColorHex, 0.85);
+        btnBg.fillStyle(normalizedThemeHex, 0.92);
         btnBg.lineStyle(2, 0xffffff, 0.9);
         btnBg.fillRoundedRect(btnX - btnW / 2, btnY - btnH / 2, btnW, btnH, 10);
         btnBg.strokeRoundedRect(btnX - btnW / 2, btnY - btnH / 2, btnW, btnH, 10);
@@ -403,25 +404,16 @@ export function createTutorialOverlay(scene, { title, domain = '', subtitle, lea
     });
 }
 
-export function createMlHud(scene, themeColorHex) {
-    const height = scene.scale.height;
-    const themeColorStr = '#' + themeColorHex.toString(16).padStart(6, '0');
-    scene.mlHudText = scene.add.text(20, height - 22, '', {
-        fontFamily: 'system-ui, -apple-system, sans-serif',
-        fontSize: '12px',
-        fontWeight: '600',
-        fill: themeColorStr
-    }).setAlpha(0.65);
-    updateMlHud(scene);
+export function createMlHud(scene, _themeColorHex) {
+    // Live ML archetype & confidence footer removed from active gameplay canvas (Revision #9).
+    if (scene) {
+        scene.mlHudText = null;
+    }
 }
 
 export function updateMlHud(scene) {
-    if (scene.mlHudText) {
-        const archetype = scene.archetype || 'Initializing...';
-        const conf = Math.round((scene.archetypeConfidence || 0.0) * 100);
-        const diff = scene.difficultyLevel || 1;
-        scene.mlHudText.setText(
-            `ML FEEDBACK HUD | COGNITIVE ARCHETYPE: ${archetype.toUpperCase()} (${conf}% CONFIDENCE) | DDA: LVL ${diff}`
-        );
+    // No-op: confidence rating is presented only at the end of a session/assessment.
+    if (scene && scene.mlHudText) {
+        scene.mlHudText = null;
     }
 }

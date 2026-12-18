@@ -20,14 +20,14 @@ class ErrorBoundary extends React.Component {
     if (this.state.hasError) {
       const chunkError = isChunkLoadError(this.state.error);
       return (
-        <div style={{ padding: '2rem', background: '#450a0a', color: '#fca5a5', borderRadius: '12px', zIndex: 9999, position: 'relative' }}>
+        <div style={{ padding: '2rem', background: '#0b0f19', color: '#ffffff', borderRadius: '12px', zIndex: 9999, position: 'relative' }}>
           <h2>
             {chunkError
               ? 'New Update Available or Module Failed to Load'
               : `Something went wrong in ${this.props.name || 'Component'}.`}
           </h2>
           {chunkError && (
-            <p style={{ color: '#fecaca', margin: '0.5rem 0 1rem 0', fontSize: '0.95rem' }}>
+            <p style={{ color: '#ffffff', margin: '0.5rem 0 1rem 0', fontSize: '0.95rem' }}>
               Your browser tab is running an older cached build after a recent update. Reload the page to fetch the latest game module.
             </p>
           )}
@@ -39,8 +39,8 @@ class ErrorBoundary extends React.Component {
                 padding: '0.5rem 1rem',
                 borderRadius: '8px',
                 border: 'none',
-                background: '#38bdf8',
-                color: '#0f172a',
+                background: '#00f0ff',
+                color: '#0b0f19',
                 fontWeight: 700,
                 cursor: 'pointer'
               }}
@@ -57,9 +57,9 @@ class ErrorBoundary extends React.Component {
                 style={{
                   padding: '0.5rem 1rem',
                   borderRadius: '8px',
-                  border: '1px solid rgba(254, 202, 202, 0.35)',
+                  border: '1px solid rgba(255, 255, 255, 0.35)',
                   background: 'transparent',
-                  color: '#fecaca',
+                  color: '#ffffff',
                   fontWeight: 600,
                   cursor: 'pointer'
                 }}

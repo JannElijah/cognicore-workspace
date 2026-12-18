@@ -50,7 +50,7 @@ const SeizureDisclaimerModal = () => {
       bottom: 0,
       width: '100vw',
       height: '100vh',
-      background: 'rgba(2, 6, 23, 0.92)',
+      background: 'rgba(11, 15, 25, 0.92)',
       backdropFilter: 'blur(12px)',
       WebkitBackdropFilter: 'blur(12px)',
       zIndex: 999999,
@@ -64,14 +64,14 @@ const SeizureDisclaimerModal = () => {
       fontFamily: 'system-ui, -apple-system, sans-serif'
     }}>
       <div style={{
-        background: 'linear-gradient(145deg, #0f172a 0%, #1e293b 100%)',
-        border: '1px solid rgba(239, 68, 68, 0.45)',
+        background: 'linear-gradient(145deg, #0b0f19 0%, #0b0f19 100%)',
+        border: '1px solid rgba(0, 240, 255, 0.45)',
         borderRadius: '16px',
         width: '100%',
         maxWidth: '520px',
         maxHeight: '94vh',
         overflowY: 'auto',
-        boxShadow: '0 25px 50px -12px rgba(239, 68, 68, 0.35), 0 0 30px rgba(239, 68, 68, 0.12)',
+        boxShadow: '0 25px 50px -12px rgba(0, 240, 255, 0.35), 0 0 30px rgba(0, 240, 255, 0.12)',
         display: 'flex',
         flexDirection: 'column',
         padding: 'clamp(1.25rem, 3vh, 1.75rem)',
@@ -91,13 +91,13 @@ const SeizureDisclaimerModal = () => {
             width: '46px',
             height: '46px',
             borderRadius: '50%',
-            background: 'rgba(239, 68, 68, 0.15)',
-            border: '1px solid rgba(239, 68, 68, 0.4)',
+            background: 'rgba(0, 240, 255, 0.15)',
+            border: '1px solid rgba(0, 240, 255, 0.4)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            color: '#ef4444',
-            boxShadow: '0 0 16px rgba(239, 68, 68, 0.25)'
+            color: '#00f0ff',
+            boxShadow: '0 0 16px rgba(0, 240, 255, 0.25)'
           }}>
             <GameIcon name="warning" size="1.4em" />
           </div>
@@ -106,7 +106,7 @@ const SeizureDisclaimerModal = () => {
         <h2 style={{
           fontSize: 'clamp(1.25rem, 2.5vw, 1.5rem)',
           fontWeight: '700',
-          color: '#f8fafc',
+          color: '#ffffff',
           margin: '0 0 1rem 0',
           letterSpacing: '0.015em',
           flexShrink: 0
@@ -121,18 +121,18 @@ const SeizureDisclaimerModal = () => {
           textAlign: 'left'
         }}>
           <div style={{
-            background: 'rgba(239, 68, 68, 0.08)',
-            border: '1px solid rgba(239, 68, 68, 0.25)',
+            background: 'rgba(0, 240, 255, 0.08)',
+            border: '1px solid rgba(0, 240, 255, 0.25)',
             borderRadius: '10px',
             padding: '0.875rem 1rem',
             marginBottom: '0.75rem'
           }}>
-            <p style={{ color: '#f1f5f9', fontSize: '0.85rem', lineHeight: '1.55', margin: 0 }}>
+            <p style={{ color: '#ffffff', fontSize: '0.85rem', lineHeight: '1.55', margin: 0 }}>
               CogniCore contains intense visual patterns, rapidly flashing colors, and animations that may trigger seizures in people with photosensitive epilepsy.
             </p>
           </div>
-          <p style={{ color: '#cbd5e1', fontSize: '0.825rem', lineHeight: '1.55', margin: 0 }}>
-            If you or anyone in your family has an epileptic condition, consult your physician before playing. If you experience dizziness, altered vision, eye or muscle twitches, or involuntary movements, <strong style={{ color: '#f87171' }}>stop playing immediately</strong>.
+          <p style={{ color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.825rem', lineHeight: '1.55', margin: 0 }}>
+            If you or anyone in your family has an epileptic condition, consult your physician before playing. If you experience dizziness, altered vision, eye or muscle twitches, or involuntary movements, <strong style={{ color: '#00f0ff' }}>stop playing immediately</strong>.
           </p>
         </div>
 
@@ -146,8 +146,8 @@ const SeizureDisclaimerModal = () => {
           <button
             onClick={() => handleAccept(false)}
             style={{
-              background: 'linear-gradient(to right, #38bdf8, #818cf8)',
-              color: '#0f172a',
+              background: 'linear-gradient(to right, #00f0ff, #00f0ff)',
+              color: '#0b0f19',
               border: 'none',
               padding: '0.75rem 1rem',
               borderRadius: '8px',
@@ -158,7 +158,7 @@ const SeizureDisclaimerModal = () => {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: '0 4px 14px rgba(56, 189, 248, 0.25)'
+              boxShadow: '0 4px 14px rgba(0, 240, 255, 0.25)'
             }}
             onMouseOver={e => {
               e.currentTarget.style.transform = 'translateY(-1px)';
@@ -175,9 +175,9 @@ const SeizureDisclaimerModal = () => {
           <button
             onClick={() => handleAccept(true)}
             style={{
-              background: 'rgba(16, 185, 129, 0.08)',
-              color: '#10b981',
-              border: '1.5px solid #10b981',
+              background: 'rgba(0, 240, 255, 0.08)',
+              color: '#00f0ff',
+              border: '1.5px solid #00f0ff',
               padding: '0.75rem 1rem',
               borderRadius: '8px',
               fontWeight: '600',
@@ -190,12 +190,12 @@ const SeizureDisclaimerModal = () => {
               gap: '0.4rem'
             }}
             onMouseOver={e => {
-              e.currentTarget.style.background = 'rgba(16, 185, 129, 0.18)';
-              e.currentTarget.style.borderColor = '#34d399';
+              e.currentTarget.style.background = 'rgba(0, 240, 255, 0.18)';
+              e.currentTarget.style.borderColor = '#00f0ff';
             }}
             onMouseOut={e => {
-              e.currentTarget.style.background = 'rgba(16, 185, 129, 0.08)';
-              e.currentTarget.style.borderColor = '#10b981';
+              e.currentTarget.style.background = 'rgba(0, 240, 255, 0.08)';
+              e.currentTarget.style.borderColor = '#00f0ff';
             }}
           >
             <GameIcon name="check" size="1.1em" inline={true} />

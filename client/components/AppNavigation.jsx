@@ -23,9 +23,9 @@ const AppNavigation = memo(function AppNavigation({
 
   const equippedBanner = inventory?.find(i => i.item_type === 'banner' && i.is_equipped)?.item_id;
   const bannerBackgrounds = {
-    'banner-neon': 'linear-gradient(135deg, rgba(255, 0, 127, 0.2) 0%, rgba(121, 40, 202, 0.2) 100%)',
-    'banner-stellar': 'linear-gradient(135deg, rgba(15, 32, 39, 0.5) 0%, rgba(32, 58, 67, 0.5) 50%, rgba(44, 83, 100, 0.5) 100%)',
-    'banner-cyber': 'linear-gradient(135deg, rgba(0, 180, 219, 0.3) 0%, rgba(0, 131, 176, 0.3) 100%)',
+    'banner-neon': 'linear-gradient(135deg, rgba(0, 240, 255, 0.2) 0%, rgba(0, 240, 255, 0.2) 100%)',
+    'banner-stellar': 'linear-gradient(135deg, rgba(11, 15, 25, 0.5) 0%, rgba(11, 15, 25, 0.5) 50%, rgba(11, 15, 25, 0.5) 100%)',
+    'banner-cyber': 'linear-gradient(135deg, rgba(0, 240, 255, 0.3) 0%, rgba(0, 240, 255, 0.3) 100%)',
   };
   const profileBg = equippedBanner && bannerBackgrounds[equippedBanner] ? bannerBackgrounds[equippedBanner] : 'rgba(255, 255, 255, 0.05)';
 
@@ -57,7 +57,7 @@ const AppNavigation = memo(function AppNavigation({
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', minWidth: '120px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.2rem' }}>
-                    <span style={{ fontWeight: 'bold', fontSize: '0.95rem', color: '#f8fafc', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '100px' }}>{currentUser}</span>
+                    <span style={{ fontWeight: 'bold', fontSize: '0.95rem', color: '#ffffff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '100px' }}>{currentUser}</span>
                     <span style={{ fontSize: '0.75rem', color: 'var(--color-secondary)', fontWeight: 'bold', whiteSpace: 'nowrap', flexShrink: 0 }}>Lv. {currentLevel}</span>
                   </div>
                   <span style={{ fontSize: '0.65rem', color: 'var(--color-primary)', fontWeight: 'bold', letterSpacing: '0.05em', whiteSpace: 'nowrap', marginTop: '-2px' }}>
@@ -77,24 +77,24 @@ const AppNavigation = memo(function AppNavigation({
                       })()}
                   </span>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.2rem' }}>
-                  <span style={{ fontSize: '0.75rem', color: '#fbbf24', display: 'flex', alignItems: 'center', gap: '0.2rem', fontWeight: '600' }}>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="#fbbf24" style={{ filter: 'drop-shadow(0 0 4px rgba(251,191,36,0.7))', flexShrink: 0 }} xmlns="http://www.w3.org/2000/svg">
-                      <circle cx="12" cy="12" r="11" fill="#fbbf24"/>
-                      <circle cx="12" cy="12" r="8" fill="#f59e0b"/>
-                      <text x="12" y="16.5" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#78350f" fontFamily="Arial">C</text>
+                  <span style={{ fontSize: '0.75rem', color: '#00f0ff', display: 'flex', alignItems: 'center', gap: '0.2rem', fontWeight: '600' }}>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="#00f0ff" style={{ filter: 'drop-shadow(0 0 4px rgba(0, 240, 255,0.7))', flexShrink: 0 }} xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="12" cy="12" r="11" fill="#00f0ff"/>
+                      <circle cx="12" cy="12" r="8" fill="#00f0ff"/>
+                      <text x="12" y="16.5" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#0b0f19" fontFamily="Arial">C</text>
                     </svg>
                     {coins}
                   </span>
                   {dailyRewardData && dailyRewardData.streak > 0 && (
-                    <span style={{ fontSize: '0.75rem', color: '#ef4444', display: 'flex', alignItems: 'center', gap: '0.25rem', fontWeight: 'bold' }}>
-                      <svg width="13" height="14" viewBox="0 0 13 16" fill="none" style={{ filter: 'drop-shadow(0 0 5px rgba(239,68,68,0.85))', flexShrink: 0 }} xmlns="http://www.w3.org/2000/svg">
-                        <path d="M6.5 0C6.5 0 2 5 2 9C2 11.761 4.015 14 6.5 14C8.985 14 11 11.761 11 9C11 6.8 9.8 5 8.5 3.8C8.5 5.3 7.5 6.3 6.5 6.3C5.5 6.3 4.5 5.3 4.5 4.2C4.5 3.1 5.5 1.5 6.5 0Z" fill="#ef4444"/>
-                        <circle cx="6.5" cy="10.5" r="2" fill="#fbbf24"/>
+                    <span style={{ fontSize: '0.75rem', color: '#00f0ff', display: 'flex', alignItems: 'center', gap: '0.25rem', fontWeight: 'bold' }}>
+                      <svg width="13" height="14" viewBox="0 0 13 16" fill="none" style={{ filter: 'drop-shadow(0 0 5px rgba(0, 240, 255,0.85))', flexShrink: 0 }} xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6.5 0C6.5 0 2 5 2 9C2 11.761 4.015 14 6.5 14C8.985 14 11 11.761 11 9C11 6.8 9.8 5 8.5 3.8C8.5 5.3 7.5 6.3 6.5 6.3C5.5 6.3 4.5 5.3 4.5 4.2C4.5 3.1 5.5 1.5 6.5 0Z" fill="#00f0ff"/>
+                        <circle cx="6.5" cy="10.5" r="2" fill="#00f0ff"/>
                       </svg>
                       {dailyRewardData.streak}
                     </span>
                   )}
-                  <div style={{ flex: 1, height: '4px', background: 'rgba(255,255,255,0.1)', borderRadius: '2px', overflow: 'hidden' }}>
+                  <div style={{ flex: 1, height: '4px', background: 'rgba(255, 255, 255,0.1)', borderRadius: '2px', overflow: 'hidden' }}>
                     <div style={{ width: `${xpPercent}%`, height: '100%', background: 'linear-gradient(to right, var(--color-primary), var(--color-secondary))' }}></div>
                   </div>
                 </div>
@@ -108,9 +108,9 @@ const AppNavigation = memo(function AppNavigation({
               <button 
                 onClick={() => setPortalDropdownOpen(!portalDropdownOpen)}
                 style={{
-                  background: 'linear-gradient(to right, var(--color-primary), var(--color-secondary))',
+                  background: '#00f0ff',
                   border: 'none',
-                  color: '#ffffff',
+                  color: '#0b0f19',
                   padding: '0.5rem 1rem',
                   borderRadius: '8px',
                   cursor: 'pointer',
@@ -124,7 +124,7 @@ const AppNavigation = memo(function AppNavigation({
                 }}
               >
                 {portalView === 'participant' ? (
-                  <><svg width="15" height="15" viewBox="0 0 24 24" fill="#ffffff" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="3" width="20" height="14" rx="2" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M8 21h8M12 17v4" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/><rect x="5" y="7" width="3" height="3" rx="0.5" fill="currentColor"/><rect x="11" y="7" width="3" height="3" rx="0.5" fill="currentColor"/><rect x="5" y="12" width="3" height="3" rx="0.5" fill="currentColor"/><rect x="11" y="12" width="3" height="3" rx="0.5" fill="currentColor"/></svg> Participant Portal</>
+                  <><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="3" width="20" height="14" rx="2" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M8 21h8M12 17v4" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/><rect x="5" y="7" width="3" height="3" rx="0.5" fill="currentColor"/><rect x="11" y="7" width="3" height="3" rx="0.5" fill="currentColor"/><rect x="5" y="12" width="3" height="3" rx="0.5" fill="currentColor"/><rect x="11" y="12" width="3" height="3" rx="0.5" fill="currentColor"/></svg> Participant Portal</>
                 ) : portalView === 'admin' ? (
                     <><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> Admin Dashboard</>
                   ) : (
@@ -144,7 +144,7 @@ const AppNavigation = memo(function AppNavigation({
                     top: '120%',
                     right: 0,
                     minWidth: '200px',
-                    background: 'rgba(15, 23, 42, 0.95)',
+                    background: 'rgba(11, 15, 25, 0.95)',
                     backdropFilter: 'blur(12px)',
                     border: '1px solid rgba(255, 255, 255, 0.1)',
                     borderRadius: '10px',
@@ -152,7 +152,7 @@ const AppNavigation = memo(function AppNavigation({
                     display: 'flex',
                     flexDirection: 'column',
                     gap: '0.25rem',
-                    boxShadow: '0 10px 25px rgba(0,0,0,0.5)',
+                    boxShadow: '0 10px 25px rgba(0, 0, 0,0.5)',
                     zIndex: 100,
                     animation: 'fadeIn 0.2s ease-out'
                   }}>
@@ -174,7 +174,7 @@ const AppNavigation = memo(function AppNavigation({
                         style={{
                           background: portalView === portal.id ? 'rgba(255, 255, 255, 0.1)' : 'transparent',
                           border: 'none',
-                          color: portalView === portal.id ? '#ffffff' : '#94a3b8',
+                          color: portalView === portal.id ? '#ffffff' : 'rgba(255, 255, 255, 0.72)',
                           padding: '0.6rem 0.8rem',
                           borderRadius: '6px',
                           cursor: 'pointer',
@@ -206,8 +206,8 @@ const AppNavigation = memo(function AppNavigation({
                   onClick={() => setShowLeaderboard(true)}
                   style={{
                     background: 'rgba(255, 255, 255, 0.05)',
-                    color: '#38bdf8',
-                    border: '1px solid rgba(56, 189, 248, 0.2)',
+                    color: '#00f0ff',
+                    border: '1px solid rgba(0, 240, 255, 0.2)',
                     padding: '0.5rem',
                     borderRadius: '8px',
                     fontWeight: '600',
@@ -220,7 +220,7 @@ const AppNavigation = memo(function AppNavigation({
                     height: '38px'
                   }}
                 >
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18 20V10" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><path d="M12 20V4" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><path d="M6 20v-6" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18 20V10" stroke="#00f0ff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><path d="M12 20V4" stroke="#00f0ff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><path d="M6 20v-6" stroke="#00f0ff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
                 </button>
                 <button 
                 className="dashboard-toggle-btn" 
@@ -228,8 +228,8 @@ const AppNavigation = memo(function AppNavigation({
                 onClick={() => setShowShop(true)}
                 style={{
                   background: 'rgba(255, 255, 255, 0.05)',
-                  color: '#fbbf24',
-                  border: '1px solid rgba(245, 158, 11, 0.3)',
+                  color: '#00f0ff',
+                  border: '1px solid rgba(0, 240, 255, 0.3)',
                   padding: '0.5rem',
                   borderRadius: '8px',
                   fontWeight: '600',
@@ -242,10 +242,10 @@ const AppNavigation = memo(function AppNavigation({
                   height: '38px'
                 }}
               >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style={{ filter: 'drop-shadow(0 0 5px rgba(251,191,36,0.7))' }} xmlns="http://www.w3.org/2000/svg">
-                  <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" fill="#fbbf24" fillOpacity="0.15" stroke="#fbbf24" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                  <path d="M3 6h18" stroke="#fbbf24" strokeWidth="1.5" strokeLinecap="round"/>
-                  <path d="M16 10a4 4 0 01-8 0" stroke="#fbbf24" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style={{ filter: 'drop-shadow(0 0 5px rgba(0, 240, 255,0.7))' }} xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" fill="#00f0ff" fillOpacity="0.15" stroke="#00f0ff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M3 6h18" stroke="#00f0ff" strokeWidth="1.5" strokeLinecap="round"/>
+                  <path d="M16 10a4 4 0 01-8 0" stroke="#00f0ff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </button>
 
@@ -260,14 +260,14 @@ const AppNavigation = memo(function AppNavigation({
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
                 style={{
-                  background: showDashboard ? 'rgba(255, 255, 255, 0.05)' : 'linear-gradient(to right, var(--color-primary), var(--color-secondary))',
-                  color: '#ffffff',
+                  background: showDashboard ? 'rgba(255, 255, 255, 0.05)' : '#00f0ff',
+                  color: showDashboard ? '#ffffff' : '#0b0f19',
                   border: '1px solid ' + (showDashboard ? 'rgba(255, 255, 255, 0.2)' : 'transparent'),
                   padding: '0.5rem',
                   borderRadius: '8px',
                   fontWeight: '600',
                   cursor: 'pointer',
-                  boxShadow: showDashboard ? 'none' : '0 4px 12px rgba(124, 58, 237, 0.3)',
+                  boxShadow: showDashboard ? 'none' : '0 4px 12px rgba(0, 240, 255, 0.3)',
                   transition: 'all 0.2s',
                   display: 'flex',
                   alignItems: 'center',
@@ -277,13 +277,13 @@ const AppNavigation = memo(function AppNavigation({
                 }}
               >
                 {showDashboard
-                  ? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style={{ filter: 'drop-shadow(0 0 4px rgba(255,255,255,0.5))' }} xmlns="http://www.w3.org/2000/svg">
+                  ? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style={{ filter: 'drop-shadow(0 0 4px rgba(255, 255, 255,0.5))' }} xmlns="http://www.w3.org/2000/svg">
                       <path d="M19 12H5M5 12l7-7M5 12l7 7" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
                     </svg>
-                  : <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style={{ filter: 'drop-shadow(0 0 5px rgba(var(--rgb-primary),0.7))' }} xmlns="http://www.w3.org/2000/svg">
-                      <rect x="3" y="12" width="4" height="9" rx="1" fill="var(--color-primary)"/>
-                      <rect x="10" y="6" width="4" height="15" rx="1" fill="var(--color-primary)"/>
-                      <rect x="17" y="3" width="4" height="18" rx="1" fill="var(--color-primary)" fillOpacity="0.7"/>
+                  : <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="3" y="12" width="4" height="9" rx="1" fill="#0b0f19"/>
+                      <rect x="10" y="6" width="4" height="15" rx="1" fill="#0b0f19"/>
+                      <rect x="17" y="3" width="4" height="18" rx="1" fill="#0b0f19" fillOpacity="0.75"/>
                     </svg>
                 }
               </button>
@@ -294,8 +294,8 @@ const AppNavigation = memo(function AppNavigation({
                 onClick={() => setShowLogoutConfirm(true)}
                 style={{
                   background: 'rgba(255, 255, 255, 0.05)',
-                  color: '#ef4444',
-                  border: '1px solid rgba(239, 68, 68, 0.3)',
+                  color: '#00f0ff',
+                  border: '1px solid rgba(0, 240, 255, 0.3)',
                   padding: '0.5rem',
                   borderRadius: '8px',
                   fontWeight: '600',
@@ -309,9 +309,9 @@ const AppNavigation = memo(function AppNavigation({
                   marginLeft: '0.5rem'
                 }}
               >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style={{ filter: 'drop-shadow(0 0 5px rgba(239,68,68,0.7))' }} xmlns="http://www.w3.org/2000/svg">
-                  <path d="M16 17l5-5-5-5M21 12H9" stroke="#ef4444" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" stroke="#ef4444" strokeWidth="2" strokeLinecap="round"/>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style={{ filter: 'drop-shadow(0 0 5px rgba(0, 240, 255,0.7))' }} xmlns="http://www.w3.org/2000/svg">
+                  <path d="M16 17l5-5-5-5M21 12H9" stroke="#00f0ff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" stroke="#00f0ff" strokeWidth="2" strokeLinecap="round"/>
                 </svg>
               </button>
             </div>
@@ -328,7 +328,7 @@ const AppNavigation = memo(function AppNavigation({
               background: 'rgba(255, 255, 255, 0.05)',
               border: '1px solid rgba(255, 255, 255, 0.1)',
               borderRadius: '8px',
-              color: globalMuted ? '#94a3b8' : 'var(--color-primary)',
+              color: globalMuted ? 'rgba(255, 255, 255, 0.72)' : 'var(--color-primary)',
               padding: '0.4rem',
               fontSize: '1rem',
               cursor: 'pointer',
@@ -363,7 +363,7 @@ const AppNavigation = memo(function AppNavigation({
               background: showSoundTuner ? 'rgba(var(--rgb-secondary), 0.15)' : 'rgba(255, 255, 255, 0.05)',
               border: showSoundTuner ? '1px solid var(--color-secondary)' : '1px solid rgba(255, 255, 255, 0.1)',
               borderRadius: '8px',
-              color: showSoundTuner ? '#c084fc' : 'var(--color-primary)',
+              color: showSoundTuner ? '#00f0ff' : 'var(--color-primary)',
               padding: '0.4rem',
               fontSize: '1rem',
               cursor: 'pointer',
@@ -388,8 +388,8 @@ const AppNavigation = memo(function AppNavigation({
             </svg>
           </button>
 
-          <div className="portal-status" style={{ marginLeft: '1rem', border: isMobile ? '1px solid rgba(56, 189, 248, 0.3)' : undefined, background: isMobile ? 'rgba(56, 189, 248, 0.1)' : undefined }}>
-            <span className="status-dot" style={{ background: isMobile ? '#38bdf8' : undefined }}></span> {isMobile ? 'Mobile Companion' : 'Secure Telemetry Hub'}
+          <div className="portal-status" style={{ marginLeft: '1rem', border: '1px solid rgba(0, 240, 255, 0.35)', background: 'rgba(0, 240, 255, 0.08)', color: '#ffffff' }}>
+            <span className="status-dot" style={{ background: '#00f0ff', boxShadow: '0 0 8px #00f0ff' }}></span> {isMobile ? 'Mobile Companion' : 'Online'}
           </div>
         </div>
 
@@ -416,11 +416,11 @@ const AppNavigation = memo(function AppNavigation({
       {/* Mobile Slide-Out Drawer */}
       <nav className={`mobile-nav-drawer${drawerOpen ? ' open' : ''}`} aria-label="Mobile navigation">
         {/* Mobile Companion Mode Header Badge */}
-        <div style={{ padding: '0.65rem 0.85rem', background: 'rgba(56, 189, 248, 0.08)', borderRadius: '10px', border: '1px solid rgba(56, 189, 248, 0.25)', marginBottom: '0.75rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#38bdf8', fontWeight: 'bold', fontSize: '0.8rem' }}>
+        <div style={{ padding: '0.65rem 0.85rem', background: 'rgba(0, 240, 255, 0.08)', borderRadius: '10px', border: '1px solid rgba(0, 240, 255, 0.25)', marginBottom: '0.75rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#00f0ff', fontWeight: 'bold', fontSize: '0.8rem' }}>
             <span>📱 Companion Portal</span>
           </div>
-          <div style={{ fontSize: '0.72rem', color: '#94a3b8', marginTop: '0.2rem', lineHeight: '1.4' }}>
+          <div style={{ fontSize: '0.72rem', color: 'rgba(255, 255, 255, 0.72)', marginTop: '0.2rem', lineHeight: '1.4' }}>
             View stats, quests & inventory on mobile. Switch to PC to train.
           </div>
         </div>
@@ -477,17 +477,17 @@ const AppNavigation = memo(function AppNavigation({
         <button
             className="mobile-nav-item"
             onClick={() => { setShowLeaderboard(true); closeDrawer(); }}
-            style={{ color: '#38bdf8' }}
+            style={{ color: '#00f0ff' }}
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18 20V10" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><path d="M12 20V4" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><path d="M6 20v-6" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18 20V10" stroke="#00f0ff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><path d="M12 20V4" stroke="#00f0ff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><path d="M6 20v-6" stroke="#00f0ff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
             Leaderboard
           </button>
           <button
           className="mobile-nav-item"
           onClick={() => { setShowShop(true); closeDrawer(); }}
-          style={{ color: '#fbbf24' }}
+          style={{ color: '#00f0ff' }}
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" fill="#fbbf24" fillOpacity="0.15" stroke="#fbbf24" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/><path d="M3 6h18" stroke="#fbbf24" strokeWidth="1.5" strokeLinecap="round"/><path d="M16 10a4 4 0 01-8 0" stroke="#fbbf24" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" fill="#00f0ff" fillOpacity="0.15" stroke="#00f0ff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/><path d="M3 6h18" stroke="#00f0ff" strokeWidth="1.5" strokeLinecap="round"/><path d="M16 10a4 4 0 01-8 0" stroke="#00f0ff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
           Shop
         </button>
         <button
@@ -506,9 +506,9 @@ const AppNavigation = memo(function AppNavigation({
             closeDrawer();
             setShowLogoutConfirm(true);
           }}
-          style={{ color: '#ef4444' }}
+          style={{ color: '#00f0ff' }}
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 17l5-5-5-5M21 12H9" stroke="#ef4444" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" stroke="#ef4444" strokeWidth="2" strokeLinecap="round"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 17l5-5-5-5M21 12H9" stroke="#00f0ff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" stroke="#00f0ff" strokeWidth="2" strokeLinecap="round"/></svg>
           Sign Out
         </button>
       </nav>
@@ -521,7 +521,7 @@ const AppNavigation = memo(function AppNavigation({
             left: 0,
             right: 0,
             bottom: 0,
-            background: 'rgba(3, 7, 18, 0.85)',
+            background: 'rgba(11, 15, 25, 0.85)',
             backdropFilter: 'blur(16px)',
             WebkitBackdropFilter: 'blur(16px)',
             zIndex: 99999,
@@ -537,9 +537,9 @@ const AppNavigation = memo(function AppNavigation({
         >
           <div 
             style={{
-              background: 'linear-gradient(145deg, rgba(15, 23, 42, 0.98), rgba(24, 30, 48, 0.96))',
-              border: '1px solid rgba(239, 68, 68, 0.35)',
-              boxShadow: '0 25px 60px rgba(0, 0, 0, 0.8), 0 0 35px rgba(239, 68, 68, 0.2)',
+              background: 'linear-gradient(145deg, rgba(11, 15, 25, 0.98), rgba(11, 15, 25, 0.96))',
+              border: '1px solid rgba(0, 240, 255, 0.35)',
+              boxShadow: '0 25px 60px rgba(0, 0, 0, 0.8), 0 0 35px rgba(0, 240, 255, 0.2)',
               borderRadius: '20px',
               maxWidth: '440px',
               width: '100%',
@@ -552,8 +552,8 @@ const AppNavigation = memo(function AppNavigation({
               style={{
                 width: '56px',
                 height: '56px',
-                background: 'rgba(239, 68, 68, 0.12)',
-                border: '1px solid rgba(239, 68, 68, 0.3)',
+                background: 'rgba(0, 240, 255, 0.12)',
+                border: '1px solid rgba(0, 240, 255, 0.3)',
                 borderRadius: '16px',
                 display: 'flex',
                 alignItems: 'center',
@@ -562,15 +562,15 @@ const AppNavigation = memo(function AppNavigation({
               }}
             >
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M16 17l5-5-5-5M21 12H9" stroke="#ef4444" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
-                <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" stroke="#ef4444" strokeWidth="2.2" strokeLinecap="round"/>
+                <path d="M16 17l5-5-5-5M21 12H9" stroke="#00f0ff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" stroke="#00f0ff" strokeWidth="2.2" strokeLinecap="round"/>
               </svg>
             </div>
 
-            <h3 style={{ margin: '0 0 0.5rem 0', color: '#f8fafc', fontSize: '1.25rem', fontWeight: '700', letterSpacing: '-0.01em' }}>
+            <h3 style={{ margin: '0 0 0.5rem 0', color: '#ffffff', fontSize: '1.25rem', fontWeight: '700', letterSpacing: '-0.01em' }}>
               Confirm Sign Out
             </h3>
-            <p style={{ margin: '0 0 1.75rem 0', color: '#94a3b8', fontSize: '0.9rem', lineHeight: '1.5' }}>
+            <p style={{ margin: '0 0 1.75rem 0', color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.9rem', lineHeight: '1.5' }}>
               Are you sure you want to end your session? Any unsaved game progress or in-progress session will be closed.
             </p>
 
@@ -585,7 +585,7 @@ const AppNavigation = memo(function AppNavigation({
                   background: 'rgba(255, 255, 255, 0.05)',
                   border: '1px solid rgba(255, 255, 255, 0.15)',
                   borderRadius: '10px',
-                  color: '#cbd5e1',
+                  color: 'rgba(255, 255, 255, 0.72)',
                   fontWeight: '600',
                   fontSize: '0.9rem',
                   cursor: isLoggingOut ? 'not-allowed' : 'pointer',
@@ -616,14 +616,14 @@ const AppNavigation = memo(function AppNavigation({
                 style={{
                   flex: 1,
                   padding: '0.75rem 1rem',
-                  background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)',
+                  background: '#00f0ff',
                   border: 'none',
                   borderRadius: '10px',
-                  color: '#ffffff',
+                  color: '#0b0f19',
                   fontWeight: '700',
                   fontSize: '0.9rem',
                   cursor: isLoggingOut ? 'not-allowed' : 'pointer',
-                  boxShadow: '0 4px 14px rgba(239, 68, 68, 0.4)',
+                  boxShadow: '0 4px 14px rgba(0, 240, 255, 0.4)',
                   transition: 'all 0.2s',
                   opacity: isLoggingOut ? 0.7 : 1
                 }}

@@ -25,9 +25,9 @@ export default function PauseOverlay({ isPaused, onTogglePause, onPauseRequest }
             aria-label="Pause game"
             title="Pause (Press P)"
             style={{
-                background: "rgba(15, 23, 42, 0.4)",
-                border: "1px solid rgba(148, 163, 184, 0.2)",
-                color: "#f8fafc",
+                background: "rgba(11, 15, 25, 0.72)",
+                border: "1px solid rgba(0, 240, 255, 0.25)",
+                color: "#ffffff",
                 padding: "0.5rem 1rem",
                 borderRadius: "6px",
                 cursor: "pointer",
@@ -39,15 +39,15 @@ export default function PauseOverlay({ isPaused, onTogglePause, onPauseRequest }
                 fontWeight: "600",
                 fontSize: "0.9rem",
                 transition: "all 0.2s ease",
-                boxShadow: "0 4px 6px rgba(0,0,0,0.1)"
+                boxShadow: "0 4px 6px rgba(0, 0, 0,0.1)"
             }}
             onMouseOver={(e) => {
-                e.currentTarget.style.background = "rgba(15, 23, 42, 0.8)";
-                e.currentTarget.style.borderColor = "rgba(56, 189, 248, 0.5)";
+                e.currentTarget.style.background = "rgba(11, 15, 25, 0.92)";
+                e.currentTarget.style.borderColor = "rgba(0, 240, 255, 0.75)";
             }}
             onMouseOut={(e) => {
-                e.currentTarget.style.background = "rgba(15, 23, 42, 0.4)";
-                e.currentTarget.style.borderColor = "rgba(148, 163, 184, 0.2)";
+                e.currentTarget.style.background = "rgba(11, 15, 25, 0.72)";
+                e.currentTarget.style.borderColor = "rgba(0, 240, 255, 0.25)";
             }}
         >
             <span style={{ fontSize: "1.1rem" }}>||</span>
@@ -68,7 +68,7 @@ export default function PauseOverlay({ isPaused, onTogglePause, onPauseRequest }
                         <div className="pause-icon">⏸️</div>
                         <h2 className="pause-title">TRAINING PAUSED</h2>
                         <p className="pause-description">
-                            Telemetry capture and cognitive metrics logging are temporarily suspended.
+                            Game paused. Take a quick breather and resume whenever you are ready.
                         </p>
                         <button
                             className="pause-resume-btn"
@@ -78,14 +78,8 @@ export default function PauseOverlay({ isPaused, onTogglePause, onPauseRequest }
                         >
                             RESUME SESSION
                         </button>
-                        <div style={{ marginTop: '1.5rem', fontSize: '0.85rem', color: '#64748b', fontWeight: '500', letterSpacing: '0.05em' }}>
-                            Press <kbd style={{ background: 'rgba(255,255,255,0.1)', padding: '0.2rem 0.5rem', borderRadius: '4px', border: '1px solid rgba(255,255,255,0.2)', color: '#f8fafc', fontFamily: 'monospace' }}>P</kbd> or tap <strong style={{ color: '#94a3b8' }}>||</strong> to pause
-                        </div>
-                        <div style={{ marginTop: '2rem', padding: '1rem', background: 'rgba(0,0,0,0.2)', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.05)', textAlign: 'left' }}>
-                            <div style={{ color: '#94a3b8', fontSize: '0.8rem', fontWeight: 'bold', marginBottom: '0.25rem' }}>WHY DOES DIFFICULTY CHANGE?</div>
-                            <div style={{ color: '#cbd5e1', fontSize: '0.75rem', lineHeight: '1.5' }}>
-                                CogniCore uses Dynamic Difficulty Adjustment (DDA). Research by Moon & Seo (2020) and Chiotaki et al. (2023) shows that adapting challenges to your exact skill level maximizes cognitive flexibility, improves immersion, and eliminates test anxiety.
-                            </div>
+                        <div style={{ marginTop: '1.5rem', fontSize: '0.85rem', color: 'rgba(255, 255, 255, 0.65)', fontWeight: '500', letterSpacing: '0.05em' }}>
+                            Press <kbd style={{ background: 'rgba(255, 255, 255,0.1)', padding: '0.2rem 0.5rem', borderRadius: '4px', border: '1px solid rgba(0, 240, 255, 0.35)', color: '#ffffff', fontFamily: 'monospace' }}>P</kbd> or tap <strong style={{ color: '#00f0ff' }}>||</strong> to resume
                         </div>
                     </div>
                 </div>

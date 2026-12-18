@@ -127,31 +127,31 @@ export default function PriorityQueueGame({
             display: 'flex', flexDirection: 'column',
             alignItems: 'center', justifyContent: 'center',
             width: '100%', maxWidth: '1200px', minHeight: 'auto',
-            background: 'linear-gradient(135deg, #020209 0%, #041208 50%, #020a04 100%)',
-            color: '#f8fafc', fontFamily: 'system-ui, -apple-system, sans-serif',
+            background: 'linear-gradient(135deg, #0b0f19 0%, #0b0f19 50%, #0b0f19 100%)',
+            color: '#ffffff', fontFamily: 'system-ui, -apple-system, sans-serif',
             borderRadius: '12px',
-            boxShadow: '0 10px 30px rgba(0,0,0,0.6), inset 0 1px 1px rgba(34,197,94,0.06)',
-            border: '1px solid rgba(34,197,94,0.12)',
+            boxShadow: '0 10px 30px rgba(0, 0, 0,0.6), inset 0 1px 1px rgba(0, 240, 255,0.06)',
+            border: '1px solid rgba(0, 240, 255,0.12)',
             padding: '2rem', textAlign: 'center', boxSizing: 'border-box'
         },
         card: {
-            background: 'rgba(4,18,8,0.7)', backdropFilter: 'blur(16px)',
-            borderRadius: '18px', border: '1px solid rgba(34,197,94,0.14)',
+            background: 'rgba(11, 15, 25,0.7)', backdropFilter: 'blur(16px)',
+            borderRadius: '18px', border: '1px solid rgba(0, 240, 255,0.14)',
             padding: '2.5rem', width: '100%', maxWidth: '520px',
-            boxShadow: '0 20px 50px rgba(0,0,0,0.5)'
+            boxShadow: '0 20px 50px rgba(0, 0, 0,0.5)'
         },
         title: {
             fontSize: '2.4rem', fontWeight: '800',
-            background: 'linear-gradient(to right, #22c55e, #4ade80)',
+            background: 'linear-gradient(to right, #00f0ff, #00f0ff)',
             WebkitBackgroundClip: 'text', backgroundClip: 'text',
             WebkitTextFillColor: 'transparent', color: 'transparent',
             marginBottom: '0.4rem', letterSpacing: '-0.02em', display: 'inline-block'
         },
-        subtitle: { fontSize: '0.92rem', color: '#94a3b8', marginBottom: '0.5rem', lineHeight: '1.5' },
+        subtitle: { fontSize: '0.92rem', color: 'rgba(255, 255, 255, 0.72)', marginBottom: '0.5rem', lineHeight: '1.5' },
         badge: {
             display: 'inline-block', padding: '0.2rem 0.8rem', borderRadius: '9999px',
-            background: 'rgba(34,197,94,0.08)', border: '1px solid rgba(34,197,94,0.2)',
-            color: '#4ade80', fontSize: '0.75rem', fontWeight: '600',
+            background: 'rgba(0, 240, 255,0.08)', border: '1px solid rgba(0, 240, 255,0.2)',
+            color: '#00f0ff', fontSize: '0.75rem', fontWeight: '600',
             marginBottom: '1.8rem', letterSpacing: '0.05em'
         },
         featureGrid: {
@@ -159,50 +159,50 @@ export default function PriorityQueueGame({
             gap: '0.75rem', marginBottom: '2rem', textAlign: 'left'
         },
         featureItem: {
-            background: 'rgba(34,197,94,0.04)', border: '1px solid rgba(34,197,94,0.1)',
+            background: 'rgba(0, 240, 255,0.04)', border: '1px solid rgba(0, 240, 255,0.1)',
             borderRadius: '10px', padding: '0.75rem',
-            fontSize: '0.78rem', color: '#94a3b8'
+            fontSize: '0.78rem', color: 'rgba(255, 255, 255, 0.72)'
         },
         featureIcon: { fontSize: '1.1rem', display: 'block', marginBottom: '0.3rem' },
         inputLabel: {
-            display: 'block', fontSize: '0.8rem', color: '#64748b',
+            display: 'block', fontSize: '0.8rem', color: 'rgba(255, 255, 255, 0.72)',
             fontWeight: '600', marginBottom: '0.4rem',
             textAlign: 'left', textTransform: 'uppercase', letterSpacing: '0.06em'
         },
         input: {
             width: '100%', padding: '0.75rem 1rem',
-            background: '#020209', border: '1.5px solid #14532d',
+            background: '#0b0f19', border: '1.5px solid #0b0f19',
             borderRadius: '8px', color: '#ffffff', fontSize: '1rem',
             marginBottom: '1.25rem', outline: 'none', boxSizing: 'border-box'
         },
         button: {
             width: '100%', padding: '0.85rem 1.5rem',
-            background: 'linear-gradient(135deg, #16a34a, #15803d)',
-            border: 'none', borderRadius: '10px', color: '#ffffff',
+            background: '#00f0ff',
+            border: 'none', borderRadius: '10px', color: '#0b0f19',
             fontSize: '1rem', fontWeight: '700', cursor: 'pointer',
-            boxShadow: '0 4px 20px rgba(34,197,94,0.2)', letterSpacing: '0.03em'
+            boxShadow: '0 4px 20px rgba(0, 240, 255,0.2)', letterSpacing: '0.03em'
         },
         errorMsg: {
-            color: '#ef4444', background: 'rgba(239,68,68,0.08)',
-            border: '1px solid rgba(239,68,68,0.2)',
+            color: '#00f0ff', background: 'rgba(0, 240, 255,0.08)',
+            border: '1px solid rgba(0, 240, 255,0.2)',
             padding: '0.75rem', borderRadius: '8px',
             fontSize: '0.85rem', marginBottom: '1.25rem'
         },
         canvasWrapper: {
             width: '100%', height: '85vh', 
             borderRadius: '14px', overflow: 'hidden',
-            border: '1px solid rgba(34,197,94,0.18)',
-            boxShadow: '0 20px 40px rgba(0,0,0,0.5), 0 0 60px rgba(34,197,94,0.04)'
+            border: '1px solid rgba(0, 240, 255,0.18)',
+            boxShadow: '0 20px 40px rgba(0, 0, 0,0.5), 0 0 60px rgba(0, 240, 255,0.04)'
         },
         statRow: {
             display: 'flex', justifyContent: 'space-between',
-            padding: '0.75rem 0', borderBottom: '1px solid rgba(255,255,255,0.04)'
+            padding: '0.75rem 0', borderBottom: '1px solid rgba(255, 255, 255,0.04)'
         },
-        statVal: { fontWeight: '700', color: '#22c55e' },
+        statVal: { fontWeight: '700', color: '#00f0ff' },
         archetypeBadge: {
             display: 'inline-block', padding: '0.5rem 1.2rem', borderRadius: '9999px',
-            background: 'rgba(34,197,94,0.1)', border: '1px solid rgba(34,197,94,0.28)',
-            color: '#4ade80', fontWeight: 'bold', marginTop: '0.5rem', fontSize: '1.05rem'
+            background: 'rgba(0, 240, 255,0.1)', border: '1px solid rgba(0, 240, 255,0.28)',
+            color: '#00f0ff', fontWeight: 'bold', marginTop: '0.5rem', fontSize: '1.05rem'
         }
     };
 
@@ -221,7 +221,7 @@ export default function PriorityQueueGame({
                     <div style={S.featureItem}><span style={S.featureIcon}><GameIcon name="run" /></span>Animated conveyor belt</div>
                     <div style={S.featureItem}><span style={S.featureIcon}><GameIcon name="hand" /></span>Drag &amp; drop sorting</div>
                     <div style={S.featureItem}><span style={S.featureIcon}><GameIcon name="target" /></span>Eisenhower matrix logic</div>
-                    <div style={S.featureItem}><span style={S.featureIcon}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style={{filter:'drop-shadow(0 0 4px rgba(250,204,21,0.9))'}} xmlns="http://www.w3.org/2000/svg"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="#facc15"/></svg></span>Speed-bonus scoring</div>
+                    <div style={S.featureItem}><span style={S.featureIcon}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style={{filter:'drop-shadow(0 0 4px rgba(0, 240, 255,0.9))'}} xmlns="http://www.w3.org/2000/svg"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="#00f0ff"/></svg></span>Speed-bonus scoring</div>
                 </div>
 
                 {error && <div style={S.errorMsg}>{error}</div>}
@@ -244,14 +244,14 @@ export default function PriorityQueueGame({
             <div style={S.card}>
                 <div style={{
                     width: '42px', height: '42px',
-                    border: '4px solid rgba(34,197,94,0.15)',
-                    borderTop: '4px solid #22c55e',
+                    border: '4px solid rgba(0, 240, 255,0.15)',
+                    borderTop: '4px solid #00f0ff',
                     borderRadius: '50%', margin: '0 auto 1.5rem auto',
                     animation: 'spin 1s linear infinite'
                 }} />
                 <style>{`@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}`}</style>
-                <h3 style={{ color: '#4ade80', marginBottom: '0.5rem' }}>Loading Task Queue...</h3>
-                <p style={{ color: '#4b5563', fontSize: '0.875rem' }}>Calibrating triage difficulty...</p>
+                <h3 style={{ color: '#00f0ff', marginBottom: '0.5rem' }}>Loading Task Queue...</h3>
+                <p style={{ color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.875rem' }}>Calibrating triage difficulty...</p>
             </div>
         </div>
     );
@@ -265,7 +265,7 @@ export default function PriorityQueueGame({
 
     if (gameState === 'FINISHED') {
         const acc   = Math.round((finalStats?.accuracy || 0) * 100);
-        const grade = acc >= 80 ? '#4ade80' : acc >= 50 ? '#f59e0b' : '#ef4444';
+        const grade = acc >= 80 ? '#00f0ff' : acc >= 50 ? '#00f0ff' : '#00f0ff';
         return (
             <div style={S.overlay}>
                 <div style={S.card}>
@@ -274,11 +274,11 @@ export default function PriorityQueueGame({
 
                     <div style={{ marginBottom: '2rem', textAlign: 'left' }}>
                         {[
-                            ['trophy', 'Final Score',         finalStats?.score,              '#4ade80'],
-                            ['check',  'Correct Triage',      finalStats?.hits,               '#22c55e'],
-                            ['x',      'Missed / Wrong Bin',  finalStats?.misses,             '#ef4444'],
+                            ['trophy', 'Final Score',         finalStats?.score,              '#00f0ff'],
+                            ['check',  'Correct Triage',      finalStats?.hits,               '#00f0ff'],
+                            ['x',      'Missed / Wrong Bin',  finalStats?.misses,             '#00f0ff'],
                             ['target', 'Triage Accuracy',     `${acc}%`,                      grade],
-                            ['trend',  'Peak DDA Level',      `Level ${finalStats?.peakDifficulty ?? finalStats?.difficultyLevel ?? finalStats?.difficulty ?? 1}`, '#22c55e'],
+                            ['trend',  'Peak DDA Level',      `Level ${finalStats?.peakDifficulty ?? finalStats?.difficultyLevel ?? finalStats?.difficulty ?? 1}`, '#00f0ff'],
                         ].map(([icon, label, val, col]) => (
                             <div key={label} style={S.statRow}>
                                 <span><GameIcon name={icon} inline /> {label}</span>
@@ -289,11 +289,11 @@ export default function PriorityQueueGame({
 
                     {cognitiveProfile && (
                         <div style={{ marginBottom: '2rem' }}>
-                            <div style={{ fontSize: '0.8rem', color: '#64748b', marginBottom: '0.4rem' }}>
+                            <div style={{ fontSize: '0.8rem', color: 'rgba(255, 255, 255, 0.72)', marginBottom: '0.4rem' }}>
                                 Predicted Cognitive Archetype
                             </div>
                             <div style={S.archetypeBadge}>{cognitiveProfile.archetype}</div>
-                            <div style={{ fontSize: '0.72rem', color: '#4b5563', marginTop: '0.3rem' }}>
+                            <div style={{ fontSize: '0.72rem', color: 'rgba(255, 255, 255, 0.72)', marginTop: '0.3rem' }}>
                                 Confidence: {Math.round(cognitiveProfile.confidence_score * 100)}%
                             </div>
                         </div>

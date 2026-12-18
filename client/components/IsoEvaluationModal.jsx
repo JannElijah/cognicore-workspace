@@ -149,7 +149,7 @@ function IsoEvaluationModal({ isOpen, onClose, onSubmitted }) {
         left: 0,
         width: '100%',
         height: '100%',
-        background: 'rgba(2, 6, 23, 0.85)',
+        background: 'rgba(11, 15, 25, 0.85)',
         backdropFilter: 'blur(8px)',
         zIndex: 10000,
         display: 'flex',
@@ -160,8 +160,8 @@ function IsoEvaluationModal({ isOpen, onClose, onSubmitted }) {
     >
       <div
         style={{
-          background: 'rgba(15, 23, 42, 0.96)',
-          border: '1px solid rgba(56, 189, 248, 0.25)',
+          background: 'rgba(11, 15, 25, 0.96)',
+          border: '1px solid rgba(0, 240, 255, 0.25)',
           borderRadius: '16px',
           width: '100%',
           maxWidth: '680px',
@@ -175,7 +175,7 @@ function IsoEvaluationModal({ isOpen, onClose, onSubmitted }) {
           style={{
             flexShrink: 0,
             padding: '1.25rem 1.5rem',
-            borderBottom: '1px solid rgba(148, 163, 184, 0.14)',
+            borderBottom: '1px solid rgba(255, 255, 255, 0.14)',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
@@ -183,10 +183,10 @@ function IsoEvaluationModal({ isOpen, onClose, onSubmitted }) {
           }}
         >
           <div>
-            <h2 id="iso-modal-title" style={{ color: '#f8fafc', margin: 0, fontSize: '1.25rem', fontWeight: 700 }}>
+            <h2 id="iso-modal-title" style={{ color: '#ffffff', margin: 0, fontSize: '1.25rem', fontWeight: 700 }}>
               ISO 25010 Software Quality Evaluation
             </h2>
-            <p style={{ color: '#94a3b8', margin: '0.25rem 0 0 0', fontSize: '0.82rem' }}>
+            <p style={{ color: 'rgba(255, 255, 255, 0.72)', margin: '0.25rem 0 0 0', fontSize: '0.82rem' }}>
               Rate each dimension from 1 (Poor) to 5 (Excellent).
             </p>
           </div>
@@ -197,9 +197,9 @@ function IsoEvaluationModal({ isOpen, onClose, onSubmitted }) {
             disabled={submitting}
             style={{
               background: 'transparent',
-              border: '1px solid rgba(148, 163, 184, 0.25)',
+              border: '1px solid rgba(255, 255, 255, 0.25)',
               borderRadius: '8px',
-              color: '#cbd5e1',
+              color: 'rgba(255, 255, 255, 0.72)',
               fontSize: '0.9rem',
               padding: '0.35rem 0.65rem',
               cursor: submitting ? 'not-allowed' : 'pointer'
@@ -212,8 +212,8 @@ function IsoEvaluationModal({ isOpen, onClose, onSubmitted }) {
         <div style={{ overflowY: 'auto', padding: '1.25rem 1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <div
             style={{
-              background: 'rgba(56, 189, 248, 0.08)',
-              border: '1px solid rgba(56, 189, 248, 0.2)',
+              background: 'rgba(0, 240, 255, 0.08)',
+              border: '1px solid rgba(0, 240, 255, 0.2)',
               borderRadius: '10px',
               padding: '0.75rem 1rem',
               display: 'flex',
@@ -224,7 +224,7 @@ function IsoEvaluationModal({ isOpen, onClose, onSubmitted }) {
               fontSize: '0.85rem'
             }}
           >
-            <span style={{ color: '#bae6fd', fontWeight: 600 }}>
+            <span style={{ color: '#ffffff', fontWeight: 600 }}>
               {loadingSummary && !summary
                 ? 'Loading live ISO 25010 summary...'
                 : summary && summary.count > 0
@@ -243,7 +243,7 @@ function IsoEvaluationModal({ isOpen, onClose, onSubmitted }) {
                   key={criterion.key}
                   style={{
                     background: 'rgba(255, 255, 255, 0.03)',
-                    border: '1px solid rgba(148, 163, 184, 0.14)',
+                    border: '1px solid rgba(255, 255, 255, 0.14)',
                     borderRadius: '10px',
                     padding: '0.85rem 1rem',
                     display: 'flex',
@@ -255,16 +255,16 @@ function IsoEvaluationModal({ isOpen, onClose, onSubmitted }) {
                 >
                   <div style={{ flex: '1 1 260px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                      <span style={{ color: '#f8fafc', fontWeight: 700, fontSize: '0.92rem' }}>
+                      <span style={{ color: '#ffffff', fontWeight: 700, fontSize: '0.92rem' }}>
                         {criterion.label}
                       </span>
                       {avgValue !== null && (
-                        <span style={{ color: '#38bdf8', fontSize: '0.75rem', fontWeight: 600 }}>
+                        <span style={{ color: '#00f0ff', fontSize: '0.75rem', fontWeight: 600 }}>
                           Avg: {avgValue}/5
                         </span>
                       )}
                     </div>
-                    <div style={{ color: '#94a3b8', fontSize: '0.78rem', marginTop: '0.2rem' }}>
+                    <div style={{ color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.78rem', marginTop: '0.2rem' }}>
                       {criterion.description}
                     </div>
                   </div>
@@ -288,10 +288,10 @@ function IsoEvaluationModal({ isOpen, onClose, onSubmitted }) {
                             height: '34px',
                             borderRadius: '8px',
                             border: isSelected
-                              ? '1px solid #38bdf8'
-                              : '1px solid rgba(148, 163, 184, 0.25)',
-                            background: isSelected ? '#38bdf8' : 'rgba(15, 23, 42, 0.8)',
-                            color: isSelected ? '#0f172a' : '#cbd5e1',
+                              ? '1px solid #00f0ff'
+                              : '1px solid rgba(255, 255, 255, 0.25)',
+                            background: isSelected ? '#00f0ff' : 'rgba(11, 15, 25, 0.8)',
+                            color: isSelected ? '#0b0f19' : 'rgba(255, 255, 255, 0.72)',
                             fontWeight: 700,
                             fontSize: '0.85rem',
                             cursor: 'pointer'
@@ -310,9 +310,9 @@ function IsoEvaluationModal({ isOpen, onClose, onSubmitted }) {
               <div
                 role="alert"
                 style={{
-                  background: 'rgba(239, 68, 68, 0.14)',
-                  border: '1px solid rgba(239, 68, 68, 0.35)',
-                  color: '#fca5a5',
+                  background: 'rgba(0, 240, 255, 0.14)',
+                  border: '1px solid rgba(0, 240, 255, 0.35)',
+                  color: '#ffffff',
                   borderRadius: '8px',
                   padding: '0.65rem 0.85rem',
                   fontSize: '0.85rem'
@@ -326,9 +326,9 @@ function IsoEvaluationModal({ isOpen, onClose, onSubmitted }) {
               <div
                 role="status"
                 style={{
-                  background: 'rgba(74, 222, 128, 0.14)',
-                  border: '1px solid rgba(74, 222, 128, 0.35)',
-                  color: '#86efac',
+                  background: 'rgba(0, 240, 255, 0.14)',
+                  border: '1px solid rgba(0, 240, 255, 0.35)',
+                  color: '#00f0ff',
                   borderRadius: '8px',
                   padding: '0.65rem 0.85rem',
                   fontSize: '0.85rem'
@@ -346,9 +346,9 @@ function IsoEvaluationModal({ isOpen, onClose, onSubmitted }) {
                 style={{
                   padding: '0.55rem 1rem',
                   borderRadius: '8px',
-                  border: '1px solid rgba(148, 163, 184, 0.28)',
+                  border: '1px solid rgba(255, 255, 255, 0.28)',
                   background: 'transparent',
-                  color: '#cbd5e1',
+                  color: 'rgba(255, 255, 255, 0.72)',
                   fontWeight: 600,
                   cursor: submitting ? 'not-allowed' : 'pointer'
                 }}
@@ -362,8 +362,8 @@ function IsoEvaluationModal({ isOpen, onClose, onSubmitted }) {
                   padding: '0.55rem 1.25rem',
                   borderRadius: '8px',
                   border: 'none',
-                  background: submitting ? 'rgba(56, 189, 248, 0.5)' : '#38bdf8',
-                  color: '#0f172a',
+                  background: submitting ? 'rgba(0, 240, 255, 0.5)' : '#00f0ff',
+                  color: '#0b0f19',
                   fontWeight: 700,
                   cursor: submitting ? 'not-allowed' : 'pointer'
                 }}

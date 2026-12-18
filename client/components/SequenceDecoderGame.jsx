@@ -162,30 +162,30 @@ const handleRestart = () => {
             maxWidth: '1200px',
             minHeight: 'auto',
             height: 'auto',
-            background: 'linear-gradient(135deg, #020617 0%, #0c1a2e 50%, #0f172a 100%)',
-            color: '#f8fafc',
+            background: 'linear-gradient(135deg, #0b0f19 0%, #0b0f19 50%, #0b0f19 100%)',
+            color: '#ffffff',
             fontFamily: 'system-ui, -apple-system, sans-serif',
             borderRadius: '12px',
-            boxShadow: '0 10px 30px rgba(0,0,0,0.6), inset 0 1px 1px rgba(6,182,212,0.08)',
-            border: '1px solid rgba(6,182,212,0.15)',
+            boxShadow: '0 10px 30px rgba(0, 0, 0,0.6), inset 0 1px 1px rgba(0, 240, 255,0.08)',
+            border: '1px solid rgba(0, 240, 255,0.15)',
             padding: '2rem',
             textAlign: 'center',
             boxSizing: 'border-box'
         },
         card: {
-            background: 'rgba(15, 23, 42, 0.6)',
+            background: 'rgba(11, 15, 25, 0.6)',
             backdropFilter: 'blur(16px)',
             borderRadius: '18px',
-            border: '1px solid rgba(6,182,212,0.12)',
+            border: '1px solid rgba(0, 240, 255,0.12)',
             padding: '2.5rem',
             width: '100%',
             maxWidth: '520px',
-            boxShadow: '0 20px 50px rgba(0,0,0,0.4), 0 0 40px rgba(6,182,212,0.04)'
+            boxShadow: '0 20px 50px rgba(0, 0, 0,0.4), 0 0 40px rgba(0, 240, 255,0.04)'
         },
         title: {
             fontSize: '2.4rem',
             fontWeight: '800',
-            background: 'linear-gradient(to right, #06b6d4, #a78bfa)',
+            background: 'linear-gradient(to right, #00f0ff, #00f0ff)',
             WebkitBackgroundClip: 'text',
             backgroundClip: 'text',
             WebkitTextFillColor: 'transparent',
@@ -196,7 +196,7 @@ const handleRestart = () => {
         },
         subtitle: {
             fontSize: '0.95rem',
-            color: '#64748b',
+            color: 'rgba(255, 255, 255, 0.72)',
             marginBottom: '0.5rem',
             lineHeight: '1.5'
         },
@@ -204,9 +204,9 @@ const handleRestart = () => {
             display: 'inline-block',
             padding: '0.2rem 0.8rem',
             borderRadius: '9999px',
-            background: 'rgba(6,182,212,0.1)',
-            border: '1px solid rgba(6,182,212,0.2)',
-            color: '#06b6d4',
+            background: 'rgba(0, 240, 255,0.1)',
+            border: '1px solid rgba(0, 240, 255,0.2)',
+            color: '#00f0ff',
             fontSize: '0.75rem',
             fontWeight: '600',
             marginBottom: '1.8rem',
@@ -220,12 +220,12 @@ const handleRestart = () => {
             textAlign: 'left'
         },
         featureItem: {
-            background: 'rgba(6,182,212,0.05)',
-            border: '1px solid rgba(6,182,212,0.1)',
+            background: 'rgba(0, 240, 255,0.05)',
+            border: '1px solid rgba(0, 240, 255,0.1)',
             borderRadius: '10px',
             padding: '0.75rem',
             fontSize: '0.8rem',
-            color: '#94a3b8'
+            color: 'rgba(255, 255, 255, 0.72)'
         },
         featureIcon: {
             fontSize: '1.1rem',
@@ -235,7 +235,7 @@ const handleRestart = () => {
         inputLabel: {
             display: 'block',
             fontSize: '0.8rem',
-            color: '#475569',
+            color: 'rgba(255, 255, 255, 0.72)',
             fontWeight: '600',
             marginBottom: '0.4rem',
             textAlign: 'left',
@@ -245,8 +245,8 @@ const handleRestart = () => {
         input: {
             width: '100%',
             padding: '0.75rem 1rem',
-            background: '#020617',
-            border: '1.5px solid #1e293b',
+            background: '#0b0f19',
+            border: '1.5px solid #0b0f19',
             borderRadius: '8px',
             color: '#ffffff',
             fontSize: '1rem',
@@ -258,21 +258,21 @@ const handleRestart = () => {
         button: {
             width: '100%',
             padding: '0.85rem 1.5rem',
-            background: 'linear-gradient(135deg, #0891b2, #7c3aed)',
+            background: '#00f0ff',
             border: 'none',
             borderRadius: '10px',
-            color: '#ffffff',
+            color: '#0b0f19',
             fontSize: '1rem',
             fontWeight: '700',
             cursor: 'pointer',
-            boxShadow: '0 4px 20px rgba(6,182,212,0.25)',
+            boxShadow: '0 4px 20px rgba(0, 240, 255,0.25)',
             transition: 'all 0.2s',
             letterSpacing: '0.03em'
         },
         errorMsg: {
-            color: '#ef4444',
-            background: 'rgba(239,68,68,0.08)',
-            border: '1px solid rgba(239,68,68,0.2)',
+            color: '#00f0ff',
+            background: 'rgba(0, 240, 255,0.08)',
+            border: '1px solid rgba(0, 240, 255,0.2)',
             padding: '0.75rem',
             borderRadius: '8px',
             fontSize: '0.85rem',
@@ -284,26 +284,26 @@ const handleRestart = () => {
             
             borderRadius: '14px',
             overflow: 'hidden',
-            border: '1px solid rgba(6,182,212,0.2)',
-            boxShadow: '0 20px 40px rgba(0,0,0,0.5), 0 0 60px rgba(6,182,212,0.06)'
+            border: '1px solid rgba(0, 240, 255,0.2)',
+            boxShadow: '0 20px 40px rgba(0, 0, 0,0.5), 0 0 60px rgba(0, 240, 255,0.06)'
         },
         statRow: {
             display: 'flex',
             justifyContent: 'space-between',
             padding: '0.75rem 0',
-            borderBottom: '1px solid rgba(255,255,255,0.04)'
+            borderBottom: '1px solid rgba(255, 255, 255,0.04)'
         },
         statVal: {
             fontWeight: '700',
-            color: '#06b6d4'
+            color: '#00f0ff'
         },
         archetypeBadge: {
             display: 'inline-block',
             padding: '0.5rem 1.2rem',
             borderRadius: '9999px',
-            background: 'rgba(6,182,212,0.12)',
-            border: '1px solid rgba(6,182,212,0.3)',
-            color: '#06b6d4',
+            background: 'rgba(0, 240, 255,0.12)',
+            border: '1px solid rgba(0, 240, 255,0.3)',
+            color: '#00f0ff',
             fontWeight: 'bold',
             marginTop: '0.5rem',
             fontSize: '1.05rem'
@@ -347,8 +347,8 @@ const handleRestart = () => {
                         onChange={e => setInputUsername(e.target.value)}
                         placeholder="Enter username"
                         style={styles.input}
-                        onFocus={e => e.target.style.borderColor = '#06b6d4'}
-                        onBlur={e => e.target.style.borderColor = '#1e293b'}
+                        onFocus={e => e.target.style.borderColor = '#00f0ff'}
+                        onBlur={e => e.target.style.borderColor = '#0b0f19'}
                     />
 
                     <button
@@ -371,15 +371,15 @@ const handleRestart = () => {
                 <div className='premium-glass-card'>
                     <div style={{
                         width: '42px', height: '42px',
-                        border: '4px solid rgba(6,182,212,0.15)',
-                        borderTop: '4px solid #06b6d4',
+                        border: '4px solid rgba(0, 240, 255,0.15)',
+                        borderTop: '4px solid #00f0ff',
                         borderRadius: '50%',
                         margin: '0 auto 1.5rem auto',
                         animation: 'spin 1s linear infinite'
                     }} />
                     <style>{`@keyframes spin { 0%{transform:rotate(0deg)} 100%{transform:rotate(360deg)} }`}</style>
-                    <h3 style={{ color: '#06b6d4', marginBottom: '0.5rem' }}>Initializing Pattern Engine...</h3>
-                    <p style={{ color: '#475569', fontSize: '0.875rem' }}>Connecting to telemetry database...</p>
+                    <h3 style={{ color: '#00f0ff', marginBottom: '0.5rem' }}>Initializing Pattern Engine...</h3>
+                    <p style={{ color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.875rem' }}>Connecting to telemetry database...</p>
                 </div>
             </div>
         );
@@ -398,14 +398,14 @@ const handleRestart = () => {
     // ── FINISHED screen
     if (gameState === 'FINISHED') {
         const accuracy = Math.round((finalStats?.accuracy || 0) * 100);
-        const grade = accuracy >= 80 ? '#4ade80' : accuracy >= 50 ? '#f59e0b' : '#ef4444';
+        const grade = accuracy >= 80 ? '#00f0ff' : accuracy >= 50 ? '#00f0ff' : '#00f0ff';
 
         return (
             <div className='premium-overlay'>
                 <div className='premium-glass-card'>
                     <h1 style={{
                         ...styles.title,
-                        background: 'linear-gradient(to right, #4ade80, #06b6d4)',
+                        background: 'linear-gradient(to right, #00f0ff, #00f0ff)',
                         WebkitBackgroundClip: 'text',
                         backgroundClip: 'text'
                     }}>SESSION COMPLETE</h1>
@@ -413,8 +413,8 @@ const handleRestart = () => {
 
                     <div style={{ marginBottom: '2rem', textAlign: 'left' }}>
                         <div className='stat-row'>
-                            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style={{display:'inline',verticalAlign:'middle',marginRight:'4px',filter:'drop-shadow(0 0 4px rgba(251,191,36,0.8))'}} xmlns="http://www.w3.org/2000/svg"><path d="M6 2h12v10a6 6 0 01-12 0V2z" fill="#fbbf24"/><path d="M5 7H2a4 4 0 004 4M19 7h3a4 4 0 01-4 4" stroke="#fbbf24" strokeWidth="1.5" strokeLinecap="round"/><line x1="12" y1="18" x2="12" y2="21" stroke="#fbbf24" strokeWidth="1.5" strokeLinecap="round"/><line x1="8" y1="21" x2="16" y2="21" stroke="#fbbf24" strokeWidth="1.5" strokeLinecap="round"/></svg> Final Score</span>
-                            <span className="stat-val" style={{ color: '#4ade80'  }}>{finalStats?.score}</span>
+                            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style={{display:'inline',verticalAlign:'middle',marginRight:'4px',filter:'drop-shadow(0 0 4px rgba(0, 240, 255,0.8))'}} xmlns="http://www.w3.org/2000/svg"><path d="M6 2h12v10a6 6 0 01-12 0V2z" fill="#00f0ff"/><path d="M5 7H2a4 4 0 004 4M19 7h3a4 4 0 01-4 4" stroke="#00f0ff" strokeWidth="1.5" strokeLinecap="round"/><line x1="12" y1="18" x2="12" y2="21" stroke="#00f0ff" strokeWidth="1.5" strokeLinecap="round"/><line x1="8" y1="21" x2="16" y2="21" stroke="#00f0ff" strokeWidth="1.5" strokeLinecap="round"/></svg> Final Score</span>
+                            <span className="stat-val" style={{ color: '#00f0ff'  }}>{finalStats?.score}</span>
                         </div>
                         <div className='stat-row'>
                             <span><GameIcon name="check" inline /> Patterns Decoded</span>
@@ -422,18 +422,18 @@ const handleRestart = () => {
                         </div>
                         <div className='stat-row'>
                             <span><GameIcon name="x" inline /> Pattern Errors</span>
-                            <span className="stat-val" style={{ color: '#ef4444'  }}>{finalStats?.misses}</span>
+                            <span className="stat-val" style={{ color: '#00f0ff'  }}>{finalStats?.misses}</span>
                         </div>
                         <div className='stat-row'>
                             <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style={{display:'inline',verticalAlign:'middle',marginRight:'4px',filter:'drop-shadow(0 0 4px rgba(var(--rgb-primary),0.7))'}} xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" stroke="var(--color-primary)" strokeWidth="1.5"/><circle cx="12" cy="12" r="5" stroke="var(--color-primary)" strokeWidth="1.5"/><circle cx="12" cy="12" r="2" fill="var(--color-primary)"/></svg> Induction Accuracy</span>
                             <span className="stat-val" style={{ color: grade  }}>{accuracy}%</span>
                         </div>
                         <div className='stat-row'>
-                            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style={{display:'inline',verticalAlign:'middle',marginRight:'4px',filter:'drop-shadow(0 0 4px rgba(74,222,128,0.7))'}} xmlns="http://www.w3.org/2000/svg"><polyline points="2,17 8,11 13,16 22,7" stroke="#4ade80" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><polyline points="17,7 22,7 22,12" stroke="#4ade80" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg> Max Difficulty Achieved</span>
-                            <span className="stat-val" style={{ color: '#a78bfa'  }}>Level {finalStats?.difficultyLevel}</span>
+                            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style={{display:'inline',verticalAlign:'middle',marginRight:'4px',filter:'drop-shadow(0 0 4px rgba(0, 240, 255,0.7))'}} xmlns="http://www.w3.org/2000/svg"><polyline points="2,17 8,11 13,16 22,7" stroke="#00f0ff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><polyline points="17,7 22,7 22,12" stroke="#00f0ff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg> Max Difficulty Achieved</span>
+                            <span className="stat-val" style={{ color: '#00f0ff'  }}>Level {finalStats?.difficultyLevel}</span>
                         </div>
                         <div style={{ ...styles.statRow, border: 'none' }}>
-                            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style={{display:'inline',verticalAlign:'middle',marginRight:'4px',filter:'drop-shadow(0 0 4px rgba(250,204,21,0.9))'}} xmlns="http://www.w3.org/2000/svg"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="#facc15"/></svg> First Response Latency</span>
+                            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style={{display:'inline',verticalAlign:'middle',marginRight:'4px',filter:'drop-shadow(0 0 4px rgba(0, 240, 255,0.9))'}} xmlns="http://www.w3.org/2000/svg"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="#00f0ff"/></svg> First Response Latency</span>
                             <span className="stat-val" style={{ color: 'var(--color-primary)'  }}>
                                 {finalStats?.hesitation_ms ? `${Math.round(finalStats.hesitation_ms)}ms` : 'N/A'}
                             </span>
@@ -442,13 +442,13 @@ const handleRestart = () => {
 
                     {cognitiveProfile && (
                         <div style={{ marginBottom: '2rem' }}>
-                            <div style={{ fontSize: '0.8rem', color: '#475569', marginBottom: '0.4rem' }}>
+                            <div style={{ fontSize: '0.8rem', color: 'rgba(255, 255, 255, 0.72)', marginBottom: '0.4rem' }}>
                                 Cognitive Profile Archetype
                             </div>
                             <div style={styles.archetypeBadge}>
                                 {cognitiveProfile.archetype}
                             </div>
-                            <div style={{ fontSize: '0.72rem', color: '#334155', marginTop: '0.3rem' }}>
+                            <div style={{ fontSize: '0.72rem', color: '#0b0f19', marginTop: '0.3rem' }}>
                                 Confidence: {Math.round(cognitiveProfile.confidence_score * 100)}%
                             </div>
                         </div>

@@ -33,7 +33,7 @@ export default function DesktopRequiredModal({ isOpen, onClose, gameTitle }) {
         left: 0,
         right: 0,
         bottom: 0,
-        background: 'rgba(5, 10, 20, 0.85)',
+        background: 'rgba(11, 15, 25, 0.85)',
         backdropFilter: 'blur(16px)',
         WebkitBackdropFilter: 'blur(16px)',
         zIndex: 9999,
@@ -49,7 +49,7 @@ export default function DesktopRequiredModal({ isOpen, onClose, gameTitle }) {
     >
       <div 
         style={{
-          background: 'linear-gradient(145deg, rgba(15, 23, 42, 0.98), rgba(30, 41, 59, 0.95))',
+          background: 'linear-gradient(145deg, rgba(11, 15, 25, 0.98), rgba(11, 15, 25, 0.95))',
           border: '1px solid rgba(var(--rgb-primary, 56, 189, 248), 0.35)',
           boxShadow: '0 25px 60px rgba(0, 0, 0, 0.7), 0 0 30px rgba(var(--rgb-primary, 56, 189, 248), 0.2)',
           borderRadius: '20px',
@@ -58,7 +58,7 @@ export default function DesktopRequiredModal({ isOpen, onClose, gameTitle }) {
           padding: '2rem 1.75rem',
           textAlign: 'center',
           position: 'relative',
-          color: '#f8fafc',
+          color: '#ffffff',
           boxSizing: 'border-box'
         }}
       >
@@ -74,7 +74,7 @@ export default function DesktopRequiredModal({ isOpen, onClose, gameTitle }) {
             borderRadius: '50%',
             width: '32px',
             height: '32px',
-            color: '#94a3b8',
+            color: 'rgba(255, 255, 255, 0.72)',
             cursor: 'pointer',
             fontSize: '1.1rem',
             display: 'flex',
@@ -94,7 +94,7 @@ export default function DesktopRequiredModal({ isOpen, onClose, gameTitle }) {
               width: '84px',
               height: '84px',
               borderRadius: '24px',
-              background: 'radial-gradient(circle, rgba(var(--rgb-primary, 56, 189, 248), 0.25) 0%, rgba(15, 23, 42, 0) 70%)',
+              background: 'radial-gradient(circle, rgba(var(--rgb-primary, 56, 189, 248), 0.25) 0%, rgba(11, 15, 25, 0) 70%)',
               border: '1px solid rgba(var(--rgb-primary, 56, 189, 248), 0.4)',
               display: 'flex',
               alignItems: 'center',
@@ -102,7 +102,7 @@ export default function DesktopRequiredModal({ isOpen, onClose, gameTitle }) {
               boxShadow: '0 0 25px rgba(var(--rgb-primary, 56, 189, 248), 0.35)'
             }}
           >
-            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary, #38bdf8)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary, #00f0ff)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               <rect x="2" y="3" width="20" height="14" rx="2" />
               <line x1="8" y1="21" x2="16" y2="21" />
               <line x1="12" y1="17" x2="12" y2="21" />
@@ -117,9 +117,9 @@ export default function DesktopRequiredModal({ isOpen, onClose, gameTitle }) {
             display: 'inline-flex',
             alignItems: 'center',
             gap: '0.4rem',
-            background: 'rgba(239, 68, 68, 0.15)',
-            border: '1px solid rgba(239, 68, 68, 0.35)',
-            color: '#f87171',
+            background: 'rgba(0, 240, 255, 0.15)',
+            border: '1px solid rgba(0, 240, 255, 0.35)',
+            color: '#00f0ff',
             padding: '0.3rem 0.8rem',
             borderRadius: '9999px',
             fontSize: '0.75rem',
@@ -138,8 +138,8 @@ export default function DesktopRequiredModal({ isOpen, onClose, gameTitle }) {
         </h2>
 
         {/* Narrative text with Steam companion analogy */}
-        <p style={{ fontSize: '0.88rem', color: '#94a3b8', lineHeight: '1.55', margin: '0 0 1.25rem 0' }}>
-          Like Steam, our cognitive games are built exclusively for <strong style={{ color: '#e2e8f0' }}>Desktop Web</strong> to ensure scientific measurement validity (sub-10ms input precision and full-screen stimulus tracking).
+        <p style={{ fontSize: '0.88rem', color: 'rgba(255, 255, 255, 0.72)', lineHeight: '1.55', margin: '0 0 1.25rem 0' }}>
+          Like Steam, our cognitive games are built exclusively for <strong style={{ color: '#ffffff' }}>Desktop Web</strong> to ensure scientific measurement validity (sub-10ms input precision and full-screen stimulus tracking).
         </p>
 
         {/* Mobile Companion capabilities card */}
@@ -152,10 +152,10 @@ export default function DesktopRequiredModal({ isOpen, onClose, gameTitle }) {
             textAlign: 'left',
             marginBottom: '1.5rem',
             fontSize: '0.82rem',
-            color: '#cbd5e1'
+            color: 'rgba(255, 255, 255, 0.72)'
           }}
         >
-          <div style={{ fontWeight: 'bold', color: 'var(--color-primary, #38bdf8)', marginBottom: '0.4rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+          <div style={{ fontWeight: 'bold', color: 'var(--color-primary, #00f0ff)', marginBottom: '0.4rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
             <span>📱 Mobile Companion Features:</span>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.35rem' }}>
@@ -172,10 +172,10 @@ export default function DesktopRequiredModal({ isOpen, onClose, gameTitle }) {
             onClick={handleCopyLink}
             style={{
               padding: '0.85rem 1.25rem',
-              background: copied ? '#10b981' : 'linear-gradient(to right, var(--color-primary, #0284c7), var(--color-secondary, #a855f7))',
+              background: '#00f0ff',
               border: 'none',
               borderRadius: '10px',
-              color: '#ffffff',
+              color: '#0b0f19',
               fontWeight: 'bold',
               fontSize: '0.95rem',
               cursor: 'pointer',
@@ -207,7 +207,7 @@ export default function DesktopRequiredModal({ isOpen, onClose, gameTitle }) {
               background: 'rgba(255, 255, 255, 0.05)',
               border: '1px solid rgba(255, 255, 255, 0.1)',
               borderRadius: '10px',
-              color: '#cbd5e1',
+              color: 'rgba(255, 255, 255, 0.72)',
               fontWeight: '600',
               fontSize: '0.9rem',
               cursor: 'pointer',

@@ -26,10 +26,23 @@ class User(db.Model):
     achievements = db.relationship('UserAchievement', backref='user', cascade='all, delete')
     streak = db.relationship('UserStreak', backref='user', uselist=False, cascade='all, delete')
 
+class GameModule(db.Model):
+    __tablename__ = 'game_module'
+    module_id = db.Column(db.Integer, primary_key=True)
+    module_name = db.Column(db.String(255), nullable=False, unique=True)
+    cognitive_domain = db.Column(db.String(100), nullable=False)
+    description = db.Column(db.Text)
+    status = db.Column(db.String(50), default='active')
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+    # 1-to-Many Relationship: game_module -> game_sessions
+    sessions = db.relationship('GameSession', backref='module', lazy=True)
+
 class GameSession(db.Model):
     __tablename__ = 'game_sessions'
     id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(db.Integer, db.ForeignKey('users.id', ondelete='CASCADE'), index=True)
+    module_id = db.Column(db.Integer, db.ForeignKey('game_module.module_id', ondelete='SET NULL'), index=True, nullable=True)
     game_type = db.Column(db.String(255), nullable=False)
     game_mode = db.Column(db.String(50), default='timed')
     current_smooth_difficulty = db.Column(db.Float, default=1.0)

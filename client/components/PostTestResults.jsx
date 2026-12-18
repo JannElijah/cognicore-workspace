@@ -19,11 +19,18 @@ export default function PostTestResults({
   const [radarViewMode, setRadarViewMode] = useState('overlay');
 
   const domains = [
-    { key: 'spatial_visual_memory', label: 'Spatial-Visual', labelLong: 'Spatial-Visual Memory', color: '#4ade80' },
-    { key: 'logical_mathematical', label: 'Logical-Math', labelLong: 'Logical-Mathematical', color: '#f59e0b' },
-    { key: 'reflexes_and_focus', label: 'Reflexes & Focus', labelLong: 'Reflexes & Focus', color: '#60a5fa' },
-    { key: 'executive_strategy', label: 'Executive Strategy', labelLong: 'Executive Strategy', color: '#c084fc' }
+    { key: 'spatial_visual_memory', label: 'Spatial-Visual', labelLong: 'Spatial-Visual Memory', color: '#00f0ff' },
+    { key: 'logical_mathematical', label: 'Logical-Math', labelLong: 'Logical-Mathematical', color: '#00f0ff' },
+    { key: 'reflexes_and_focus', label: 'Reflexes & Focus', labelLong: 'Reflexes & Focus', color: '#00f0ff' },
+    { key: 'executive_strategy', label: 'Executive Strategy', labelLong: 'Executive Strategy', color: '#00f0ff' }
   ];
+
+  // Calculate Confidence Score
+  const confidenceScore = evaluationReport?.confidence_score !== undefined
+    ? Math.round(evaluationReport.confidence_score * 100)
+    : (evaluationReport?.cognitive_profile?.confidence_score !== undefined
+      ? Math.round(evaluationReport.cognitive_profile.confidence_score * 100)
+      : 75);
 
   // Calculate Overall Stats & Deltas
   const totalPre = domains.reduce((sum, d) => sum + (preScores?.[d.key] || 0), 0);
@@ -33,7 +40,7 @@ export default function PostTestResults({
   const netChange = totalPost - totalPre;
   const pctChange = avgPre > 0 ? Math.round(((avgPost - avgPre) / avgPre) * 1000) / 10 : 0;
   
-  let maxGrowth = { label: 'None', delta: 0, color: '#94a3b8' };
+  let maxGrowth = { label: 'None', delta: 0, color: 'rgba(255, 255, 255, 0.72)' };
   domains.forEach(d => {
     const delta = (postScores?.[d.key] || 0) - (preScores?.[d.key] || 0);
     if (delta > maxGrowth.delta) maxGrowth = { label: d.label, delta, color: d.color };
@@ -79,8 +86,8 @@ export default function PostTestResults({
 
     const formatInline = (str) => {
       if (!str) return '';
-      let res = str.replace(/\*\*(.*?)\*\*/g, '<strong style="color: #f1f5f9; font-weight: 700">$1</strong>');
-      res = res.replace(/(?<!\*)\*(?!\*)(.*?)(?<!\*)\*(?!\*)/g, '<em style="color: #cbd5e1">$1</em>');
+      let res = str.replace(/\*\*(.*?)\*\*/g, '<strong style="color: #ffffff; font-weight: 700">$1</strong>');
+      res = res.replace(/(?<!\*)\*(?!\*)(.*?)(?<!\*)\*(?!\*)/g, '<em style="color: rgba(255, 255, 255, 0.72)">$1</em>');
       return res;
     };
 
@@ -162,19 +169,19 @@ return (
               margin: 0, 
               letterSpacing: '0.06em', 
               textTransform: 'uppercase',
-              textShadow: '0 0 25px rgba(56, 189, 248, 0.4)'
+              textShadow: '0 0 25px rgba(0, 240, 255, 0.4)'
             }}
           >
             Cognitive Assessment Complete
           </h1>
           <div style={{ display: isMobile ? 'none' : 'block', opacity: 0.85 }}>
             <svg width="84" height="24" viewBox="0 0 84 24" fill="none">
-              <path d="M0 12h24l4-8 6 16 5-12 4 8 5-4h36" stroke="#2dd4bf" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M0 12h24l4-8 6 16 5-12 4 8 5-4h36" stroke="#00f0ff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </div>
         </div>
-        <p style={{ color: '#94a3b8', fontSize: isMobile ? '0.85rem' : '0.95rem', margin: '0.4rem 0 0 0' }}>
-          Subject: <strong style={{ color: '#38bdf8' }}>{currentUser || 'Guest'}</strong> <span style={{ opacity: 0.5, margin: '0 0.5rem' }}>|</span> Post-Intervention Analysis
+        <p style={{ color: 'rgba(255, 255, 255, 0.72)', fontSize: isMobile ? '0.85rem' : '0.95rem', margin: '0.4rem 0 0 0' }}>
+          Subject: <strong style={{ color: '#00f0ff' }}>{currentUser || 'Guest'}</strong> <span style={{ opacity: 0.5, margin: '0 0.5rem' }}>|</span> Post-Intervention Analysis
         </p>
       </div>
 
@@ -193,9 +200,9 @@ return (
         {/* ======================================================== */}
         <div 
           style={{ 
-            background: 'linear-gradient(150deg, rgba(15, 23, 42, 0.95), rgba(8, 14, 28, 0.96))', 
+            background: 'linear-gradient(150deg, rgba(11, 15, 25, 0.96), rgba(11, 15, 25, 0.88))', 
             borderRadius: '16px', 
-            border: '1px solid rgba(56, 189, 248, 0.28)', 
+            border: '1px solid rgba(0, 240, 255, 0.28)', 
             boxShadow: '0 12px 35px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05)',
             padding: isMobile ? '1.25rem 1rem' : '1.5rem',
             display: 'flex',
@@ -208,14 +215,14 @@ return (
               <span style={{ 
                 fontSize: '0.92rem', 
                 fontWeight: '700', 
-                color: '#f8fafc', 
+                color: '#ffffff', 
                 letterSpacing: '0.08em', 
                 textTransform: 'uppercase',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.5rem'
               }}>
-                <span style={{ color: '#38bdf8' }}>■</span> Quantitative Delta & Metrics
+                <span style={{ color: '#00f0ff' }}>■</span> Quantitative Delta & Metrics
               </span>
             </div>
 
@@ -223,8 +230,8 @@ return (
             <div style={{ marginBottom: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
               {/* Primary Featured Metric: Net Cognitive Shift */}
               <div style={{ 
-                background: 'linear-gradient(135deg, rgba(74, 222, 128, 0.12) 0%, rgba(15, 23, 42, 0.75) 100%)', 
-                border: '1px solid rgba(74, 222, 128, 0.35)', 
+                background: 'linear-gradient(135deg, rgba(0, 240, 255, 0.12) 0%, rgba(11, 15, 25, 0.75) 100%)', 
+                border: '1px solid rgba(0, 240, 255, 0.35)', 
                 borderRadius: '10px', 
                 padding: '0.75rem 1rem', 
                 display: 'flex',
@@ -233,25 +240,25 @@ return (
                 boxShadow: '0 4px 15px rgba(0, 0, 0, 0.35)'
               }}>
                 <div>
-                  <div style={{ color: '#94a3b8', fontSize: '0.68rem', textTransform: 'uppercase', fontWeight: '700', letterSpacing: '0.05em' }}>
+                  <div style={{ color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.68rem', textTransform: 'uppercase', fontWeight: '700', letterSpacing: '0.05em' }}>
                     Net Cognitive Shift
                   </div>
-                  <div style={{ color: '#cbd5e1', fontSize: '0.74rem', marginTop: '0.15rem', opacity: 0.85 }}>
+                  <div style={{ color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.74rem', marginTop: '0.15rem', opacity: 0.85 }}>
                     Overall Intervention Delta
                   </div>
                 </div>
                 <div style={{ 
-                  color: netChange >= 0 ? '#4ade80' : '#ef4444', 
+                  color: netChange >= 0 ? '#00f0ff' : '#00f0ff', 
                   fontSize: '1.65rem', 
                   fontWeight: '800', 
                   lineHeight: 1,
                   display: 'flex',
                   alignItems: 'baseline',
                   gap: '0.25rem',
-                  textShadow: netChange > 0 ? '0 0 12px rgba(74, 222, 128, 0.5)' : 'none'
+                  textShadow: netChange > 0 ? '0 0 12px rgba(0, 240, 255, 0.5)' : 'none'
                 }}>
                   {netChange > 0 ? '+' : ''}{Math.round(netChange)}
-                  <span style={{ fontSize: '0.82rem', fontWeight: '700', color: '#94a3b8' }}>pts</span>
+                  <span style={{ fontSize: '0.82rem', fontWeight: '700', color: 'rgba(255, 255, 255, 0.72)' }}>pts</span>
                 </div>
               </div>
 
@@ -263,15 +270,15 @@ return (
               }}>
                 {/* Highest Growth Area */}
                 <div style={{ 
-                  background: 'rgba(15, 23, 42, 0.7)', 
-                  border: '1px solid rgba(56, 189, 248, 0.22)', 
+                  background: 'rgba(11, 15, 25, 0.7)', 
+                  border: '1px solid rgba(0, 240, 255, 0.22)', 
                   borderRadius: '10px', 
                   padding: '0.65rem 0.85rem',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'center'
                 }}>
-                  <div style={{ color: '#94a3b8', fontSize: '0.65rem', textTransform: 'uppercase', fontWeight: '700', letterSpacing: '0.04em' }}>
+                  <div style={{ color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.65rem', textTransform: 'uppercase', fontWeight: '700', letterSpacing: '0.04em' }}>
                     Highest Growth Area
                   </div>
                   <div style={{ 
@@ -285,15 +292,15 @@ return (
                   }}>
                     {maxGrowth.label}
                   </div>
-                  <div style={{ color: '#4ade80', fontSize: '0.74rem', fontWeight: '700', marginTop: '0.1rem' }}>
+                  <div style={{ color: '#00f0ff', fontSize: '0.74rem', fontWeight: '700', marginTop: '0.1rem' }}>
                     +{Math.round(maxGrowth.delta)} pts
                   </div>
                 </div>
 
                 {/* Global Percentile */}
                 <div style={{ 
-                  background: 'rgba(15, 23, 42, 0.7)', 
-                  border: '1px solid rgba(56, 189, 248, 0.22)', 
+                  background: 'rgba(11, 15, 25, 0.7)', 
+                  border: '1px solid rgba(0, 240, 255, 0.22)', 
                   borderRadius: '10px', 
                   padding: '0.65rem 0.85rem',
                   textAlign: 'center',
@@ -301,16 +308,16 @@ return (
                   flexDirection: 'column',
                   justifyContent: 'center'
                 }}>
-                  <div style={{ color: '#94a3b8', fontSize: '0.65rem', textTransform: 'uppercase', fontWeight: '700', letterSpacing: '0.04em' }}>
+                  <div style={{ color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.65rem', textTransform: 'uppercase', fontWeight: '700', letterSpacing: '0.04em' }}>
                     Global Percentile
                   </div>
                   <div style={{ 
-                    color: '#38bdf8', 
+                    color: '#00f0ff', 
                     fontSize: '1.35rem', 
                     fontWeight: '800', 
                     marginTop: '0.2rem', 
                     lineHeight: 1,
-                    textShadow: '0 0 10px rgba(56, 189, 248, 0.4)'
+                    textShadow: '0 0 10px rgba(0, 240, 255, 0.4)'
                   }}>
                     Top 12%
                   </div>
@@ -322,7 +329,7 @@ return (
             <div style={{ width: '100%', overflowX: 'auto', marginBottom: '0.5rem' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
                 <thead>
-                  <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.1)', color: '#94a3b8', fontSize: '0.75rem', textAlign: 'left' }}>
+                  <tr style={{ borderBottom: '1px solid rgba(255, 255, 255,0.1)', color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.75rem', textAlign: 'left' }}>
                     <th style={{ paddingBottom: '0.5rem', fontWeight: '600' }}>Domain</th>
                     <th style={{ paddingBottom: '0.5rem', textAlign: 'center', fontWeight: '600' }}>Pre-Test</th>
                     <th style={{ paddingBottom: '0.5rem', textAlign: 'center', fontWeight: '600' }}>Post-Test</th>
@@ -335,11 +342,11 @@ return (
                     const post = Math.round(postScores ? postScores[d.key] : 0);
                     const delta = post - pre;
                     return (
-                      <tr key={d.key} style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}>
+                      <tr key={d.key} style={{ borderBottom: '1px solid rgba(255, 255, 255,0.04)' }}>
                         <td style={{ padding: '0.6rem 0', color: d.color, fontWeight: '700' }}>{d.label}</td>
-                        <td style={{ padding: '0.6rem 0', textAlign: 'center', color: '#94a3b8' }}>{pre}</td>
+                        <td style={{ padding: '0.6rem 0', textAlign: 'center', color: 'rgba(255, 255, 255, 0.72)' }}>{pre}</td>
                         <td style={{ padding: '0.6rem 0', textAlign: 'center', color: '#ffffff', fontWeight: '700' }}>{post}</td>
-                        <td style={{ padding: '0.6rem 0', textAlign: 'right', color: delta > 0 ? '#4ade80' : (delta < 0 ? '#ef4444' : '#94a3b8'), fontWeight: '700' }}>
+                        <td style={{ padding: '0.6rem 0', textAlign: 'right', color: delta > 0 ? '#00f0ff' : (delta < 0 ? '#00f0ff' : 'rgba(255, 255, 255, 0.72)'), fontWeight: '700' }}>
                           {delta > 0 ? `+${delta}` : delta}
                         </td>
                       </tr>
@@ -368,8 +375,8 @@ return (
                       flex: 1, 
                       position: 'relative', 
                       height: '9px', 
-                      background: 'rgba(255,255,255,0.06)', 
-                      border: '1px solid rgba(255,255,255,0.08)',
+                      background: 'rgba(255, 255, 255,0.06)', 
+                      border: '1px solid rgba(255, 255, 255,0.08)',
                       borderRadius: '5px', 
                       overflow: 'hidden' 
                     }}>
@@ -392,8 +399,8 @@ return (
                           top: 0, 
                           height: '100%', 
                           width: `${Math.min(100 - pre, delta)}%`, 
-                          background: '#4ade80', 
-                          boxShadow: '0 0 10px rgba(74, 222, 128, 0.8)' 
+                          background: '#00f0ff', 
+                          boxShadow: '0 0 10px rgba(0, 240, 255, 0.8)' 
                         }}></div>
                       )}
                       
@@ -405,19 +412,19 @@ return (
                           top: 0, 
                           height: '100%', 
                           width: `${Math.abs(delta)}%`, 
-                          background: '#ef4444',
-                          boxShadow: '0 0 10px rgba(239, 68, 68, 0.8)'
+                          background: '#00f0ff',
+                          boxShadow: '0 0 10px rgba(0, 240, 255, 0.8)'
                         }}></div>
                       )}
                     </div>
 
                     <div style={{ width: '56px', minWidth: '56px', textAlign: 'right', fontWeight: '700', fontSize: '0.82rem', flexShrink: 0, whiteSpace: 'nowrap' }}>
                       {delta > 0 ? (
-                        <span style={{ color: '#4ade80' }}>+{delta} ↗</span>
+                        <span style={{ color: '#00f0ff' }}>+{delta} ↗</span>
                       ) : delta < 0 ? (
-                        <span style={{ color: '#ef4444' }}>{delta} ↘</span>
+                        <span style={{ color: '#00f0ff' }}>{delta} ↘</span>
                       ) : (
-                        <span style={{ color: '#64748b' }}>0 →</span>
+                        <span style={{ color: 'rgba(255, 255, 255, 0.72)' }}>0 →</span>
                       )}
                     </div>
                   </div>
@@ -427,17 +434,17 @@ return (
           </div>
 
           {/* Legend */}
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '1.25rem', marginTop: '1.25rem', fontSize: '0.74rem', color: '#94a3b8' }}>
+          <div style={{ display: 'flex', justifyContent: 'center', gap: '1.25rem', marginTop: '1.25rem', fontSize: '0.74rem', color: 'rgba(255, 255, 255, 0.72)' }}>
             <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <div style={{ width: '12px', height: '4px', background: 'rgba(148, 163, 184, 0.6)', borderRadius: '2px' }}></div> 
+              <div style={{ width: '12px', height: '4px', background: 'rgba(255, 255, 255, 0.6)', borderRadius: '2px' }}></div> 
               Baseline
             </span>
             <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <div style={{ width: '12px', height: '4px', background: '#4ade80', borderRadius: '2px', boxShadow: '0 0 6px rgba(74, 222, 128, 0.6)' }}></div> 
+              <div style={{ width: '12px', height: '4px', background: '#00f0ff', borderRadius: '2px', boxShadow: '0 0 6px rgba(0, 240, 255, 0.6)' }}></div> 
               Improvement
             </span>
             <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <div style={{ width: '12px', height: '4px', background: '#ef4444', borderRadius: '2px' }}></div> 
+              <div style={{ width: '12px', height: '4px', background: '#00f0ff', borderRadius: '2px' }}></div> 
               Regression
             </span>
           </div>
@@ -448,9 +455,9 @@ return (
         {/* ======================================================== */}
         <div 
           style={{ 
-            background: 'linear-gradient(150deg, rgba(15, 23, 42, 0.95), rgba(8, 14, 28, 0.96))', 
+            background: 'linear-gradient(150deg, rgba(11, 15, 25, 0.96), rgba(11, 15, 25, 0.88))', 
             borderRadius: '16px', 
-            border: '1px solid rgba(56, 189, 248, 0.28)', 
+            border: '1px solid rgba(0, 240, 255, 0.28)', 
             boxShadow: '0 12px 35px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05)',
             padding: isMobile ? '1.25rem 1rem' : '1.5rem',
             position: 'relative',
@@ -465,14 +472,14 @@ return (
               <span style={{ 
                 fontSize: '0.92rem', 
                 fontWeight: '700', 
-                color: '#f8fafc', 
+                color: '#ffffff', 
                 letterSpacing: '0.08em', 
                 textTransform: 'uppercase',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.5rem'
               }}>
-                <span style={{ color: '#2dd4bf' }}>■</span> Cognitive Growth Map
+                <span style={{ color: '#00f0ff' }}>■</span> Cognitive Growth Map
               </span>
             </div>
 
@@ -481,16 +488,16 @@ return (
               <button
                 onClick={() => setRadarViewMode('overlay')}
                 style={{
-                  background: radarViewMode === 'overlay' ? 'rgba(56, 189, 248, 0.25)' : 'rgba(255, 255, 255, 0.04)',
-                  border: `1px solid ${radarViewMode === 'overlay' ? '#38bdf8' : 'rgba(255, 255, 255, 0.12)'}`,
-                  color: radarViewMode === 'overlay' ? '#ffffff' : '#94a3b8',
+                  background: radarViewMode === 'overlay' ? 'rgba(0, 240, 255, 0.25)' : 'rgba(255, 255, 255, 0.04)',
+                  border: `1px solid ${radarViewMode === 'overlay' ? '#00f0ff' : 'rgba(255, 255, 255, 0.12)'}`,
+                  color: radarViewMode === 'overlay' ? '#ffffff' : 'rgba(255, 255, 255, 0.72)',
                   borderRadius: '8px',
                   padding: '0.42rem 0.85rem',
                   fontSize: '0.82rem',
                   fontWeight: '700',
                   cursor: 'pointer',
                   transition: 'all 0.2s',
-                  boxShadow: radarViewMode === 'overlay' ? '0 0 12px rgba(56, 189, 248, 0.3)' : 'none'
+                  boxShadow: radarViewMode === 'overlay' ? '0 0 12px rgba(0, 240, 255, 0.3)' : 'none'
                 }}
               >
                 Dual-Layer Overlay
@@ -498,16 +505,16 @@ return (
               <button
                 onClick={() => setRadarViewMode('before')}
                 style={{
-                  background: radarViewMode === 'before' ? 'rgba(244, 63, 94, 0.25)' : 'rgba(255, 255, 255, 0.04)',
-                  border: `1px solid ${radarViewMode === 'before' ? '#f43f5e' : 'rgba(255, 255, 255, 0.12)'}`,
-                  color: radarViewMode === 'before' ? '#ffffff' : '#94a3b8',
+                  background: radarViewMode === 'before' ? 'rgba(0, 240, 255, 0.25)' : 'rgba(255, 255, 255, 0.04)',
+                  border: `1px solid ${radarViewMode === 'before' ? '#00f0ff' : 'rgba(255, 255, 255, 0.12)'}`,
+                  color: radarViewMode === 'before' ? '#ffffff' : 'rgba(255, 255, 255, 0.72)',
                   borderRadius: '8px',
                   padding: '0.42rem 0.85rem',
                   fontSize: '0.82rem',
                   fontWeight: '700',
                   cursor: 'pointer',
                   transition: 'all 0.2s',
-                  boxShadow: radarViewMode === 'before' ? '0 0 12px rgba(244, 63, 94, 0.3)' : 'none'
+                  boxShadow: radarViewMode === 'before' ? '0 0 12px rgba(0, 240, 255, 0.3)' : 'none'
                 }}
               >
                 Before (Baseline)
@@ -515,16 +522,16 @@ return (
               <button
                 onClick={() => setRadarViewMode('after')}
                 style={{
-                  background: radarViewMode === 'after' ? 'rgba(45, 212, 191, 0.25)' : 'rgba(255, 255, 255, 0.04)',
-                  border: `1px solid ${radarViewMode === 'after' ? '#2dd4bf' : 'rgba(255, 255, 255, 0.12)'}`,
-                  color: radarViewMode === 'after' ? '#ffffff' : '#94a3b8',
+                  background: radarViewMode === 'after' ? 'rgba(0, 240, 255, 0.25)' : 'rgba(255, 255, 255, 0.04)',
+                  border: `1px solid ${radarViewMode === 'after' ? '#00f0ff' : 'rgba(255, 255, 255, 0.12)'}`,
+                  color: radarViewMode === 'after' ? '#ffffff' : 'rgba(255, 255, 255, 0.72)',
                   borderRadius: '8px',
                   padding: '0.42rem 0.85rem',
                   fontSize: '0.82rem',
                   fontWeight: '700',
                   cursor: 'pointer',
                   transition: 'all 0.2s',
-                  boxShadow: radarViewMode === 'after' ? '0 0 12px rgba(45, 212, 191, 0.3)' : 'none'
+                  boxShadow: radarViewMode === 'after' ? '0 0 12px rgba(0, 240, 255, 0.3)' : 'none'
                 }}
               >
                 After (Growth)
@@ -544,13 +551,13 @@ return (
                     <feComposite in="SourceGraphic" in2="blur" operator="over" />
                   </filter>
                   <filter id="badgeShadow" x="-20%" y="-20%" width="140%" height="140%">
-                    <feDropShadow dx="0" dy="1.5" stdDeviation="2.5" floodColor="#000000" floodOpacity="0.9" />
+                    <feDropShadow dx="0" dy="1.5" stdDeviation="2.5" floodColor="#0b0f19" floodOpacity="0.9" />
                   </filter>
                 </defs>
 
                 {/* Outer Polar Guide Rings */}
-                <circle cx={cx} cy={cy} r={maxR + 14} stroke="rgba(45, 212, 191, 0.35)" strokeWidth="1.2" fill="none" />
-                <circle cx={cx} cy={cy} r={maxR + 20} stroke="rgba(45, 212, 191, 0.15)" strokeWidth="1" strokeDasharray="3 4" fill="none" />
+                <circle cx={cx} cy={cy} r={maxR + 14} stroke="rgba(0, 240, 255, 0.35)" strokeWidth="1.2" fill="none" />
+                <circle cx={cx} cy={cy} r={maxR + 20} stroke="rgba(0, 240, 255, 0.15)" strokeWidth="1" strokeDasharray="3 4" fill="none" />
 
                 {/* Concentric Grid Range Rings */}
                 {[24, 48, 72, 96, 120].map((r, idx) => (
@@ -559,22 +566,22 @@ return (
                     cx={cx} 
                     cy={cy} 
                     r={r} 
-                    stroke={idx === 4 ? 'rgba(45, 212, 191, 0.38)' : 'rgba(45, 212, 191, 0.14)'} 
+                    stroke={idx === 4 ? 'rgba(0, 240, 255, 0.38)' : 'rgba(0, 240, 255, 0.14)'} 
                     strokeWidth="1" 
-                    fill={idx % 2 === 0 ? 'rgba(15, 23, 42, 0.3)' : 'none'} 
+                    fill={idx % 2 === 0 ? 'rgba(11, 15, 25, 0.3)' : 'none'} 
                   />
                 ))}
 
                 {/* Crosshair Cardinal Axes */}
-                <line x1={cx} y1={cy - maxR - 10} x2={cx} y2={cy + maxR + 10} stroke="rgba(45, 212, 191, 0.25)" strokeWidth="1" />
-                <line x1={cx - maxR - 10} y1={cy} x2={cx + maxR + 10} y2={cy} stroke="rgba(45, 212, 191, 0.25)" strokeWidth="1" />
+                <line x1={cx} y1={cy - maxR - 10} x2={cx} y2={cy + maxR + 10} stroke="rgba(0, 240, 255, 0.25)" strokeWidth="1" />
+                <line x1={cx - maxR - 10} y1={cy} x2={cx + maxR + 10} y2={cy} stroke="rgba(0, 240, 255, 0.25)" strokeWidth="1" />
 
                 {/* Scale Numbers Along Axis */}
-                <text x={cx + 7} y={cy - 24 + 3.5} fill="#64748b" fontSize="9.5" fontFamily="monospace">20</text>
-                <text x={cx + 7} y={cy - 48 + 3.5} fill="#64748b" fontSize="9.5" fontFamily="monospace">40</text>
-                <text x={cx + 7} y={cy - 72 + 3.5} fill="#64748b" fontSize="9.5" fontFamily="monospace">60</text>
-                <text x={cx + 7} y={cy - 96 + 3.5} fill="#64748b" fontSize="9.5" fontFamily="monospace">80</text>
-                <text x={cx + 7} y={cy - 120 + 3.5} fill="#2dd4bf" fontSize="10.5" fontWeight="bold" fontFamily="monospace">100</text>
+                <text x={cx + 7} y={cy - 24 + 3.5} fill="rgba(255, 255, 255, 0.72)" fontSize="9.5" fontFamily="monospace">20</text>
+                <text x={cx + 7} y={cy - 48 + 3.5} fill="rgba(255, 255, 255, 0.72)" fontSize="9.5" fontFamily="monospace">40</text>
+                <text x={cx + 7} y={cy - 72 + 3.5} fill="rgba(255, 255, 255, 0.72)" fontSize="9.5" fontFamily="monospace">60</text>
+                <text x={cx + 7} y={cy - 96 + 3.5} fill="rgba(255, 255, 255, 0.72)" fontSize="9.5" fontFamily="monospace">80</text>
+                <text x={cx + 7} y={cy - 120 + 3.5} fill="#00f0ff" fontSize="10.5" fontWeight="bold" fontFamily="monospace">100</text>
 
                 {/* ====================================================== */}
                 {/* 1. BASELINE POLYGON (Rose Dashed Perimeter & Markers) */}
@@ -583,8 +590,8 @@ return (
                   <g>
                     <path 
                       d={prePath} 
-                      fill="rgba(244, 63, 94, 0.18)" 
-                      stroke="#f43f5e" 
+                      fill="rgba(0, 240, 255, 0.18)" 
+                      stroke="#00f0ff" 
                       strokeWidth="2.8" 
                       strokeDasharray="6 3"
                       strokeLinejoin="round" 
@@ -596,7 +603,7 @@ return (
                         cx={p.x} 
                         cy={p.y} 
                         r="5" 
-                        fill="#f43f5e" 
+                        fill="#00f0ff" 
                         stroke="#ffffff" 
                         strokeWidth="1.8" 
                       />
@@ -611,8 +618,8 @@ return (
                   <g>
                     <path 
                       d={postPath} 
-                      fill={radarViewMode === 'after' ? 'rgba(45, 212, 191, 0.35)' : 'rgba(45, 212, 191, 0.24)'} 
-                      stroke="#2dd4bf" 
+                      fill={radarViewMode === 'after' ? 'rgba(0, 240, 255, 0.35)' : 'rgba(0, 240, 255, 0.24)'} 
+                      stroke="#00f0ff" 
                       strokeWidth="3.2" 
                       strokeLinejoin="round" 
                       filter="url(#cyanGlow)" 
@@ -623,7 +630,7 @@ return (
                         cx={p.x} 
                         cy={p.y} 
                         r="6" 
-                        fill="#2dd4bf" 
+                        fill="#00f0ff" 
                         stroke="#ffffff" 
                         strokeWidth="2.2" 
                       />
@@ -636,57 +643,57 @@ return (
                 {/* ====================================================== */}
 
                 {/* TOP AXIS: Spatial-Visual Memory */}
-                <text x={cx} y={32} textAnchor="middle" fill="#f8fafc" fontSize="13.5" fontWeight="800" letterSpacing="0.02em" filter="url(#badgeShadow)">
+                <text x={cx} y={32} textAnchor="middle" fill="#ffffff" fontSize="13.5" fontWeight="800" letterSpacing="0.02em" filter="url(#badgeShadow)">
                   Spatial-Visual Memory
                 </text>
                 <g transform={`translate(${cx - 62}, 42)`}>
-                  <rect x="0" y="0" width="124" height="23" rx="6" fill="rgba(15, 23, 42, 0.95)" stroke="rgba(74, 222, 128, 0.45)" strokeWidth="1.2" />
-                  <text x="12" y="16" fill="#f43f5e" fontSize="12" fontWeight="800">{dScores.sv.pre}</text>
-                  <text x="36" y="15.5" fill="#94a3b8" fontSize="11">→</text>
-                  <text x="50" y="16" fill="#2dd4bf" fontSize="12" fontWeight="800">{dScores.sv.post}</text>
-                  <text x="78" y="16" fill="#4ade80" fontSize="12" fontWeight="800">
+                  <rect x="0" y="0" width="124" height="23" rx="6" fill="rgba(11, 15, 25, 0.95)" stroke="rgba(0, 240, 255, 0.45)" strokeWidth="1.2" />
+                  <text x="12" y="16" fill="#00f0ff" fontSize="12" fontWeight="800">{dScores.sv.pre}</text>
+                  <text x="36" y="15.5" fill="rgba(255, 255, 255, 0.72)" fontSize="11">→</text>
+                  <text x="50" y="16" fill="#00f0ff" fontSize="12" fontWeight="800">{dScores.sv.post}</text>
+                  <text x="78" y="16" fill="#00f0ff" fontSize="12" fontWeight="800">
                     {dScores.sv.post - dScores.sv.pre > 0 ? `+${dScores.sv.post - dScores.sv.pre} ↗` : '0 →'}
                   </text>
                 </g>
 
                 {/* RIGHT AXIS: Logical-Mathematical (Clean horizontal layout) */}
-                <text x={448} y={185} textAnchor="middle" fill="#f8fafc" fontSize="13.5" fontWeight="800" letterSpacing="0.02em" filter="url(#badgeShadow)">
+                <text x={448} y={185} textAnchor="middle" fill="#ffffff" fontSize="13.5" fontWeight="800" letterSpacing="0.02em" filter="url(#badgeShadow)">
                   Logical-Math
                 </text>
                 <g transform="translate(391, 196)">
-                  <rect x="0" y="0" width="114" height="23" rx="6" fill="rgba(15, 23, 42, 0.95)" stroke="rgba(56, 189, 248, 0.35)" strokeWidth="1.2" />
-                  <text x="12" y="16" fill="#f43f5e" fontSize="12" fontWeight="800">{dScores.lm.pre}</text>
-                  <text x="36" y="15.5" fill="#94a3b8" fontSize="11">→</text>
-                  <text x="50" y="16" fill="#2dd4bf" fontSize="12" fontWeight="800">{dScores.lm.post}</text>
-                  <text x="78" y="16" fill={dScores.lm.post > dScores.lm.pre ? '#4ade80' : (dScores.lm.post < dScores.lm.pre ? '#ef4444' : '#94a3b8')} fontSize="11" fontWeight="700">
+                  <rect x="0" y="0" width="114" height="23" rx="6" fill="rgba(11, 15, 25, 0.95)" stroke="rgba(0, 240, 255, 0.35)" strokeWidth="1.2" />
+                  <text x="12" y="16" fill="#00f0ff" fontSize="12" fontWeight="800">{dScores.lm.pre}</text>
+                  <text x="36" y="15.5" fill="rgba(255, 255, 255, 0.72)" fontSize="11">→</text>
+                  <text x="50" y="16" fill="#00f0ff" fontSize="12" fontWeight="800">{dScores.lm.post}</text>
+                  <text x="78" y="16" fill={dScores.lm.post > dScores.lm.pre ? '#00f0ff' : (dScores.lm.post < dScores.lm.pre ? '#00f0ff' : 'rgba(255, 255, 255, 0.72)')} fontSize="11" fontWeight="700">
                     {dScores.lm.post === dScores.lm.pre ? '(=)' : (dScores.lm.post > dScores.lm.pre ? `+${dScores.lm.post - dScores.lm.pre} ↗` : `${dScores.lm.post - dScores.lm.pre} ↘`)}
                   </text>
                 </g>
 
                 {/* BOTTOM AXIS: Reflexes & Focus */}
-                <text x={cx} y={350} textAnchor="middle" fill="#f8fafc" fontSize="13.5" fontWeight="800" letterSpacing="0.02em" filter="url(#badgeShadow)">
+                <text x={cx} y={350} textAnchor="middle" fill="#ffffff" fontSize="13.5" fontWeight="800" letterSpacing="0.02em" filter="url(#badgeShadow)">
                   Reflexes & Focus
                 </text>
                 <g transform={`translate(${cx - 57}, 360)`}>
-                  <rect x="0" y="0" width="114" height="23" rx="6" fill="rgba(15, 23, 42, 0.95)" stroke="rgba(56, 189, 248, 0.35)" strokeWidth="1.2" />
-                  <text x="12" y="16" fill="#f43f5e" fontSize="12" fontWeight="800">{dScores.rf.pre}</text>
-                  <text x="36" y="15.5" fill="#94a3b8" fontSize="11">→</text>
-                  <text x="50" y="16" fill="#2dd4bf" fontSize="12" fontWeight="800">{dScores.rf.post}</text>
-                  <text x="78" y="16" fill={dScores.rf.post > dScores.rf.pre ? '#4ade80' : (dScores.rf.post < dScores.rf.pre ? '#ef4444' : '#94a3b8')} fontSize="11" fontWeight="700">
+                  <rect x="0" y="0" width="114" height="23" rx="6" fill="rgba(11, 15, 25, 0.95)" stroke="rgba(0, 240, 255, 0.35)" strokeWidth="1.2" />
+                  <text x="12" y="16" fill="#00f0ff" fontSize="12" fontWeight="800">{dScores.rf.pre}</text>
+                  <text x="36" y="15.5" fill="rgba(255, 255, 255, 0.72)" fontSize="11">→</text>
+                  <text x="50" y="16" fill="#00f0ff" fontSize="12" fontWeight="800">{dScores.rf.post}</text>
+                  <text x="78" y="16" fill={dScores.rf.post > dScores.rf.pre ? '#00f0ff' : (dScores.rf.post < dScores.rf.pre ? '#00f0ff' : 'rgba(255, 255, 255, 0.72)')} fontSize="11" fontWeight="700">
                     {dScores.rf.post === dScores.rf.pre ? '(=)' : (dScores.rf.post > dScores.rf.pre ? `+${dScores.rf.post - dScores.rf.pre} ↗` : `${dScores.rf.post - dScores.rf.pre} ↘`)}
                   </text>
                 </g>
 
                 {/* LEFT AXIS: Executive Strategy (Clean horizontal layout) */}
-                <text x={72} y={185} textAnchor="middle" fill="#f8fafc" fontSize="13.5" fontWeight="800" letterSpacing="0.02em" filter="url(#badgeShadow)">
+                <text x={72} y={185} textAnchor="middle" fill="#ffffff" fontSize="13.5" fontWeight="800" letterSpacing="0.02em" filter="url(#badgeShadow)">
                   Executive Strategy
                 </text>
                 <g transform="translate(15, 196)">
-                  <rect x="0" y="0" width="114" height="23" rx="6" fill="rgba(15, 23, 42, 0.95)" stroke="rgba(56, 189, 248, 0.35)" strokeWidth="1.2" />
-                  <text x="12" y="16" fill="#f43f5e" fontSize="12" fontWeight="800">{dScores.es.pre}</text>
-                  <text x="36" y="15.5" fill="#94a3b8" fontSize="11">→</text>
-                  <text x="50" y="16" fill="#2dd4bf" fontSize="12" fontWeight="800">{dScores.es.post}</text>
-                  <text x="78" y="16" fill={dScores.es.post > dScores.es.pre ? '#4ade80' : (dScores.es.post < dScores.es.pre ? '#ef4444' : '#94a3b8')} fontSize="11" fontWeight="700">
+                  <rect x="0" y="0" width="114" height="23" rx="6" fill="rgba(11, 15, 25, 0.95)" stroke="rgba(0, 240, 255, 0.35)" strokeWidth="1.2" />
+                  <text x="12" y="16" fill="#00f0ff" fontSize="12" fontWeight="800">{dScores.es.pre}</text>
+                  <text x="36" y="15.5" fill="rgba(255, 255, 255, 0.72)" fontSize="11">→</text>
+                  <text x="50" y="16" fill="#00f0ff" fontSize="12" fontWeight="800">{dScores.es.post}</text>
+                  <text x="78" y="16" fill={dScores.es.post > dScores.es.pre ? '#00f0ff' : (dScores.es.post < dScores.es.pre ? '#00f0ff' : 'rgba(255, 255, 255, 0.72)')} fontSize="11" fontWeight="700">
                     {dScores.es.post === dScores.es.pre ? '(=)' : (dScores.es.post > dScores.es.pre ? `+${dScores.es.post - dScores.es.pre} ↗` : `${dScores.es.post - dScores.es.pre} ↘`)}
                   </text>
                 </g>
@@ -703,15 +710,15 @@ return (
             }}>
               {/* Baseline Avg */}
               <div style={{ 
-                background: 'rgba(15, 23, 42, 0.85)', 
-                border: '1px solid rgba(244, 63, 94, 0.35)', 
+                background: 'rgba(11, 15, 25, 0.85)', 
+                border: '1px solid rgba(0, 240, 255, 0.35)', 
                 borderRadius: '10px', 
                 padding: '0.65rem 0.5rem',
                 textAlign: 'center',
                 boxShadow: '0 4px 15px rgba(0, 0, 0, 0.35)'
               }}>
                 <div style={{ 
-                  color: '#94a3b8', 
+                  color: 'rgba(255, 255, 255, 0.72)', 
                   fontSize: '0.68rem', 
                   textTransform: 'uppercase', 
                   fontWeight: '700', 
@@ -721,11 +728,11 @@ return (
                   justifyContent: 'center',
                   gap: '0.35rem'
                 }}>
-                  <span style={{ width: '8px', height: '2px', background: '#f43f5e', borderTop: '1px dashed #f43f5e' }}></span>
+                  <span style={{ width: '8px', height: '2px', background: '#00f0ff', borderTop: '1px dashed #00f0ff' }}></span>
                   Baseline Avg
                 </div>
                 <div style={{ 
-                  color: '#f43f5e', 
+                  color: '#00f0ff', 
                   fontSize: '1.4rem', 
                   fontWeight: '800', 
                   marginTop: '0.25rem',
@@ -737,15 +744,15 @@ return (
 
               {/* Post-Test Avg */}
               <div style={{ 
-                background: 'rgba(15, 23, 42, 0.85)', 
-                border: '1px solid rgba(45, 212, 191, 0.4)', 
+                background: 'rgba(11, 15, 25, 0.85)', 
+                border: '1px solid rgba(0, 240, 255, 0.4)', 
                 borderRadius: '10px', 
                 padding: '0.65rem 0.5rem',
                 textAlign: 'center',
                 boxShadow: '0 4px 15px rgba(0, 0, 0, 0.35)'
               }}>
                 <div style={{ 
-                  color: '#94a3b8', 
+                  color: 'rgba(255, 255, 255, 0.72)', 
                   fontSize: '0.68rem', 
                   textTransform: 'uppercase', 
                   fontWeight: '700', 
@@ -755,16 +762,16 @@ return (
                   justifyContent: 'center',
                   gap: '0.35rem'
                 }}>
-                  <span style={{ width: '8px', height: '2px', background: '#2dd4bf', boxShadow: '0 0 4px #2dd4bf' }}></span>
+                  <span style={{ width: '8px', height: '2px', background: '#00f0ff', boxShadow: '0 0 4px #00f0ff' }}></span>
                   Post-Test Avg
                 </div>
                 <div style={{ 
-                  color: '#2dd4bf', 
+                  color: '#00f0ff', 
                   fontSize: '1.4rem', 
                   fontWeight: '800', 
                   marginTop: '0.25rem',
                   lineHeight: 1,
-                  textShadow: '0 0 10px rgba(45, 212, 191, 0.4)'
+                  textShadow: '0 0 10px rgba(0, 240, 255, 0.4)'
                 }}>
                   {avgPost}
                 </div>
@@ -772,15 +779,15 @@ return (
 
               {/* Net Growth Delta */}
               <div style={{ 
-                background: 'rgba(15, 23, 42, 0.85)', 
-                border: '1px solid rgba(74, 222, 128, 0.4)', 
+                background: 'rgba(11, 15, 25, 0.85)', 
+                border: '1px solid rgba(0, 240, 255, 0.4)', 
                 borderRadius: '10px', 
                 padding: '0.65rem 0.5rem',
                 textAlign: 'center',
                 boxShadow: '0 4px 15px rgba(0, 0, 0, 0.35)'
               }}>
                 <div style={{ 
-                  color: '#94a3b8', 
+                  color: 'rgba(255, 255, 255, 0.72)', 
                   fontSize: '0.68rem', 
                   textTransform: 'uppercase', 
                   fontWeight: '700', 
@@ -789,16 +796,16 @@ return (
                   Net Growth
                 </div>
                 <div style={{ 
-                  color: netChange >= 0 ? '#4ade80' : '#ef4444', 
+                  color: netChange >= 0 ? '#00f0ff' : '#00f0ff', 
                   fontSize: '1.4rem', 
                   fontWeight: '800', 
                   marginTop: '0.25rem',
                   lineHeight: 1,
-                  textShadow: netChange > 0 ? '0 0 10px rgba(74, 222, 128, 0.4)' : 'none'
+                  textShadow: netChange > 0 ? '0 0 10px rgba(0, 240, 255, 0.4)' : 'none'
                 }}>
                   {netChange > 0 ? `+${Math.round(netChange)}` : Math.round(netChange)} <span style={{ fontSize: '0.78rem', fontWeight: '700' }}>pts</span>
                 </div>
-                <div style={{ color: '#4ade80', fontSize: '0.7rem', fontWeight: '700', marginTop: '0.15rem' }}>
+                <div style={{ color: '#00f0ff', fontSize: '0.7rem', fontWeight: '700', marginTop: '0.15rem' }}>
                   ({pctChange > 0 ? `+${pctChange}%` : `${pctChange}%`})
                 </div>
               </div>
@@ -811,9 +818,9 @@ return (
         {/* ======================================================== */}
         <div 
           style={{ 
-            background: 'linear-gradient(150deg, rgba(15, 23, 42, 0.95), rgba(8, 14, 28, 0.96))', 
+            background: 'linear-gradient(150deg, rgba(11, 15, 25, 0.96), rgba(11, 15, 25, 0.88))', 
             borderRadius: '16px', 
-            border: '1px solid rgba(56, 189, 248, 0.28)', 
+            border: '1px solid rgba(0, 240, 255, 0.28)', 
             boxShadow: '0 12px 35px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05)',
             padding: isMobile ? '1.25rem 1rem' : '1.5rem',
             display: 'flex',
@@ -828,14 +835,14 @@ return (
               <span style={{ 
                 fontSize: '0.92rem', 
                 fontWeight: '700', 
-                color: '#f8fafc', 
+                color: '#ffffff', 
                 letterSpacing: '0.08em', 
                 textTransform: 'uppercase',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.5rem'
               }}>
-                <span style={{ color: '#38bdf8' }}>■</span> AI Qualitative Profiling & Dossier
+                <span style={{ color: '#00f0ff' }}>■</span> AI Qualitative Profiling & Dossier
               </span>
             </div>
 
@@ -849,11 +856,11 @@ return (
               flexWrap: 'wrap'
             }}>
               <span style={{ 
-                background: 'rgba(56, 189, 248, 0.1)', 
-                border: '1px solid rgba(56, 189, 248, 0.25)', 
+                background: 'rgba(0, 240, 255, 0.1)', 
+                border: '1px solid rgba(0, 240, 255, 0.25)', 
                 padding: '0.22rem 0.6rem', 
                 borderRadius: '6px',
-                color: '#38bdf8',
+                color: '#00f0ff',
                 fontSize: '0.72rem',
                 fontWeight: '700',
                 display: 'inline-flex',
@@ -863,20 +870,47 @@ return (
                 ⚡ CogniCore IRT Telemetry
               </span>
               <span style={{ 
-                background: 'rgba(74, 222, 128, 0.1)', 
-                border: '1px solid rgba(74, 222, 128, 0.25)', 
+                background: 'rgba(0, 240, 255, 0.1)', 
+                border: '1px solid rgba(0, 240, 255, 0.25)', 
                 padding: '0.22rem 0.6rem', 
                 borderRadius: '6px',
-                color: '#4ade80',
+                color: '#00f0ff',
                 fontSize: '0.72rem',
                 fontWeight: '700',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.35rem'
               }}>
-                <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#4ade80', boxShadow: '0 0 6px #4ade80' }}></span>
+                <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#00f0ff', boxShadow: '0 0 6px #00f0ff' }}></span>
                 Latency Validated (99.2%)
               </span>
+            </div>
+
+            {/* Post-Assessment Decision Confidence Rating */}
+            <div style={{
+              background: 'rgba(0, 240, 255, 0.05)',
+              border: '1px solid rgba(0, 240, 255, 0.3)',
+              borderRadius: '10px',
+              padding: '0.75rem 0.95rem',
+              marginBottom: '0.85rem'
+            }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
+                <span style={{ fontSize: '0.72rem', color: 'rgba(255, 255, 255, 0.72)', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  Assessment Decision Confidence
+                </span>
+                <span style={{ fontSize: '1.05rem', color: '#00f0ff', fontWeight: '800' }}>
+                  {confidenceScore}%
+                </span>
+              </div>
+              <div style={{ width: '100%', height: '6px', background: 'rgba(255, 255, 255, 0.08)', borderRadius: '999px', overflow: 'hidden' }}>
+                <div style={{
+                  width: `${confidenceScore}%`,
+                  height: '100%',
+                  background: '#00f0ff',
+                  borderRadius: '999px',
+                  boxShadow: '0 0 8px rgba(0, 240, 255, 0.5)'
+                }} />
+              </div>
             </div>
 
             {/* 3 Structured Dossier Modules in a Balanced Scrollable Stream */}
@@ -891,8 +925,8 @@ return (
               {/* Module 1: Cortical Plasticity & Breakthroughs */}
               {parsedFeedback.advancements && (
                 <div style={{ 
-                  background: 'linear-gradient(135deg, rgba(74, 222, 128, 0.08) 0%, rgba(15, 23, 42, 0.75) 100%)', 
-                  border: '1px solid rgba(74, 222, 128, 0.28)', 
+                  background: 'linear-gradient(135deg, rgba(0, 240, 255, 0.08) 0%, rgba(11, 15, 25, 0.75) 100%)', 
+                  border: '1px solid rgba(0, 240, 255, 0.28)', 
                   borderRadius: '10px', 
                   padding: '0.85rem 1rem',
                   boxShadow: '0 4px 15px rgba(0, 0, 0, 0.3)'
@@ -900,15 +934,15 @@ return (
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.45rem' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
                       <span style={{ fontSize: '0.95rem' }}>🚀</span>
-                      <span style={{ color: '#4ade80', fontSize: '0.78rem', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                      <span style={{ color: '#00f0ff', fontSize: '0.78rem', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                         Cortical Plasticity & Surges
                       </span>
                     </div>
                     {maxGrowth.delta > 0 && (
                       <span style={{ 
-                        background: 'rgba(74, 222, 128, 0.18)', 
-                        border: '1px solid rgba(74, 222, 128, 0.35)', 
-                        color: '#4ade80', 
+                        background: 'rgba(0, 240, 255, 0.18)', 
+                        border: '1px solid rgba(0, 240, 255, 0.35)', 
+                        color: '#00f0ff', 
                         padding: '0.15rem 0.45rem', 
                         borderRadius: '4px', 
                         fontSize: '0.68rem', 
@@ -919,7 +953,7 @@ return (
                     )}
                   </div>
                   <div 
-                    style={{ color: '#cbd5e1', fontSize: '0.81rem', lineHeight: '1.55' }}
+                    style={{ color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.81rem', lineHeight: '1.55' }}
                     dangerouslySetInnerHTML={{ __html: parsedFeedback.advancements }} 
                   />
                 </div>
@@ -928,20 +962,20 @@ return (
               {/* Module 1b: Fatigue & Attrition (if present) */}
               {parsedFeedback.fatigue && (
                 <div style={{ 
-                  background: 'linear-gradient(135deg, rgba(239, 68, 68, 0.08) 0%, rgba(15, 23, 42, 0.75) 100%)', 
-                  border: '1px solid rgba(239, 68, 68, 0.28)', 
+                  background: 'linear-gradient(135deg, rgba(0, 240, 255, 0.08) 0%, rgba(11, 15, 25, 0.75) 100%)', 
+                  border: '1px solid rgba(0, 240, 255, 0.28)', 
                   borderRadius: '10px', 
                   padding: '0.85rem 1rem',
                   boxShadow: '0 4px 15px rgba(0, 0, 0, 0.3)'
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', marginBottom: '0.45rem' }}>
                     <span style={{ fontSize: '0.95rem' }}>⚠️</span>
-                    <span style={{ color: '#ef4444', fontSize: '0.78rem', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                    <span style={{ color: '#00f0ff', fontSize: '0.78rem', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                       Cognitive Fatigue & Attrition
                     </span>
                   </div>
                   <div 
-                    style={{ color: '#cbd5e1', fontSize: '0.81rem', lineHeight: '1.55' }}
+                    style={{ color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.81rem', lineHeight: '1.55' }}
                     dangerouslySetInnerHTML={{ __html: parsedFeedback.fatigue }} 
                   />
                 </div>
@@ -950,8 +984,8 @@ return (
               {/* Module 2: Metacognition & Micro-Behavioral Latency */}
               {parsedFeedback.metacognition && (
                 <div style={{ 
-                  background: 'linear-gradient(135deg, rgba(56, 189, 248, 0.08) 0%, rgba(15, 23, 42, 0.75) 100%)', 
-                  border: '1px solid rgba(56, 189, 248, 0.25)', 
+                  background: 'linear-gradient(135deg, rgba(0, 240, 255, 0.08) 0%, rgba(11, 15, 25, 0.75) 100%)', 
+                  border: '1px solid rgba(0, 240, 255, 0.25)', 
                   borderRadius: '10px', 
                   padding: '0.85rem 1rem',
                   boxShadow: '0 4px 15px rgba(0, 0, 0, 0.3)'
@@ -959,14 +993,14 @@ return (
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.45rem' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
                       <span style={{ fontSize: '0.95rem' }}>⏱️</span>
-                      <span style={{ color: '#38bdf8', fontSize: '0.78rem', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                      <span style={{ color: '#00f0ff', fontSize: '0.78rem', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                         Metacognition & Latency Dynamics
                       </span>
                     </div>
                     <span style={{ 
-                      background: 'rgba(56, 189, 248, 0.15)', 
-                      border: '1px solid rgba(56, 189, 248, 0.3)', 
-                      color: '#38bdf8', 
+                      background: 'rgba(0, 240, 255, 0.15)', 
+                      border: '1px solid rgba(0, 240, 255, 0.3)', 
+                      color: '#00f0ff', 
                       padding: '0.15rem 0.45rem', 
                       borderRadius: '4px', 
                       fontSize: '0.68rem', 
@@ -976,7 +1010,7 @@ return (
                     </span>
                   </div>
                   <div 
-                    style={{ color: '#cbd5e1', fontSize: '0.81rem', lineHeight: '1.55' }}
+                    style={{ color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.81rem', lineHeight: '1.55' }}
                     dangerouslySetInnerHTML={{ __html: parsedFeedback.metacognition }} 
                   />
                 </div>
@@ -985,8 +1019,8 @@ return (
               {/* Module 3: Empirical Verdict & Neural Elasticity */}
               {parsedFeedback.verdict && (
                 <div style={{ 
-                  background: 'linear-gradient(135deg, rgba(192, 132, 252, 0.1) 0%, rgba(15, 23, 42, 0.85) 100%)', 
-                  border: '1px solid rgba(192, 132, 252, 0.35)', 
+                  background: 'linear-gradient(135deg, rgba(0, 240, 255, 0.1) 0%, rgba(11, 15, 25, 0.85) 100%)', 
+                  border: '1px solid rgba(0, 240, 255, 0.35)', 
                   borderRadius: '10px', 
                   padding: '0.85rem 1rem',
                   boxShadow: '0 4px 15px rgba(0, 0, 0, 0.35)'
@@ -994,14 +1028,14 @@ return (
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.45rem' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
                       <span style={{ fontSize: '0.95rem' }}>🛡️</span>
-                      <span style={{ color: '#c084fc', fontSize: '0.78rem', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                      <span style={{ color: '#00f0ff', fontSize: '0.78rem', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                         Empirical Psychometric Verdict
                       </span>
                     </div>
                     <span style={{ 
-                      background: 'rgba(192, 132, 252, 0.18)', 
-                      border: '1px solid rgba(192, 132, 252, 0.4)', 
-                      color: '#c084fc', 
+                      background: 'rgba(0, 240, 255, 0.18)', 
+                      border: '1px solid rgba(0, 240, 255, 0.4)', 
+                      color: '#00f0ff', 
                       padding: '0.15rem 0.45rem', 
                       borderRadius: '4px', 
                       fontSize: '0.68rem', 
@@ -1011,7 +1045,7 @@ return (
                     </span>
                   </div>
                   <div 
-                    style={{ color: '#f1f5f9', fontSize: '0.82rem', lineHeight: '1.55', fontWeight: '500' }}
+                    style={{ color: '#ffffff', fontSize: '0.82rem', lineHeight: '1.55', fontWeight: '500' }}
                     dangerouslySetInnerHTML={{ __html: parsedFeedback.verdict }} 
                   />
                 </div>
@@ -1035,9 +1069,9 @@ return (
                 }
               }}
               style={{ 
-                background: 'linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #c084fc 100%)', 
+                background: '#00f0ff', 
                 border: 'none', 
-                color: '#ffffff', 
+                color: '#0b0f19', 
                 padding: '0.85rem 1rem', 
                 borderRadius: '8px', 
                 cursor: 'pointer', 
@@ -1045,7 +1079,7 @@ return (
                 fontSize: '0.92rem', 
                 fontWeight: '800', 
                 letterSpacing: '0.02em',
-                boxShadow: '0 4px 18px rgba(56, 189, 248, 0.45)',
+                boxShadow: '0 4px 18px rgba(0, 240, 255, 0.45)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -1061,9 +1095,9 @@ return (
               <button 
                 onClick={onReturn}
                 style={{
-                  background: 'rgba(15, 23, 42, 0.85)',
-                  border: '1px solid rgba(56, 189, 248, 0.4)',
-                  color: '#94a3b8',
+                  background: 'rgba(11, 15, 25, 0.85)',
+                  border: '1px solid rgba(0, 240, 255, 0.4)',
+                  color: 'rgba(255, 255, 255, 0.72)',
                   padding: '0.75rem 1rem',
                   borderRadius: '8px',
                   cursor: 'pointer',
@@ -1074,14 +1108,14 @@ return (
                   boxShadow: '0 2px 10px rgba(0, 0, 0, 0.4)'
                 }}
                 onMouseOver={(e) => {
-                  e.currentTarget.style.background = 'rgba(56, 189, 248, 0.15)';
-                  e.currentTarget.style.borderColor = '#38bdf8';
+                  e.currentTarget.style.background = 'rgba(0, 240, 255, 0.15)';
+                  e.currentTarget.style.borderColor = '#00f0ff';
                   e.currentTarget.style.color = '#ffffff';
                 }}
                 onMouseOut={(e) => {
-                  e.currentTarget.style.background = 'rgba(15, 23, 42, 0.85)';
-                  e.currentTarget.style.borderColor = 'rgba(56, 189, 248, 0.4)';
-                  e.currentTarget.style.color = '#94a3b8';
+                  e.currentTarget.style.background = 'rgba(11, 15, 25, 0.85)';
+                  e.currentTarget.style.borderColor = 'rgba(0, 240, 255, 0.4)';
+                  e.currentTarget.style.color = 'rgba(255, 255, 255, 0.72)';
                 }}
               >
                 ← Back to Dashboard

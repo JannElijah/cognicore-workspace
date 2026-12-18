@@ -23,20 +23,20 @@ const ReflexesIcon = ({ color = '#00f0ff' }) => (
   </svg>
 );
 
-const MemoryIcon = ({ color = '#818cf8' }) => (
+const MemoryIcon = ({ color = '#00f0ff' }) => (
   <svg width="34" height="34" viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0 }}>
-    <rect x="3" y="3" width="7.5" height="7.5" rx="1.5" stroke={color} strokeWidth="1.6" fill="rgba(129, 140, 248, 0.15)"/>
+    <rect x="3" y="3" width="7.5" height="7.5" rx="1.5" stroke={color} strokeWidth="1.6" fill="rgba(0, 240, 255, 0.15)"/>
     <rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5" stroke={color} strokeWidth="1.6" strokeDasharray="2 2"/>
     <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5" stroke={color} strokeWidth="1.6" strokeDasharray="2 2"/>
-    <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5" stroke={color} strokeWidth="1.6" fill="rgba(129, 140, 248, 0.35)"/>
+    <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5" stroke={color} strokeWidth="1.6" fill="rgba(0, 240, 255, 0.35)"/>
   </svg>
 );
 
-const LogicIcon = ({ color = '#38bdf8' }) => (
+const LogicIcon = ({ color = '#00f0ff' }) => (
   <svg width="34" height="34" viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0 }}>
-    <circle cx="8" cy="8" r="3.5" stroke={color} strokeWidth="1.5" fill="rgba(56, 189, 248, 0.12)"/>
+    <circle cx="8" cy="8" r="3.5" stroke={color} strokeWidth="1.5" fill="rgba(0, 240, 255, 0.12)"/>
     <path d="M8 2.5V4M8 12V13.5M2.5 8H4M12 8H13.5" stroke={color} strokeWidth="1.5" strokeLinecap="round"/>
-    <circle cx="15.5" cy="13.5" r="3" stroke={color} strokeWidth="1.5" fill="rgba(56, 189, 248, 0.12)"/>
+    <circle cx="15.5" cy="13.5" r="3" stroke={color} strokeWidth="1.5" fill="rgba(0, 240, 255, 0.12)"/>
     <path d="M15.5 9V10.2M15.5 16.8V18M11 13.5H12.2M18.8 13.5H20" stroke={color} strokeWidth="1.5" strokeLinecap="round"/>
     <text x="3.5" y="21" fill={color} fontSize="7" fontWeight="bold" fontFamily="monospace">∑</text>
     <text x="8.5" y="21" fill={color} fontSize="7" fontWeight="bold" fontFamily="monospace">√</text>
@@ -44,7 +44,7 @@ const LogicIcon = ({ color = '#38bdf8' }) => (
   </svg>
 );
 
-const StrategyIcon = ({ color = '#f43f5e' }) => (
+const StrategyIcon = ({ color = '#00f0ff' }) => (
   <svg width="34" height="34" viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0 }}>
     <circle cx="5.5" cy="18.5" r="2.5" stroke={color} strokeWidth="1.6"/>
     <path d="M15.5 5.5L19.5 9.5M19.5 5.5L15.5 9.5" stroke={color} strokeWidth="1.6" strokeLinecap="round"/>
@@ -90,9 +90,9 @@ const DOMAIN_DETAILS = {
     id: 'spatial_visual_memory',
     title: 'Spatial-Visual Memory',
     badgeTitle: 'SPATIAL-VISUAL MEMORY',
-    color: '#818cf8',
-    glowColor: 'rgba(129, 140, 248, 0.4)',
-    accentBg: 'rgba(129, 140, 248, 0.12)',
+    color: '#00f0ff',
+    glowColor: 'rgba(0, 240, 255, 0.4)',
+    accentBg: 'rgba(0, 240, 255, 0.12)',
     clinicalDescription: 'Assesses ability to recall patterns, shapes, and grid locations under working memory cognitive load.',
     metrics: [
       'Span Recall Capacity',
@@ -106,9 +106,9 @@ const DOMAIN_DETAILS = {
     id: 'logical_mathematical',
     title: 'Logical Reasoning',
     badgeTitle: 'LOGICAL REASONING',
-    color: '#38bdf8',
-    glowColor: 'rgba(56, 189, 248, 0.4)',
-    accentBg: 'rgba(56, 189, 248, 0.12)',
+    color: '#00f0ff',
+    glowColor: 'rgba(0, 240, 255, 0.4)',
+    accentBg: 'rgba(0, 240, 255, 0.12)',
     clinicalDescription: 'Tests quantitative problem-solving, arithmetic logic, and inductive mathematical extrapolation.',
     metrics: [
       'Quantitative Accuracy',
@@ -122,9 +122,9 @@ const DOMAIN_DETAILS = {
     id: 'executive_strategy',
     title: 'Executive Strategy',
     badgeTitle: 'EXECUTIVE STRATEGY',
-    color: '#f43f5e',
-    glowColor: 'rgba(244, 63, 94, 0.4)',
-    accentBg: 'rgba(244, 63, 94, 0.12)',
+    color: '#00f0ff',
+    glowColor: 'rgba(0, 240, 255, 0.4)',
+    accentBg: 'rgba(0, 240, 255, 0.12)',
     clinicalDescription: 'Evaluates cognitive flexibility, multi-step planning, resource allocation, and adaptive decision making.',
     metrics: [
       'Multi-Step Path Efficiency',
@@ -144,6 +144,7 @@ export default function AssessmentFlow({
   currentUser,
   assessmentLoading
 }) {
+  const isPostTest = assessmentStage === 'post-test';
   const device = useDeviceDetect();
   const isMobile = device.isMobile;
   const [hoveredDomain, setHoveredDomain] = useState(null);
@@ -242,7 +243,11 @@ export default function AssessmentFlow({
   }, [currentIndex, currentQ, hasStarted]);
 
   useEffect(() => {
-    if (!currentQ || showConfidence || !hasStarted || showExitConfirm) return;
+    setShowConfidence(false);
+  }, [assessmentStage]);
+
+  useEffect(() => {
+    if (!currentQ || (isPostTest && showConfidence) || !hasStarted || showExitConfirm) return;
     
     timerRef.current = setInterval(() => {
       setTimeLeft(prev => {
@@ -256,11 +261,11 @@ export default function AssessmentFlow({
     }, 1000);
 
     return () => clearInterval(timerRef.current);
-  }, [showConfidence, hasStarted, showExitConfirm, currentQ]);
+  }, [isPostTest, showConfidence, hasStarted, showExitConfirm, currentQ]);
 
   const handleTimeUp = () => {
     setSelectedAnswer('TIMEOUT');
-    commitAnswer('TIMEOUT', 1, 30000);
+    commitAnswer('TIMEOUT', isPostTest ? 1 : null, 30000);
   };
 
   const handleSelectAnswer = (key) => {
@@ -269,26 +274,40 @@ export default function AssessmentFlow({
     setIsHighlighting(true);
     setTimeout(() => {
       setIsHighlighting(false);
-      setShowConfidence(true);
+      if (isPostTest) {
+        setShowConfidence(true);
+      } else {
+        finalizeAnswer(key, null);
+      }
     }, 150);
   };
 
-  const submitConfidence = () => {
+  const finalizeAnswer = (answer, conf) => {
     const rt = Date.now() - startTime;
     setShowCheckmark(true);
     setTimeout(() => {
       setShowCheckmark(false);
       setIsTransitioning(true);
       setTimeout(() => {
-        commitAnswer(selectedAnswer, confidence, rt);
+        commitAnswer(answer, conf, rt);
         setIsTransitioning(false);
       }, 200);
-    }, 400);
+    }, isPostTest ? 400 : 180);
+  };
+
+  const submitConfidence = () => {
+    finalizeAnswer(selectedAnswer, confidence);
   };
 
   const commitAnswer = (answer, conf, rt) => {
     const isCorrect = (answer === currentQ.correctAnswer);
-    const newResults = { ...results, [currentQ.id]: { answer, isCorrect, rt, confidence: conf } };
+    const resultEntry = {
+      answer,
+      isCorrect,
+      rt,
+      ...(isPostTest && conf != null ? { confidence: conf } : {})
+    };
+    const newResults = { ...results, [currentQ.id]: resultEntry };
     setResults(newResults);
 
     const currentDomain = currentQ.domain;
@@ -315,7 +334,7 @@ export default function AssessmentFlow({
     setConfidence(3);
   };
 
-  if (hasStarted && !currentQ) return <div style={{ color: '#fff', textAlign: 'center', marginTop: '2rem' }}>Loading assessment protocol...</div>;
+  if (hasStarted && !currentQ) return <div style={{ color: '#ffffff', textAlign: 'center', marginTop: '2rem' }}>Loading assessment protocol...</div>;
 
   const confidenceLabels = {1: 'Guessing', 2: 'Unsure', 3: 'Somewhat Sure', 4: 'Confident', 5: 'Certain'};
 
@@ -344,7 +363,7 @@ export default function AssessmentFlow({
             flex: '1',
             maxWidth: isMobile ? '100%' : '370px',
             minWidth: isMobile ? '100%' : '310px',
-            background: 'radial-gradient(circle at 15% 15%, rgba(15, 23, 42, 0.96) 0%, rgba(6, 12, 26, 0.98) 100%)',
+            background: 'radial-gradient(circle at 15% 15%, rgba(11, 15, 25, 0.96) 0%, rgba(11, 15, 25, 0.98) 100%)',
             border: '1.5px solid rgba(0, 240, 255, 0.35)',
             borderRadius: '14px',
             padding: '0.85rem 1rem',
@@ -382,7 +401,7 @@ export default function AssessmentFlow({
 
           {/* Clinical Description */}
           <p style={{
-            color: '#cbd5e1',
+            color: 'rgba(255, 255, 255, 0.72)',
             fontSize: '0.82rem',
             lineHeight: '1.45',
             marginTop: '0.65rem',
@@ -397,11 +416,11 @@ export default function AssessmentFlow({
             <div style={{ color: '#00f0ff', fontSize: '0.7rem', fontWeight: '800', letterSpacing: '0.08em', marginBottom: '0.2rem' }}>
               TARGET METRICS
             </div>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', color: '#e2e8f0', fontSize: '0.72rem',
+            <ul style={{ margin: 0, paddingLeft: '1.1rem', color: '#ffffff', fontSize: '0.72rem',
               lineHeight: '1.35' }}>
               {activeDetail.metrics.map((m, idx) => (
-                <li key={idx} style={{ color: '#cbd5e1' }}>
-                  <span style={{ color: '#f1f5f9' }}>{m}</span>
+                <li key={idx} style={{ color: 'rgba(255, 255, 255, 0.72)' }}>
+                  <span style={{ color: '#ffffff' }}>{m}</span>
                 </li>
               ))}
             </ul>
@@ -417,15 +436,15 @@ export default function AssessmentFlow({
                 <div 
                   key={idx}
                   style={{
-                    background: 'rgba(2, 6, 23, 0.85)',
-                    border: '1px solid rgba(56, 189, 248, 0.35)',
+                    background: 'rgba(11, 15, 25, 0.85)',
+                    border: '1px solid rgba(0, 240, 255, 0.35)',
                     borderRadius: '6px',
                     padding: '0.2rem 0.45rem',
-                    color: '#f1f5f9',
+                    color: '#ffffff',
                     fontSize: '0.66rem',
                     fontWeight: '800',
                     letterSpacing: '0.04em',
-                    boxShadow: '0 2px 6px rgba(0,0,0,0.4)'
+                    boxShadow: '0 2px 6px rgba(0, 0, 0,0.4)'
                   }}
                 >
                   {g}
@@ -458,9 +477,9 @@ export default function AssessmentFlow({
                 <span style={{ fontSize: '0.85rem' }}>📋</span> TESTING GUIDELINES
               </span>
               <span style={{
-                background: 'rgba(56, 189, 248, 0.12)',
-                border: '1px solid rgba(56, 189, 248, 0.35)',
-                color: '#38bdf8',
+                background: 'rgba(0, 240, 255, 0.12)',
+                border: '1px solid rgba(0, 240, 255, 0.35)',
+                color: '#00f0ff',
                 fontSize: '0.58rem',
                 fontWeight: '800',
                 padding: '1px 6px',
@@ -472,7 +491,7 @@ export default function AssessmentFlow({
             </div>
 
             <div style={{
-              background: 'rgba(2, 6, 23, 0.75)',
+              background: 'rgba(11, 15, 25, 0.75)',
               border: '1px solid rgba(0, 240, 255, 0.2)',
               borderRadius: '8px',
               padding: '0.55rem 0.75rem',
@@ -481,36 +500,38 @@ export default function AssessmentFlow({
               gap: '0.35rem'
             }}>
               <div>
-                <div style={{ color: '#f1f5f9', fontSize: '0.72rem',
+                <div style={{ color: '#ffffff', fontSize: '0.72rem',
                   fontWeight: '800',
                   marginBottom: '0.05rem' }}>
                   1. Pacing &amp; Time Limit
                 </div>
-                <div style={{ color: '#94a3b8', fontSize: '0.66rem',
+                <div style={{ color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.66rem',
                   lineHeight: '1.3' }}>
                   You have 30 seconds per item. Answer promptly to reflect natural cognitive processing.
                 </div>
               </div>
 
-              <div>
-                <div style={{ color: '#f1f5f9', fontSize: '0.72rem',
-                  fontWeight: '800',
-                  marginBottom: '0.05rem' }}>
-                  2. Confidence Rating
+              {isPostTest && (
+                <div>
+                  <div style={{ color: '#ffffff', fontSize: '0.72rem',
+                    fontWeight: '800',
+                    marginBottom: '0.05rem' }}>
+                    2. Confidence Rating
+                  </div>
+                  <div style={{ color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.66rem',
+                    lineHeight: '1.3' }}>
+                    After each answer, rate your certainty to measure metacognitive self-awareness.
+                  </div>
                 </div>
-                <div style={{ color: '#94a3b8', fontSize: '0.66rem',
-                  lineHeight: '1.3' }}>
-                  After each answer, rate your certainty to measure metacognitive self-awareness.
-                </div>
-              </div>
+              )}
 
               <div>
-                <div style={{ color: '#f1f5f9', fontSize: '0.72rem',
+                <div style={{ color: '#ffffff', fontSize: '0.72rem',
                   fontWeight: '800',
                   marginBottom: '0.05rem' }}>
-                  3. Dynamic Calibration
+                  {isPostTest ? '3. Dynamic Calibration' : '2. Dynamic Calibration'}
                 </div>
-                <div style={{ color: '#94a3b8', fontSize: '0.66rem',
+                <div style={{ color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.66rem',
                   lineHeight: '1.3' }}>
                   Questions adapt dynamically to your skill level. There is no penalty for unfamiliar patterns.
                 </div>
@@ -545,7 +566,7 @@ export default function AssessmentFlow({
               Cognitive Evaluation
             </h1>
             <p style={{ 
-              color: '#94a3b8', 
+              color: 'rgba(255, 255, 255, 0.72)', 
               fontSize: '0.88rem',
               margin: '0 0 0.45rem 0',
               textAlign: isMobile ? 'center' : 'left'
@@ -561,8 +582,8 @@ export default function AssessmentFlow({
             onMouseLeave={() => setHoveredDomain(null)}
             style={{
               background: selectedDomainFilter === 'all' 
-                ? 'linear-gradient(135deg, rgba(0, 240, 255, 0.16) 0%, rgba(15, 23, 42, 0.95) 100%)' 
-                : 'rgba(15, 23, 42, 0.65)',
+                ? 'linear-gradient(135deg, rgba(0, 240, 255, 0.16) 0%, rgba(11, 15, 25, 0.95) 100%)' 
+                : 'rgba(11, 15, 25, 0.65)',
               border: selectedDomainFilter === 'all' 
                 ? '1.5px solid #00f0ff' 
                 : '1px solid rgba(0, 240, 255, 0.3)',
@@ -601,7 +622,7 @@ export default function AssessmentFlow({
                 )}
               </div>
             </div>
-            <div style={{ color: '#cbd5e1',
+            <div style={{ color: 'rgba(255, 255, 255, 0.72)',
               fontSize: '0.8rem',
               lineHeight: '1.35' }}>
               A full baseline test covering all 4 cognitive domains. Recommended for first-time users.
@@ -620,29 +641,29 @@ export default function AssessmentFlow({
                 id: 'reflexes_and_focus',
                 title: 'Reflexes & Focus',
                 desc: 'Trains reaction speed, sustained attention, and resistance to visual interference.',
-                icon: <ReflexesIcon color={selectedDomainFilter === 'reflexes_and_focus' ? '#00f0ff' : '#38bdf8'} />,
+                icon: <ReflexesIcon color={selectedDomainFilter === 'reflexes_and_focus' ? '#00f0ff' : '#00f0ff'} />,
                 color: '#00f0ff'
               },
               {
                 id: 'spatial_visual_memory',
                 title: 'Spatial-Visual Memory',
                 desc: 'Assesses ability to recall patterns, shapes, and grid locations.',
-                icon: <MemoryIcon color={selectedDomainFilter === 'spatial_visual_memory' ? '#818cf8' : '#64748b'} />,
-                color: '#818cf8'
+                icon: <MemoryIcon color={selectedDomainFilter === 'spatial_visual_memory' ? '#00f0ff' : 'rgba(255, 255, 255, 0.72)'} />,
+                color: '#00f0ff'
               },
               {
                 id: 'logical_mathematical',
                 title: 'Logical Reasoning',
                 desc: 'Tests quantitative problem-solving and mathematical extrapolation.',
-                icon: <LogicIcon color={selectedDomainFilter === 'logical_mathematical' ? '#38bdf8' : '#64748b'} />,
-                color: '#38bdf8'
+                icon: <LogicIcon color={selectedDomainFilter === 'logical_mathematical' ? '#00f0ff' : 'rgba(255, 255, 255, 0.72)'} />,
+                color: '#00f0ff'
               },
               {
                 id: 'executive_strategy',
                 title: 'Executive Strategy',
                 desc: 'Evaluates cognitive flexibility, multi-step planning, and adaptive decision making.',
-                icon: <StrategyIcon color={selectedDomainFilter === 'executive_strategy' ? '#f43f5e' : '#64748b'} />,
-                color: '#f43f5e'
+                icon: <StrategyIcon color={selectedDomainFilter === 'executive_strategy' ? '#00f0ff' : 'rgba(255, 255, 255, 0.72)'} />,
+                color: '#00f0ff'
               }
             ].map((d) => {
               const isSelected = selectedDomainFilter === d.id;
@@ -654,8 +675,8 @@ export default function AssessmentFlow({
                   onMouseLeave={() => setHoveredDomain(null)}
                   style={{
                     background: isSelected 
-                      ? 'radial-gradient(circle at 10% 10%, rgba(15, 23, 42, 0.98) 0%, rgba(6, 12, 26, 0.98) 100%)' 
-                      : 'rgba(15, 23, 42, 0.5)',
+                      ? 'radial-gradient(circle at 10% 10%, rgba(11, 15, 25, 0.98) 0%, rgba(11, 15, 25, 0.98) 100%)' 
+                      : 'rgba(11, 15, 25, 0.5)',
                     border: isSelected 
                       ? `1.5px solid ${d.color}` 
                       : '1px solid rgba(255, 255, 255, 0.1)',
@@ -681,7 +702,7 @@ export default function AssessmentFlow({
                   {/* Text Container */}
                   <div style={{ flex: 1 }}>
                     <div style={{ 
-                      color: isSelected ? '#ffffff' : '#e2e8f0', 
+                      color: isSelected ? '#ffffff' : '#ffffff', 
                       fontSize: '1rem', 
                       fontWeight: isSelected ? '800' : '700',
                       marginBottom: '0.25rem',
@@ -690,7 +711,7 @@ export default function AssessmentFlow({
                       {d.title}
                     </div>
                     <div style={{ 
-                      color: isSelected ? '#cbd5e1' : '#94a3b8', 
+                      color: isSelected ? 'rgba(255, 255, 255, 0.72)' : 'rgba(255, 255, 255, 0.72)', 
                       fontSize: '0.8rem', 
                       lineHeight: '1.4' 
                     }}>
@@ -722,9 +743,9 @@ export default function AssessmentFlow({
 
           {/* Time Notice Strip */}
           <div style={{ 
-            background: 'rgba(239, 68, 68, 0.08)', 
-            border: '1px solid rgba(239, 68, 68, 0.35)', 
-            color: '#f87171',
+            background: 'rgba(0, 240, 255, 0.08)', 
+            border: '1px solid rgba(0, 240, 255, 0.35)', 
+            color: '#00f0ff',
             padding: '0.55rem 1rem',
             borderRadius: '8px',
             fontSize: '0.84rem',
@@ -744,8 +765,8 @@ export default function AssessmentFlow({
             <button 
               onClick={handleStart}
               style={{ 
-                background: 'linear-gradient(to right, #38bdf8 0%, #818cf8 100%)', 
-                color: '#020617', 
+                background: 'linear-gradient(to right, #00f0ff 0%, #00f0ff 100%)', 
+                color: '#0b0f19', 
                 border: 'none', 
                 borderRadius: '8px', 
                 padding: '0.75rem 3.5rem',
@@ -753,7 +774,7 @@ export default function AssessmentFlow({
                 fontWeight: '900', 
                 cursor: 'pointer', 
                 transition: 'all 0.2s ease', 
-                boxShadow: '0 4px 20px rgba(56, 189, 248, 0.35)',
+                boxShadow: '0 4px 20px rgba(0, 240, 255, 0.35)',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.5rem',
@@ -814,7 +835,7 @@ export default function AssessmentFlow({
           style={{
             background: 'rgba(255, 255, 255, 0.04)',
             border: '1px solid rgba(255, 255, 255, 0.15)',
-            color: '#cbd5e1',
+            color: 'rgba(255, 255, 255, 0.72)',
             borderRadius: '8px',
             padding: '0.3rem 0.8rem',
             fontSize: '0.78rem',
@@ -832,7 +853,7 @@ export default function AssessmentFlow({
             e.currentTarget.style.boxShadow = '0 0 10px rgba(0, 240, 255, 0.2)';
           }}
           onMouseOut={(e) => {
-            e.currentTarget.style.color = '#cbd5e1';
+            e.currentTarget.style.color = 'rgba(255, 255, 255, 0.72)';
             e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.15)';
             e.currentTarget.style.background = 'rgba(255, 255, 255, 0.04)';
             e.currentTarget.style.boxShadow = 'none';
@@ -873,7 +894,7 @@ export default function AssessmentFlow({
         <div 
           style={{
             flex: isMobile ? '1' : '1.25',
-            background: 'radial-gradient(circle at 15% 15%, rgba(15, 23, 42, 0.96) 0%, rgba(6, 12, 26, 0.98) 100%)',
+            background: 'radial-gradient(circle at 15% 15%, rgba(11, 15, 25, 0.96) 0%, rgba(11, 15, 25, 0.98) 100%)',
             border: '1px solid rgba(255, 255, 255, 0.12)',
             borderRadius: '16px',
             padding: isMobile ? '0.85rem' : '1rem 1.4rem',
@@ -907,7 +928,7 @@ export default function AssessmentFlow({
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                <span style={{ color: '#94a3b8', fontSize: '0.82rem', fontWeight: '700' }}>
+                <span style={{ color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.82rem', fontWeight: '700' }}>
                   Scenario {currentIndex + 1} of {expectedTotal}
                 </span>
               </div>
@@ -924,7 +945,7 @@ export default function AssessmentFlow({
               <div style={{
                 height: '100%',
                 width: `${((currentIndex + 1) / expectedTotal) * 100}%`,
-                background: 'linear-gradient(90deg, #00f0ff 0%, #a855f7 100%)',
+                background: 'linear-gradient(90deg, #00f0ff 0%, #00f0ff 100%)',
                 boxShadow: '0 0 10px #00f0ff',
                 transition: 'width 0.35s ease'
               }} />
@@ -963,7 +984,7 @@ export default function AssessmentFlow({
 
             {/* Scenario & Question Prompt */}
             <p style={{
-              color: '#cbd5e1',
+              color: 'rgba(255, 255, 255, 0.72)',
               fontSize: isMobile ? '0.82rem' : '0.88rem',
               lineHeight: '1.45',
               margin: '0 0 0.65rem 0'
@@ -974,7 +995,7 @@ export default function AssessmentFlow({
 
           {/* Visual Stimulus Frame */}
           <div style={{
-            background: 'rgba(2, 6, 23, 0.75)',
+            background: 'rgba(11, 15, 25, 0.75)',
             border: '1px solid rgba(0, 240, 255, 0.22)',
             borderRadius: '12px',
             padding: '0.5rem',
@@ -994,7 +1015,7 @@ export default function AssessmentFlow({
               </div>
             ) : (
               <div style={{
-                color: '#94a3b8',
+                color: 'rgba(255, 255, 255, 0.72)',
                 fontSize: '0.82rem',
                 fontFamily: 'monospace',
                 letterSpacing: '0.05em'
@@ -1009,7 +1030,7 @@ export default function AssessmentFlow({
         <div 
           style={{
             flex: isMobile ? '1' : '1',
-            background: 'radial-gradient(circle at 80% 15%, rgba(15, 23, 42, 0.96) 0%, rgba(6, 12, 26, 0.98) 100%)',
+            background: 'radial-gradient(circle at 80% 15%, rgba(11, 15, 25, 0.96) 0%, rgba(11, 15, 25, 0.98) 100%)',
             border: '1px solid rgba(0, 240, 255, 0.28)',
             borderRadius: '16px',
             padding: isMobile ? '0.85rem' : '1rem 1.4rem',
@@ -1062,19 +1083,19 @@ export default function AssessmentFlow({
                 textTransform: 'uppercase',
                 textShadow: '0 0 12px rgba(0, 240, 255, 0.6)'
               }}>
-                {showConfidence ? 'CONFIDENCE CALIBRATION' : 'DECISION CONSOLE'}
+                {isPostTest && showConfidence ? 'CONFIDENCE CALIBRATION' : 'DECISION CONSOLE'}
               </div>
             </div>
 
             {/* Cybernetic Countdown Gauge Widget */}
-            {!showConfidence && (
+            {!(isPostTest && showConfidence) && (
               <div style={{
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: '1.1rem',
                 marginBottom: '0.75rem',
-                background: 'rgba(2, 6, 23, 0.55)',
+                background: 'rgba(11, 15, 25, 0.55)',
                 border: '1px solid rgba(255, 255, 255, 0.06)',
                 borderRadius: '12px',
                 padding: '0.45rem 0.75rem'
@@ -1082,7 +1103,7 @@ export default function AssessmentFlow({
                 {/* Left Label */}
                 <div style={{ textAlign: 'right', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
                   <span style={{
-                    color: timeLeft <= 5 ? '#ef4444' : timeLeft <= 15 ? '#f97316' : '#00f0ff',
+                    color: timeLeft <= 5 ? '#00f0ff' : timeLeft <= 15 ? '#00f0ff' : '#00f0ff',
                     fontSize: '0.72rem',
                     fontWeight: '900',
                     letterSpacing: '0.08em'
@@ -1100,14 +1121,14 @@ export default function AssessmentFlow({
                       cy="40" 
                       r="32" 
                       fill="none" 
-                      stroke={timeLeft <= 5 ? '#ef4444' : timeLeft <= 15 ? '#f97316' : '#00f0ff'} 
+                      stroke={timeLeft <= 5 ? '#00f0ff' : timeLeft <= 15 ? '#00f0ff' : '#00f0ff'} 
                       strokeWidth="5" 
                       strokeDasharray="201" 
                       strokeDashoffset={201 - (timeLeft / 30) * 201} 
                       strokeLinecap="round"
                       style={{
                         transition: 'stroke-dashoffset 1s linear, stroke 0.4s ease',
-                        filter: `drop-shadow(0 0 6px ${timeLeft <= 5 ? '#ef4444' : timeLeft <= 15 ? '#f97316' : '#00f0ff'})`
+                        filter: `drop-shadow(0 0 6px ${timeLeft <= 5 ? '#00f0ff' : timeLeft <= 15 ? '#00f0ff' : '#00f0ff'})`
                       }} 
                     />
                   </svg>
@@ -1117,7 +1138,7 @@ export default function AssessmentFlow({
                     fontWeight: '900', 
                     fontSize: '1.35rem', 
                     letterSpacing: '-0.02em',
-                    textShadow: `0 0 10px ${timeLeft <= 5 ? 'rgba(239, 68, 68, 0.8)' : timeLeft <= 15 ? 'rgba(249, 115, 22, 0.8)' : 'rgba(0, 240, 255, 0.8)'}` 
+                    textShadow: `0 0 10px ${timeLeft <= 5 ? 'rgba(0, 240, 255, 0.8)' : timeLeft <= 15 ? 'rgba(0, 240, 255, 0.8)' : 'rgba(0, 240, 255, 0.8)'}` 
                   }}>
                     {timeLeft}s
                   </span>
@@ -1125,10 +1146,10 @@ export default function AssessmentFlow({
 
                 {/* Right Label */}
                 <div style={{ textAlign: 'left', display: 'flex', flexDirection: 'column', gap: '2px', fontFamily: 'monospace' }}>
-                  <span style={{ color: '#94a3b8', fontSize: '0.6rem', fontWeight: '800', letterSpacing: '0.04em' }}>
+                  <span style={{ color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.6rem', fontWeight: '800', letterSpacing: '0.04em' }}>
                     PACE LIMIT
                   </span>
-                  <span style={{ color: '#64748b', fontSize: '0.52rem' }}>
+                  <span style={{ color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.52rem' }}>
                     TIMER: T0 - 30S
                   </span>
                 </div>
@@ -1137,18 +1158,18 @@ export default function AssessmentFlow({
 
             {/* Prompt Subheading */}
             <div style={{
-              color: '#94a3b8',
+              color: 'rgba(255, 255, 255, 0.72)',
               fontSize: '0.72rem',
               fontWeight: '800',
               letterSpacing: '0.09em',
               textTransform: 'uppercase',
               marginBottom: '0.6rem'
             }}>
-              {showConfidence ? 'SELECT YOUR CERTAINTY (1-5 LIKERT)' : 'SELECT YOUR RESPONSE'}
+              {isPostTest && showConfidence ? 'SELECT YOUR CERTAINTY (1-5 LIKERT)' : 'SELECT YOUR RESPONSE'}
             </div>
 
             {/* Choice Options Stack or Confidence Rating */}
-            {!showConfidence ? (
+            {!(isPostTest && showConfidence) ? (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
                 {currentQ.options.map((opt) => {
                   const isSelected = selectedAnswer === opt.key;
@@ -1159,13 +1180,13 @@ export default function AssessmentFlow({
                       onClick={() => setSelectedAnswer(opt.key)}
                       style={{
                         background: isSelected 
-                          ? 'linear-gradient(135deg, rgba(0, 240, 255, 0.16) 0%, rgba(168, 85, 247, 0.12) 100%)' 
+                          ? 'linear-gradient(135deg, rgba(0, 240, 255, 0.16) 0%, rgba(0, 240, 255, 0.12) 100%)' 
                           : 'rgba(255, 255, 255, 0.03)',
                         border: isSelected 
                           ? '1.5px solid #00f0ff' 
                           : '1px solid rgba(255, 255, 255, 0.12)',
                         boxShadow: isSelected 
-                          ? '0 0 16px rgba(0, 240, 255, 0.4), 0 0 24px rgba(168, 85, 247, 0.25), inset 0 0 10px rgba(0, 240, 255, 0.12)' 
+                          ? '0 0 16px rgba(0, 240, 255, 0.4), 0 0 24px rgba(0, 240, 255, 0.25), inset 0 0 10px rgba(0, 240, 255, 0.12)' 
                           : 'none',
                         borderRadius: '11px',
                         padding: '0.65rem 0.95rem',
@@ -1193,7 +1214,7 @@ export default function AssessmentFlow({
                       {/* Left: Key Badge & Text */}
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flex: 1 }}>
                         <span style={{
-                          color: isSelected ? '#00f0ff' : '#38bdf8',
+                          color: isSelected ? '#00f0ff' : '#00f0ff',
                           fontSize: '1.05rem',
                           fontWeight: '900',
                           minWidth: '18px',
@@ -1202,7 +1223,7 @@ export default function AssessmentFlow({
                           {opt.key}
                         </span>
                         <span style={{
-                          color: isSelected ? '#ffffff' : '#cbd5e1',
+                          color: isSelected ? '#ffffff' : 'rgba(255, 255, 255, 0.72)',
                           fontSize: '0.88rem',
                           fontWeight: isSelected ? '700' : '500',
                           lineHeight: '1.35'
@@ -1223,7 +1244,7 @@ export default function AssessmentFlow({
                         justifyContent: 'center',
                         flexShrink: 0,
                         boxShadow: isSelected ? '0 0 10px #00f0ff' : 'none',
-                        color: '#020617',
+                        color: '#0b0f19',
                         fontWeight: '900',
                         fontSize: '0.8rem'
                       }}>
@@ -1243,7 +1264,7 @@ export default function AssessmentFlow({
                   </div>
                 ) : (
                   <>
-                    <p style={{ color: '#cbd5e1', fontSize: '0.82rem', marginBottom: '1rem', lineHeight: '1.4' }}>
+                    <p style={{ color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.82rem', marginBottom: '1rem', lineHeight: '1.4' }}>
                       Rate your certainty in the response chosen for this scenario:
                     </p>
 
@@ -1256,9 +1277,9 @@ export default function AssessmentFlow({
                               width: '38px',
                               height: '38px',
                               borderRadius: '50%',
-                              background: confidence === val ? '#00f0ff' : 'rgba(255,255,255,0.05)',
-                              color: confidence === val ? '#020617' : '#ffffff',
-                              border: `2px solid ${confidence === val ? '#00f0ff' : 'rgba(255,255,255,0.2)'}`,
+                              background: confidence === val ? '#00f0ff' : 'rgba(255, 255, 255,0.05)',
+                              color: confidence === val ? '#0b0f19' : '#ffffff',
+                              border: `2px solid ${confidence === val ? '#00f0ff' : 'rgba(255, 255, 255,0.2)'}`,
                               fontSize: '1.05rem',
                               fontWeight: '900',
                               cursor: 'pointer',
@@ -1270,7 +1291,7 @@ export default function AssessmentFlow({
                             {val}
                           </button>
                           <span style={{
-                            color: confidence === val ? '#00f0ff' : '#64748b',
+                            color: confidence === val ? '#00f0ff' : 'rgba(255, 255, 255, 0.72)',
                             fontSize: '0.6rem',
                             fontWeight: '800',
                             textTransform: 'uppercase',
@@ -1285,8 +1306,8 @@ export default function AssessmentFlow({
                     <button
                       onClick={submitConfidence}
                       style={{
-                        background: 'linear-gradient(135deg, #00f0ff 0%, #6366f1 100%)',
-                        color: '#ffffff',
+                        background: '#00f0ff',
+                        color: '#0b0f19',
                         border: 'none',
                         borderRadius: '9px',
                         padding: '0.65rem 2.2rem',
@@ -1323,7 +1344,7 @@ export default function AssessmentFlow({
       </div>
 
       {/* ================= BOTTOM BAR: SUBMIT ANSWER ACTION ================= */}
-      {!showConfidence && (
+      {!(isPostTest && showConfidence) && (
         <div style={{
           marginTop: '0.65rem',
           padding: '0.45rem 0.2rem',
@@ -1332,17 +1353,21 @@ export default function AssessmentFlow({
           alignItems: 'center'
         }}>
           <button
-            disabled={!selectedAnswer}
+            disabled={!selectedAnswer || isTransitioning}
             onClick={() => {
-              if (!selectedAnswer) return;
+              if (!selectedAnswer || isTransitioning) return;
               clearInterval(timerRef.current);
-              setShowConfidence(true);
+              if (isPostTest) {
+                setShowConfidence(true);
+              } else {
+                finalizeAnswer(selectedAnswer, null);
+              }
             }}
             style={{
               background: selectedAnswer 
-                ? 'linear-gradient(135deg, #00f0ff 0%, #6366f1 100%)' 
+                ? '#00f0ff' 
                 : 'rgba(255, 255, 255, 0.06)',
-              color: selectedAnswer ? '#ffffff' : '#64748b',
+              color: selectedAnswer ? '#0b0f19' : 'rgba(255, 255, 255, 0.72)',
               border: 'none',
               borderRadius: '9px',
               padding: '0.65rem 2.2rem',
@@ -1376,7 +1401,7 @@ export default function AssessmentFlow({
           left: 0,
           right: 0,
           bottom: 0,
-          background: 'rgba(2, 6, 23, 0.85)',
+          background: 'rgba(11, 15, 25, 0.85)',
           backdropFilter: 'blur(8px)',
           zIndex: 9999,
           display: 'flex',
@@ -1386,32 +1411,32 @@ export default function AssessmentFlow({
           padding: '1rem'
         }}>
           <div style={{
-            background: 'radial-gradient(circle at 50% 20%, rgba(30, 41, 59, 0.98) 0%, rgba(15, 23, 42, 0.98) 100%)',
-            border: '1.5px solid rgba(239, 68, 68, 0.45)',
+            background: 'radial-gradient(circle at 50% 20%, rgba(11, 15, 25, 0.98) 0%, rgba(11, 15, 25, 0.98) 100%)',
+            border: '1.5px solid rgba(0, 240, 255, 0.45)',
             borderRadius: '16px',
             padding: '1.75rem 2rem',
             maxWidth: '430px',
             width: '100%',
             textAlign: 'center',
-            boxShadow: '0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(239, 68, 68, 0.2)',
+            boxShadow: '0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(0, 240, 255, 0.2)',
             position: 'relative',
             animation: 'scaleIn 0.25s cubic-bezier(0.16, 1, 0.3, 1)'
           }}>
-            <CyberCorner color="#ef4444" size={10} />
+            <CyberCorner color="#00f0ff" size={10} />
 
             <div style={{
               width: '52px',
               height: '52px',
               borderRadius: '50%',
-              background: 'rgba(239, 68, 68, 0.12)',
-              border: '1.5px solid rgba(239, 68, 68, 0.4)',
+              background: 'rgba(0, 240, 255, 0.12)',
+              border: '1.5px solid rgba(0, 240, 255, 0.4)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               margin: '0 auto 1rem auto',
-              color: '#ef4444',
+              color: '#00f0ff',
               fontSize: '1.5rem',
-              boxShadow: '0 0 16px rgba(239, 68, 68, 0.25)'
+              boxShadow: '0 0 16px rgba(0, 240, 255, 0.25)'
             }}>
               ⚠️
             </div>
@@ -1427,7 +1452,7 @@ export default function AssessmentFlow({
             </h3>
 
             <p style={{
-              color: '#cbd5e1',
+              color: 'rgba(255, 255, 255, 0.72)',
               fontSize: '0.88rem',
               lineHeight: '1.5',
               margin: '0 0 1.5rem 0'
@@ -1468,15 +1493,15 @@ export default function AssessmentFlow({
                   setShowConfidence(false);
                 }}
                 style={{
-                  background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)',
+                  background: '#00f0ff',
                   border: 'none',
-                  color: '#ffffff',
+                  color: '#0b0f19',
                   padding: '0.65rem 1.4rem',
                   borderRadius: '8px',
                   fontSize: '0.9rem',
                   fontWeight: '800',
                   cursor: 'pointer',
-                  boxShadow: '0 0 16px rgba(239, 68, 68, 0.45)',
+                  boxShadow: '0 0 16px rgba(0, 240, 255, 0.45)',
                   transition: 'all 0.2s ease'
                 }}
                 onMouseOver={(e) => e.currentTarget.style.filter = 'brightness(1.15)'}
@@ -1490,7 +1515,7 @@ export default function AssessmentFlow({
       )}
 
       {assessmentError && (
-        <div style={{ color: '#f87171', fontSize: '0.88rem', fontWeight: 'bold', marginTop: '0.75rem', textAlign: 'center' }}>
+        <div style={{ color: '#00f0ff', fontSize: '0.88rem', fontWeight: 'bold', marginTop: '0.75rem', textAlign: 'center' }}>
           ⚠️ {assessmentError}
         </div>
       )}

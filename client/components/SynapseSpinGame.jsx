@@ -166,18 +166,18 @@ export default function SynapseSpinGame({ username = 'default_player', apiUrl = 
             maxWidth: '1200px',
             minHeight: 'auto',
             height: 'auto',
-            background: 'linear-gradient(135deg, #0a0f1d 0%, #1e1b4b 100%)',
-            color: '#f8fafc',
+            background: 'linear-gradient(135deg, #0b0f19 0%, #0b0f19 100%)',
+            color: '#ffffff',
             fontFamily: 'system-ui, -apple-system, sans-serif',
             borderRadius: '12px',
             boxShadow: '0 10px 25px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.1)',
-            border: '1px solid #312e81',
+            border: '1px solid #0b0f19',
             padding: '2rem',
             textAlign: 'center',
             boxSizing: 'border-box'
         },
         card: {
-            background: 'rgba(30, 41, 59, 0.45)',
+            background: 'rgba(11, 15, 25, 0.45)',
             backdropFilter: 'blur(12px)',
             borderRadius: '16px',
             border: '1px solid rgba(255, 255, 255, 0.08)',
@@ -189,7 +189,7 @@ export default function SynapseSpinGame({ username = 'default_player', apiUrl = 
         title: {
             fontSize: '2.5rem',
             fontWeight: '800',
-            background: 'linear-gradient(to right, #a78bfa, #f472b6)',
+            background: 'linear-gradient(to right, #00f0ff, #00f0ff)',
             WebkitBackgroundClip: 'text',
             backgroundClip: 'text',
             WebkitTextFillColor: 'transparent',
@@ -200,14 +200,14 @@ export default function SynapseSpinGame({ username = 'default_player', apiUrl = 
         },
         subtitle: {
             fontSize: '1rem',
-            color: '#94a3b8',
+            color: 'rgba(255, 255, 255, 0.72)',
             marginBottom: '2rem'
         },
         input: {
             width: '100%',
             padding: '0.75rem 1rem',
-            background: '#09090b',
-            border: '1.5px solid #312e81',
+            background: '#0b0f19',
+            border: '1.5px solid #0b0f19',
             borderRadius: '8px',
             color: '#ffffff',
             fontSize: '1rem',
@@ -219,20 +219,20 @@ export default function SynapseSpinGame({ username = 'default_player', apiUrl = 
         button: {
             width: '100%',
             padding: '0.75rem 1.5rem',
-            background: 'linear-gradient(to right, #a78bfa, #8b5cf6)',
+            background: '#00f0ff',
             border: 'none',
             borderRadius: '8px',
-            color: '#ffffff',
+            color: '#0b0f19',
             fontSize: '1rem',
             fontWeight: '600',
             cursor: 'pointer',
-            boxShadow: '0 4px 12px rgba(139, 92, 246, 0.3)',
+            boxShadow: '0 4px 12px rgba(0, 240, 255, 0.3)',
             transition: 'all 0.2s'
         },
         errorMessage: {
-            color: '#ef4444',
-            background: 'rgba(239, 68, 68, 0.1)',
-            border: '1px solid rgba(239, 68, 68, 0.2)',
+            color: '#00f0ff',
+            background: 'rgba(0, 240, 255, 0.1)',
+            border: '1px solid rgba(0, 240, 255, 0.2)',
             padding: '0.75rem',
             borderRadius: '8px',
             fontSize: '0.875rem',
@@ -244,7 +244,7 @@ export default function SynapseSpinGame({ username = 'default_player', apiUrl = 
             
             borderRadius: '12px',
             overflow: 'hidden',
-            border: '1px solid #312e81',
+            border: '1px solid #0b0f19',
             boxShadow: '0 15px 35px rgba(0, 0, 0, 0.4)'
         },
         statRow: {
@@ -255,7 +255,7 @@ export default function SynapseSpinGame({ username = 'default_player', apiUrl = 
         },
         statVal: {
             fontWeight: '700',
-            color: '#a78bfa'
+            color: '#00f0ff'
         },
         archetypeBadge: {
             display: 'inline-block',
@@ -263,7 +263,7 @@ export default function SynapseSpinGame({ username = 'default_player', apiUrl = 
             borderRadius: '9999px',
             background: 'rgba(var(--rgb-secondary), 0.15)',
             border: '1px solid rgba(var(--rgb-secondary), 0.3)',
-            color: '#c084fc',
+            color: '#00f0ff',
             fontWeight: 'bold',
             marginTop: '0.5rem',
             fontSize: '1.1rem'
@@ -280,7 +280,7 @@ export default function SynapseSpinGame({ username = 'default_player', apiUrl = 
                     {error && <div style={styles.errorMessage}>{error}</div>}
 
                     <div style={{ textAlign: 'left', marginBottom: '0.5rem' }}>
-                        <label style={{ fontSize: '0.85rem', color: '#94a3b8', fontWeight: '500' }}>Player Username</label>
+                        <label style={{ fontSize: '0.85rem', color: 'rgba(255, 255, 255, 0.72)', fontWeight: '500' }}>Player Username</label>
                     </div>
                     <input 
                         type="text" 
@@ -310,8 +310,8 @@ export default function SynapseSpinGame({ username = 'default_player', apiUrl = 
                     <div style={{
                         width: '40px',
                         height: '40px',
-                        border: '4px solid rgba(167, 139, 250, 0.2)',
-                        borderTop: '4px solid #a78bfa',
+                        border: '4px solid rgba(0, 240, 255, 0.2)',
+                        borderTop: '4px solid #00f0ff',
                         borderRadius: '50%',
                         margin: '0 auto 1.5rem auto',
                         animation: 'spin 1s linear infinite'
@@ -323,7 +323,7 @@ export default function SynapseSpinGame({ username = 'default_player', apiUrl = 
                         }
                     `}</style>
                     <h3>Initializing Telemetry Session...</h3>
-                    <p style={{ color: '#94a3b8', fontSize: '0.875rem' }}>Connecting to Supabase PostgreSQL database...</p>
+                    <p style={{ color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.875rem' }}>Connecting to Supabase PostgreSQL database...</p>
                 </div>
             </div>
         );
@@ -344,7 +344,7 @@ export default function SynapseSpinGame({ username = 'default_player', apiUrl = 
                 <div className='premium-glass-card'>
                     <h1 style={{ 
                         ...styles.title, 
-                        background: 'linear-gradient(to right, #4ade80, #a78bfa)',
+                        background: 'linear-gradient(to right, #00f0ff, #00f0ff)',
                         WebkitBackgroundClip: 'text',
                         backgroundClip: 'text' 
                     }}>SESSION COMPLETE</h1>
@@ -352,8 +352,8 @@ export default function SynapseSpinGame({ username = 'default_player', apiUrl = 
 
                     <div style={{ marginBottom: '2rem', textAlign: 'left' }}>
                         <div className='stat-row'>
-                            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style={{display:'inline',verticalAlign:'middle',marginRight:'4px',filter:'drop-shadow(0 0 4px rgba(251,191,36,0.8))'}} xmlns="http://www.w3.org/2000/svg"><path d="M6 2h12v10a6 6 0 01-12 0V2z" fill="#fbbf24"/><path d="M5 7H2a4 4 0 004 4M19 7h3a4 4 0 01-4 4" stroke="#fbbf24" strokeWidth="1.5" strokeLinecap="round"/><line x1="12" y1="18" x2="12" y2="21" stroke="#fbbf24" strokeWidth="1.5" strokeLinecap="round"/><line x1="8" y1="21" x2="16" y2="21" stroke="#fbbf24" strokeWidth="1.5" strokeLinecap="round"/></svg> Final Score</span>
-                            <span className="stat-val" style={{ color: '#4ade80'  }}>{finalStats?.score}</span>
+                            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style={{display:'inline',verticalAlign:'middle',marginRight:'4px',filter:'drop-shadow(0 0 4px rgba(0, 240, 255,0.8))'}} xmlns="http://www.w3.org/2000/svg"><path d="M6 2h12v10a6 6 0 01-12 0V2z" fill="#00f0ff"/><path d="M5 7H2a4 4 0 004 4M19 7h3a4 4 0 01-4 4" stroke="#00f0ff" strokeWidth="1.5" strokeLinecap="round"/><line x1="12" y1="18" x2="12" y2="21" stroke="#00f0ff" strokeWidth="1.5" strokeLinecap="round"/><line x1="8" y1="21" x2="16" y2="21" stroke="#00f0ff" strokeWidth="1.5" strokeLinecap="round"/></svg> Final Score</span>
+                            <span className="stat-val" style={{ color: '#00f0ff'  }}>{finalStats?.score}</span>
                         </div>
                         <div className='stat-row'>
                             <span>Correct Projections</span>
@@ -361,25 +361,25 @@ export default function SynapseSpinGame({ username = 'default_player', apiUrl = 
                         </div>
                         <div className='stat-row'>
                             <span><GameIcon name="x" inline /> Rotation Errors</span>
-                            <span className="stat-val" style={{ color: '#ef4444'  }}>{finalStats?.misses}</span>
+                            <span className="stat-val" style={{ color: '#00f0ff'  }}>{finalStats?.misses}</span>
                         </div>
                         <div className='stat-row'>
                             <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style={{display:'inline',verticalAlign:'middle',marginRight:'4px',filter:'drop-shadow(0 0 4px rgba(var(--rgb-primary),0.7))'}} xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" stroke="var(--color-primary)" strokeWidth="1.5"/><circle cx="12" cy="12" r="5" stroke="var(--color-primary)" strokeWidth="1.5"/><circle cx="12" cy="12" r="2" fill="var(--color-primary)"/></svg> Accuracy Rate</span>
                             <span className='stat-val'>{Math.round((finalStats?.accuracy || 0) * 100)}%</span>
                         </div>
                         <div className='stat-row'>
-                            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style={{display:'inline',verticalAlign:'middle',marginRight:'4px',filter:'drop-shadow(0 0 4px rgba(74,222,128,0.7))'}} xmlns="http://www.w3.org/2000/svg"><polyline points="2,17 8,11 13,16 22,7" stroke="#4ade80" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><polyline points="17,7 22,7 22,12" stroke="#4ade80" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg> Max Difficulty Achieved</span>
-                            <span className="stat-val" style={{ color: '#c084fc'  }}>Level {finalStats?.difficultyLevel}</span>
+                            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style={{display:'inline',verticalAlign:'middle',marginRight:'4px',filter:'drop-shadow(0 0 4px rgba(0, 240, 255,0.7))'}} xmlns="http://www.w3.org/2000/svg"><polyline points="2,17 8,11 13,16 22,7" stroke="#00f0ff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><polyline points="17,7 22,7 22,12" stroke="#00f0ff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg> Max Difficulty Achieved</span>
+                            <span className="stat-val" style={{ color: '#00f0ff'  }}>Level {finalStats?.difficultyLevel}</span>
                         </div>
                     </div>
 
                     {cognitiveProfile && (
                         <div style={{ marginBottom: '2rem' }}>
-                            <div style={{ fontSize: '0.85rem', color: '#94a3b8' }}>Classified Cognitive Profile Archetype</div>
+                            <div style={{ fontSize: '0.85rem', color: 'rgba(255, 255, 255, 0.72)' }}>Classified Cognitive Profile Archetype</div>
                             <div style={styles.archetypeBadge}>
                                 {cognitiveProfile.archetype}
                             </div>
-                            <div style={{ fontSize: '0.75rem', color: '#64748b', marginTop: '0.25rem' }}>
+                            <div style={{ fontSize: '0.75rem', color: 'rgba(255, 255, 255, 0.72)', marginTop: '0.25rem' }}>
                                 Confidence: {Math.round(cognitiveProfile.confidence_score * 100)}%
                             </div>
                         </div>

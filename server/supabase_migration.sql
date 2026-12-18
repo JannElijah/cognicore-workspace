@@ -19,10 +19,39 @@ CREATE TABLE IF NOT EXISTS users (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- 2. Gameplay Sessions & Telemetry
+-- 2. Cognitive Game Modules Catalog (Lookup Entity)
+CREATE TABLE IF NOT EXISTS game_module (
+    module_id SERIAL PRIMARY KEY,
+    module_name VARCHAR(255) NOT NULL UNIQUE,
+    cognitive_domain VARCHAR(100) NOT NULL,
+    description TEXT,
+    status VARCHAR(50) DEFAULT 'active',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Seed canonical 14 game modules across 4 cognitive domains
+INSERT INTO game_module (module_name, cognitive_domain, description, status) VALUES
+('SpeedTap', 'reflexes_and_focus', 'Sub-second target acquisition and reaction speed training', 'active'),
+('FocusFinder', 'reflexes_and_focus', 'Target tracking amidst moving visual distractors', 'active'),
+('StroopShift', 'reflexes_and_focus', 'Color-word cognitive interference and inhibition suppression', 'active'),
+('MemoryMatch', 'spatial_visual_memory', 'Spatial card pair association and spatial layout memory', 'active'),
+('MatrixRecall', 'spatial_visual_memory', 'Grid pattern reconstruction and visual working memory', 'active'),
+('SynapseSpin', 'spatial_visual_memory', '2D/3D mental rotation and geometric shape comparison', 'active'),
+('NexusMapper', 'spatial_visual_memory', 'Associative topological graph node object recall', 'active'),
+('LogicLink', 'logical_mathematical', 'Non-intersecting path planning and topological routing logic', 'active'),
+('EquationBalance', 'logical_mathematical', 'Algebraic arithmetic operator and numeric balance puzzles', 'active'),
+('SequenceDecoder', 'logical_mathematical', 'Inductive number/geometric pattern extrapolation', 'active'),
+('RouteOptimizer', 'logical_mathematical', 'Combinatorial Traveling Salesperson shortest-path graph optimization', 'active'),
+('PriorityQueue', 'executive_strategy', 'Eisenhower triage matrix time-pressured task prioritization', 'active'),
+('NeuroMaze', 'executive_strategy', 'Dynamic maze navigation and real-time obstacle replanning', 'active'),
+('MentalFlex', 'executive_strategy', 'Cognitive task-switching and multi-rule card classification', 'active')
+ON CONFLICT (module_name) DO NOTHING;
+
+-- 3. Gameplay Sessions & Telemetry
 CREATE TABLE IF NOT EXISTS game_sessions (
     id SERIAL PRIMARY KEY,
     user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+    module_id INTEGER REFERENCES game_module(module_id) ON DELETE SET NULL,
     game_type VARCHAR(255) NOT NULL,
     game_mode VARCHAR(50) DEFAULT 'timed',
     current_smooth_difficulty REAL DEFAULT 1.0,
@@ -201,6 +230,7 @@ ALTER TABLE users ADD COLUMN IF NOT EXISTS role VARCHAR(50) DEFAULT 'student';
 
 ALTER TABLE game_sessions ADD COLUMN IF NOT EXISTS game_mode VARCHAR(50) DEFAULT 'timed';
 ALTER TABLE game_sessions ADD COLUMN IF NOT EXISTS current_smooth_difficulty REAL DEFAULT 1.0;
+ALTER TABLE game_sessions ADD COLUMN IF NOT EXISTS module_id INTEGER REFERENCES game_module(module_id) ON DELETE SET NULL;
 
 ALTER TABLE performance_metrics ADD COLUMN IF NOT EXISTS cognitive_domain VARCHAR(255);
 ALTER TABLE performance_metrics ADD COLUMN IF NOT EXISTS game_type VARCHAR(255);

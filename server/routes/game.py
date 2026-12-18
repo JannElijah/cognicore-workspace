@@ -1,7 +1,7 @@
 from flask import Blueprint, jsonify, request
 from auth import token_required, is_admin_user
 from database import db
-from models import (User, GameSession, PerformanceMetric, CognitiveProfile, 
+from models import (User, GameModule, GameSession, PerformanceMetric, CognitiveProfile, 
                     UserStreak, UserProfile, DailyTask, UserAchievement, UserInventory, 
                     CognitiveAssessment, ArchetypeHistory)
 from game_utils import (GAME_TO_DOMAIN, DOMAIN_TITLE_MAP, get_domain_for_game,
@@ -308,7 +308,10 @@ def start_session(current_user_id, current_username):
         game_type = str(data.get('game_type', 'SpeedTap')).strip()
         game_mode = str(data.get('game_mode', 'timed')).strip().lower()
         
-        session_obj = GameSession(user_id=current_user_id, game_type=game_type, game_mode=game_mode)
+        module = GameModule.query.filter_by(module_name=game_type).first()
+        module_id = module.module_id if module else None
+        
+        session_obj = GameSession(user_id=current_user_id, module_id=module_id, game_type=game_type, game_mode=game_mode)
         db.session.add(session_obj)
         db.session.flush()
         

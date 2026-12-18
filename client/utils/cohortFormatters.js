@@ -7,16 +7,16 @@ export function formatCohortValidationMetrics(cohortData) {
       cohortSizeText: 'Cohort Size: N = —',
       meanShiftText: '—',
       meanShiftSubtitle: 'Awaiting Cohort Data',
-      meanShiftSubtitleColor: '#94a3b8',
+      meanShiftSubtitleColor: 'rgba(255, 255, 255, 0.68)',
       confidenceText: 'Pending Pairs',
-      confidenceColor: '#94a3b8',
+      confidenceColor: 'rgba(255, 255, 255, 0.68)',
       pairedSampleText: 'N = 0',
       pValueText: 'N/A',
-      pValueColor: '#94a3b8',
+      pValueColor: 'rgba(255, 255, 255, 0.68)',
       effectSizeText: 'N/A',
-      effectSizeColor: '#94a3b8',
+      effectSizeColor: 'rgba(255, 255, 255, 0.68)',
       isoScoreText: 'N/A',
-      isoScoreColor: '#94a3b8',
+      isoScoreColor: 'rgba(255, 255, 255, 0.68)',
     };
   }
 
@@ -35,12 +35,12 @@ export function formatCohortValidationMetrics(cohortData) {
 
   let meanShiftText = '—';
   let meanShiftSubtitle = 'Awaiting Pre/Post Pairs';
-  let meanShiftSubtitleColor = '#94a3b8';
+  let meanShiftSubtitleColor = 'rgba(255, 255, 255, 0.68)';
   if (shiftNum !== null && Number.isFinite(shiftNum)) {
     const sign = shiftNum > 0 ? '+' : '';
     meanShiftText = `${sign}${shiftNum.toFixed(2)}%`;
     meanShiftSubtitle = shiftNum >= 0 ? 'Overall Cognitive Index ↗' : 'Overall Cognitive Index ↘';
-    meanShiftSubtitleColor = shiftNum >= 0 ? '#4ade80' : '#ef4444';
+    meanShiftSubtitleColor = shiftNum >= 0 ? '#00f0ff' : '#ffffff';
   }
 
   const stats = cohortData.statistics || {};
@@ -49,35 +49,35 @@ export function formatCohortValidationMetrics(cohortData) {
   const cohensD = stats.cohens_d;
 
   let confidenceText = 'Pending Pairs';
-  let confidenceColor = '#94a3b8';
+  let confidenceColor = 'rgba(255, 255, 255, 0.68)';
   let pValueText = 'N/A';
-  let pValueColor = '#94a3b8';
+  let pValueColor = 'rgba(255, 255, 255, 0.68)';
   if (pVal !== null && pVal !== undefined && pairedN >= 2) {
     const pNum = Number(pVal);
     pValueText = pNum < 0.001 ? 'p < 0.001' : `p = ${pNum.toFixed(3)}`;
     if (pNum < 0.001) {
       confidenceText = 'Confidence: >99.9%';
-      confidenceColor = '#4ade80';
-      pValueColor = '#4ade80';
+      confidenceColor = '#00f0ff';
+      pValueColor = '#00f0ff';
     } else if (pNum < 0.05) {
       confidenceText = `Confidence: ${((1 - pNum) * 100).toFixed(1)}%`;
-      confidenceColor = '#4ade80';
-      pValueColor = '#4ade80';
+      confidenceColor = '#00f0ff';
+      pValueColor = '#00f0ff';
     } else {
       confidenceText = `Confidence: ${Math.max(0, (1 - pNum) * 100).toFixed(1)}%`;
-      confidenceColor = '#f59e0b';
-      pValueColor = '#f59e0b';
+      confidenceColor = 'rgba(255, 255, 255, 0.68)';
+      pValueColor = 'rgba(255, 255, 255, 0.68)';
     }
   }
 
   const hasEffect = cohensD !== null && cohensD !== undefined && pairedN >= 2;
   const effectSizeText = hasEffect ? `d = ${Number(cohensD).toFixed(2)}` : 'N/A';
-  const effectSizeColor = hasEffect ? '#f59e0b' : '#94a3b8';
+  const effectSizeColor = hasEffect ? '#00f0ff' : 'rgba(255, 255, 255, 0.68)';
 
   const isoMean = cohortData.iso_summary?.overall_mean;
   const hasIso = isoMean !== null && isoMean !== undefined && (cohortData.iso_summary?.count ?? 0) > 0;
   const isoScoreText = hasIso ? `${Number(isoMean).toFixed(2)} / 5` : 'N/A';
-  const isoScoreColor = hasIso ? '#c084fc' : '#94a3b8';
+  const isoScoreColor = hasIso ? '#00f0ff' : 'rgba(255, 255, 255, 0.68)';
 
   return {
     cohortSizeText: `Cohort Size: N = ${totalParticipants}`,

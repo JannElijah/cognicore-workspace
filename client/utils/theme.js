@@ -1,13 +1,13 @@
 export const CogniTheme = {
     colors: {
-        background: [0x09090b, 0x0f172a],
-        primary: 0x38bdf8,
-        secondary: 0xa855f7,
-        success: 0x4ade80,
-        danger: 0xf87171,
-        warning: 0xf59e0b,
-        textMain: '#f8fafc',
-        textMuted: '#94a3b8'
+        background: [0x0b0f19, 0x0b0f19],
+        primary: 0x00f0ff,
+        secondary: 0x00f0ff,
+        success: 0x00f0ff,
+        danger: 0xffffff,
+        warning: 0x00f0ff,
+        textMain: '#ffffff',
+        textMuted: 'rgba(255, 255, 255, 0.68)'
     },
     fonts: {
         title: 'Outfit, system-ui, sans-serif',

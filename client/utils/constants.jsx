@@ -2,12 +2,12 @@ import React from 'react';
 import GameIcon from '../components/GameIcon';
 
 export const SvgGameIcon = ({ name, color }) => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" style={{ filter: `drop-shadow(0 0 5px ${color}80)`, display: 'inline-block', verticalAlign: 'middle', flexShrink: 0 }} xmlns="http://www.w3.org/2000/svg">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" style={{ filter: `drop-shadow(0 0 5px rgba(0, 240, 255, 0.5))`, display: 'inline-block', verticalAlign: 'middle', flexShrink: 0 }} xmlns="http://www.w3.org/2000/svg">
     {name === 'Lightning' && <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>}
     {name === 'Target' && <><circle cx="12" cy="12" r="9" stroke={color} strokeWidth="2"/><circle cx="12" cy="12" r="5" stroke={color} strokeWidth="2"/><circle cx="12" cy="12" r="2" fill={color}/></>}
     {name === 'Palette' && <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c1.38 0 2.5-1.12 2.5-2.5 0-.61-.23-1.18-.62-1.61-.38-.43-.63-.98-.63-1.55 0-1.25 1.01-2.26 2.26-2.26h2.15c2.95 0 5.34-2.39 5.34-5.34C23 6.64 18.06 2 12 2zm-5 12c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm2-5c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm6 0c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm2 5c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z" stroke={color} strokeWidth="2" fill="none"/>}
     {name === 'Brain' && <path d="M9.5 3a4.5 4.5 0 100 9h5a4.5 4.5 0 100-9h-5zm0 9a4.5 4.5 0 100 9h5a4.5 4.5 0 100-9h-5z" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>}
-    {name === 'Cards' && <><rect x="4" y="6" width="10" height="14" rx="2" stroke={color} strokeWidth="2"/><rect x="10" y="4" width="10" height="14" rx="2" stroke={color} strokeWidth="2" fill="#0f172a"/></>}
+    {name === 'Cards' && <><rect x="4" y="6" width="10" height="14" rx="2" stroke={color} strokeWidth="2"/><rect x="10" y="4" width="10" height="14" rx="2" stroke={color} strokeWidth="2" fill="#0b0f19"/></>}
     {name === 'Grid' && <><rect x="3" y="3" width="18" height="18" rx="2" stroke={color} strokeWidth="2"/><path d="M3 12h18M12 3v18" stroke={color} strokeWidth="2"/></>}
     {name === 'Puzzle' && <path d="M19 12h-2a3 3 0 010-6h2M5 12h2a3 3 0 000-6H5M12 19v-2a3 3 0 00-6 0v2M12 5v2a3 3 0 01-6 0V5" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>}
     {name === 'Sync' && <path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>}
@@ -24,10 +24,10 @@ export const SvgGameIcon = ({ name, color }) => (
 );
 
 export const DOMAIN_INFO = {
-  reflexes_and_focus: { title: 'Reflexes & Focus', color: '#ef4444', icon: <SvgGameIcon name="Lightning" color="#ef4444" /> },
-  spatial_visual_memory: { title: 'Memory & Recall', color: '#06b6d4', icon: <SvgGameIcon name="Brain" color="#06b6d4" /> },
-  logical_mathematical: { title: 'Logical Reasoning', color: '#14b8a6', icon: <SvgGameIcon name="Numbers" color="#14b8a6" /> },
-  executive_strategy: { title: 'Executive Strategy', color: '#10b981', icon: <SvgGameIcon name="Compass" color="#10b981" /> }
+  reflexes_and_focus: { title: 'Reflexes & Focus', color: '#00f0ff', icon: <SvgGameIcon name="Lightning" color="#00f0ff" /> },
+  spatial_visual_memory: { title: 'Memory & Recall', color: '#00f0ff', icon: <SvgGameIcon name="Brain" color="#00f0ff" /> },
+  logical_mathematical: { title: 'Logical Reasoning', color: '#00f0ff', icon: <SvgGameIcon name="Numbers" color="#00f0ff" /> },
+  executive_strategy: { title: 'Executive Strategy', color: '#00f0ff', icon: <SvgGameIcon name="Compass" color="#00f0ff" /> }
 };
 
 export const DOMAIN_LABELS = {
@@ -39,32 +39,32 @@ export const DOMAIN_LABELS = {
 
 export const DOMAIN_THEMES = {
   reflex: {
-    color: '#ef4444',
-    glow: 'rgba(239, 68, 68, 0.25)',
-    btnGlow: 'rgba(239, 68, 68, 0.4)',
-    bg: 'rgba(239, 68, 68, 0.03)',
-    btnGradient: 'linear-gradient(to right, #ef4444, #f87171)'
+    color: '#00f0ff',
+    glow: 'rgba(0, 240, 255, 0.25)',
+    btnGlow: 'rgba(0, 240, 255, 0.4)',
+    bg: 'rgba(0, 240, 255, 0.04)',
+    btnGradient: '#00f0ff'
   },
   memory: {
-    color: '#06b6d4',
-    glow: 'rgba(6, 182, 212, 0.25)',
-    btnGlow: 'rgba(6, 182, 212, 0.4)',
-    bg: 'rgba(6, 182, 212, 0.03)',
-    btnGradient: 'linear-gradient(to right, #06b6d4, #22d3ee)'
+    color: '#00f0ff',
+    glow: 'rgba(0, 240, 255, 0.25)',
+    btnGlow: 'rgba(0, 240, 255, 0.4)',
+    bg: 'rgba(0, 240, 255, 0.04)',
+    btnGradient: '#00f0ff'
   },
   reasoning: {
-    color: '#14b8a6',
-    glow: 'rgba(20, 184, 166, 0.25)',
-    btnGlow: 'rgba(20, 184, 166, 0.4)',
-    bg: 'rgba(20, 184, 166, 0.03)',
-    btnGradient: 'linear-gradient(to right, #14b8a6, #2dd4bf)'
+    color: '#00f0ff',
+    glow: 'rgba(0, 240, 255, 0.25)',
+    btnGlow: 'rgba(0, 240, 255, 0.4)',
+    bg: 'rgba(0, 240, 255, 0.04)',
+    btnGradient: '#00f0ff'
   },
   executive: {
-    color: '#10b981',
-    glow: 'rgba(16, 185, 129, 0.25)',
-    btnGlow: 'rgba(16, 185, 129, 0.4)',
-    bg: 'rgba(16, 185, 129, 0.03)',
-    btnGradient: 'linear-gradient(to right, #10b981, #34d399)'
+    color: '#00f0ff',
+    glow: 'rgba(0, 240, 255, 0.25)',
+    btnGlow: 'rgba(0, 240, 255, 0.4)',
+    bg: 'rgba(0, 240, 255, 0.04)',
+    btnGradient: '#00f0ff'
   }
 };
 
@@ -73,27 +73,27 @@ export const DOMAINS_LIST = [
     id: 'reflexes_and_focus',
     themeClass: 'reflex',
     title: 'Reflex & Attentional Focus',
-    icon: <SvgGameIcon name="Lightning" color="#ef4444" />,
+    icon: <SvgGameIcon name="Lightning" color="#00f0ff" />,
     description: 'Improve your reaction time, focus, and ability to ignore distractions under pressure.',
     games: [
       {
         id: 'SpeedTap',
         title: 'Speed Tap',
-        icon: <SvgGameIcon name="Lightning" color="#ef4444" />,
+        icon: <SvgGameIcon name="Lightning" color="#00f0ff" />,
         objective: 'Quickly tap the highlighted targets before time runs out, while ignoring the wrong ones.',
         benefit: 'Helps you make faster decisions and react quicker in fast-paced situations.'
       },
       {
         id: 'FocusFinder',
         title: 'Focus Finder',
-        icon: <SvgGameIcon name="Target" color="#ef4444" />,
+        icon: <SvgGameIcon name="Target" color="#00f0ff" />,
         objective: 'Find the hidden targets moving around in a crowded, messy space.',
         benefit: 'Improves your ability to focus on what matters in a busy environment.'
       },
       {
         id: 'StroopShift',
         title: 'Stroop Shift',
-        icon: <SvgGameIcon name="Palette" color="#ef4444" />,
+        icon: <SvgGameIcon name="Palette" color="#00f0ff" />,
         objective: 'Pick the correct color while ignoring tricky mismatched words (like the word "RED" painted in blue).',
         benefit: 'Trains your brain to overcome confusion and switch tasks easily.'
       }
@@ -103,34 +103,34 @@ export const DOMAINS_LIST = [
     id: 'spatial_visual_memory',
     themeClass: 'memory',
     title: 'Spatial-Visual Memory',
-    icon: <SvgGameIcon name="Brain" color="#06b6d4" />,
+    icon: <SvgGameIcon name="Brain" color="#00f0ff" />,
     description: 'Boost your ability to remember patterns, shapes, and where things are located.',
     games: [
       {
         id: 'MemoryMatch',
         title: 'Memory Match',
-        icon: <SvgGameIcon name="Cards" color="#06b6d4" />,
+        icon: <SvgGameIcon name="Cards" color="#00f0ff" />,
         objective: 'Flip and match pairs of hidden cards on a grid.',
         benefit: 'Helps you remember information longer and recall visual details quickly.'
       },
       {
         id: 'MatrixRecall',
         title: 'Matrix Recall',
-        icon: <SvgGameIcon name="Grid" color="#06b6d4" />,
+        icon: <SvgGameIcon name="Grid" color="#00f0ff" />,
         objective: 'Observe grid pattern sequences highlighted for brief intervals and reconstruct coordinates.',
         benefit: 'Improves spatial orientation and visual-spatial short-term working retention.'
       },
       {
         id: 'SynapseSpin',
         title: 'Synapse Spin',
-        icon: <SvgGameIcon name="Sync" color="#06b6d4" />,
+        icon: <SvgGameIcon name="Sync" color="#00f0ff" />,
         objective: 'Compare visual geometric shapes and rotate them mentally to identify matching templates.',
         benefit: 'Boosts spatial manipulation speed, mental rotation, and spatial configuration logic.'
       },
       {
         id: 'NexusMapper',
         title: 'Nexus Mapper',
-        icon: <SvgGameIcon name="Map" color="#06b6d4" />,
+        icon: <SvgGameIcon name="Map" color="#00f0ff" />,
         objective: 'Memorize visual objects placed in complex network nodes and recall locations.',
         benefit: 'Enhances associative object-location memory bindings and structural retention.'
       }
@@ -140,34 +140,34 @@ export const DOMAINS_LIST = [
     id: 'logical_mathematical',
     themeClass: 'reasoning',
     title: 'Logical-Mathematical Reasoning',
-    icon: <SvgGameIcon name="Numbers" color="#14b8a6" />,
+    icon: <SvgGameIcon name="Numbers" color="#00f0ff" />,
     description: 'Sharpen your math skills, problem-solving abilities, and logical thinking.',
     games: [
       {
         id: 'LogicLink',
         title: 'Logic Link',
-        icon: <SvgGameIcon name="Link" color="#14b8a6" />,
+        icon: <SvgGameIcon name="Link" color="#00f0ff" />,
         objective: 'Connect the dots in order without crossing lines.',
         benefit: 'Trains you to plan ahead and solve tricky puzzles efficiently.'
       },
       {
         id: 'EquationBalance',
         title: 'Equation Balance',
-        icon: <SvgGameIcon name="Scale" color="#14b8a6" />,
+        icon: <SvgGameIcon name="Scale" color="#00f0ff" />,
         objective: 'Figure out the missing numbers or symbols to balance the scale.',
         benefit: 'Makes you faster and more confident with everyday math and logic.'
       },
       {
         id: 'SequenceDecoder',
         title: 'Sequence Decoder',
-        icon: <SvgGameIcon name="Numbers" color="#14b8a6" />,
+        icon: <SvgGameIcon name="Numbers" color="#00f0ff" />,
         objective: 'Examine numeric sequences (e.g. geometric, Fibonacci) and infer missing patterns.',
         benefit: 'Strengthens inductive logical reasoning, sequence detection, and mathematical extrapolation.'
       },
       {
         id: 'RouteOptimizer',
         title: 'Route Optimizer',
-        icon: <SvgGameIcon name="Pin" color="#14b8a6" />,
+        icon: <SvgGameIcon name="Pin" color="#00f0ff" />,
         objective: 'Determine the absolute shortest route visiting all destination nodes under a time limit.',
         benefit: 'Trains combinatorial logic, spatial graph reasoning, and planning efficiency.'
       }
@@ -177,27 +177,27 @@ export const DOMAINS_LIST = [
     id: 'executive_strategy',
     themeClass: 'executive',
     title: 'Executive Strategy & Planning',
-    icon: <SvgGameIcon name="Compass" color="#10b981" />,
+    icon: <SvgGameIcon name="Compass" color="#00f0ff" />,
     description: 'Train adaptive executive control, dynamic plan correction, card matching rule-switching, and decision confidence.',
     games: [
       {
         id: 'PriorityQueue',
         title: 'Priority Queue',
-        icon: <SvgGameIcon name="Inbox" color="#10b981" />,
+        icon: <SvgGameIcon name="Inbox" color="#00f0ff" />,
         objective: 'Drag and drop incoming task cards into Urgent, Important, or Delegate bins before they scroll off the conveyor belt.',
         benefit: 'Trains executive triage, multi-priority switching, decision speed under pressure, and resource allocation.'
       },
       {
         id: 'NeuroMaze',
         title: 'Neuro Maze',
-        icon: <SvgGameIcon name="Maze" color="#10b981" />,
+        icon: <SvgGameIcon name="Maze" color="#00f0ff" />,
         objective: 'Escape dynamic grid mazes with moving barrier walls and shifting exit locations.',
         benefit: 'Improves real-time replanning, visual obstacle prediction, and quick strategic changes.'
       },
       {
         id: 'MentalFlex',
         title: 'Mental Flex',
-        icon: <SvgGameIcon name="Juggler" color="#10b981" />,
+        icon: <SvgGameIcon name="Juggler" color="#00f0ff" />,
         objective: 'Match incoming target items based on rapidly shifting rules (color, shape, count).',
         benefit: 'Enhances cognitive flexibility, rule induction switching, and adaptive execution.'
       }
@@ -258,7 +258,7 @@ export const COGNITIVE_QUESTIONS = [
     difficulty: 2,
     title: 'Stroop Interference: Traffic',
     text: 'The word "GO" is written in RED ink. The rule is to obey the INK COLOR, not the word. What should you do?',
-    visual: <div style={{display:'flex', justifyContent:'center', fontSize:'4rem', color:'#ef4444', fontWeight:'bold', padding:'20px'}}>GO</div>,
+    visual: <div style={{display:'flex', justifyContent:'center', fontSize:'4rem', color:'#00f0ff', fontWeight:'bold', padding:'20px'}}>GO</div>,
     correctAnswer: 'B',
     options: [
       {key: 'A', text: 'Accelerate'},
@@ -296,7 +296,7 @@ export const COGNITIVE_QUESTIONS = [
     difficulty: 3,
     title: 'Cognitive Load: Alpha-Num',
     text: 'If a number is EVEN, press LEFT. If a letter is a VOWEL, press RIGHT. You see: 8, E, 3, B. What is the sequence of presses for the first two items?',
-    visual: <div style={{display:'flex', justifyContent:'space-around', fontSize:'2rem', padding:'20px', background:'rgba(255,255,255,0.1)', borderRadius:'8px'}}><span>8</span><span>E</span><span>3</span><span>B</span></div>,
+    visual: <div style={{display:'flex', justifyContent:'space-around', fontSize:'2rem', padding:'20px', background:'rgba(255, 255, 255,0.1)', borderRadius:'8px'}}><span>8</span><span>E</span><span>3</span><span>B</span></div>,
     correctAnswer: 'A',
     options: [
       {key: 'A', text: 'LEFT, RIGHT'},
@@ -380,7 +380,7 @@ export const COGNITIVE_QUESTIONS = [
     difficulty: 2,
     title: 'Mirror Image',
     text: 'Look at the pattern: GREEN, BLUE, RED. What is the exact mirror image of this sequence from right to left?',
-    visual: <div style={{display:'flex', justifyContent:'center', gap:'12px', fontSize:'1.5rem', padding:'20px', fontWeight:'bold'}}><span style={{color:'#22c55e'}}>[GREEN]</span><span style={{color:'#3b82f6'}}>[BLUE]</span><span style={{color:'#ef4444'}}>[RED]</span><span>[MIRROR]</span></div>,
+    visual: <div style={{display:'flex', justifyContent:'center', gap:'12px', fontSize:'1.5rem', padding:'20px', fontWeight:'bold'}}><span style={{color:'#00f0ff'}}>[GREEN]</span><span style={{color:'#00f0ff'}}>[BLUE]</span><span style={{color:'#00f0ff'}}>[RED]</span><span>[MIRROR]</span></div>,
     correctAnswer: 'B',
     options: [
       {key: 'A', text: 'GREEN, BLUE, RED'},
@@ -524,7 +524,7 @@ export const COGNITIVE_QUESTIONS = [
     difficulty: 1,
     title: 'Rule Shift',
     text: 'Rule 1: Sort by Color. Rule 2 (Override): Sort by Shape. You receive a RED SQUARE. Under the override, which bin does it go into?',
-    visual: <div style={{display:'flex', flexDirection:'column', alignItems:'center', padding:'20px', border:'2px dashed #a855f7', borderRadius:'8px', color:'#a855f7'}}><div>WARNING: OVERRIDE ACTIVE</div><div style={{fontSize:'2rem', color:'#ef4444'}}>[RED]</div></div>,
+    visual: <div style={{display:'flex', flexDirection:'column', alignItems:'center', padding:'20px', border:'2px dashed #00f0ff', borderRadius:'8px', color:'#00f0ff'}}><div>WARNING: OVERRIDE ACTIVE</div><div style={{fontSize:'2rem', color:'#00f0ff'}}>[RED]</div></div>,
     correctAnswer: 'A',
     options: [
       {key: 'A', text: 'Square Bin'},

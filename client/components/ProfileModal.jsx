@@ -134,10 +134,10 @@ const ProfileModal = ({ onClose }) => {
   const username = typeof user === 'object' && user !== null ? user.username : user;
 
   const RARITY_STYLES = {
-    common: { gradient: 'linear-gradient(135deg, #64748b, #94a3b8)', glow: 'rgba(148, 163, 184, 0.15)', border: 'rgba(148, 163, 184, 0.3)', label: 'Common', labelColor: '#94a3b8' },
-    rare: { gradient: 'linear-gradient(135deg, #3b82f6, #60a5fa)', glow: 'rgba(59, 130, 246, 0.15)', border: 'rgba(59, 130, 246, 0.4)', label: 'Rare', labelColor: '#60a5fa' },
-    epic: { gradient: 'linear-gradient(135deg, var(--color-secondary), #c084fc)', glow: 'rgba(var(--rgb-secondary), 0.15)', border: 'rgba(var(--rgb-secondary), 0.4)', label: 'Epic', labelColor: '#c084fc' },
-    legendary: { gradient: 'linear-gradient(135deg, #f59e0b, #fbbf24)', glow: 'rgba(245, 158, 11, 0.15)', border: 'rgba(245, 158, 11, 0.4)', label: 'Legendary', labelColor: '#fbbf24' },
+    common: { gradient: 'linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.72))', glow: 'rgba(255, 255, 255, 0.15)', border: 'rgba(255, 255, 255, 0.3)', label: 'Common', labelColor: 'rgba(255, 255, 255, 0.72)' },
+    rare: { gradient: 'linear-gradient(135deg, #00f0ff, #00f0ff)', glow: 'rgba(0, 240, 255, 0.15)', border: 'rgba(0, 240, 255, 0.4)', label: 'Rare', labelColor: '#00f0ff' },
+    epic: { gradient: 'linear-gradient(135deg, var(--color-secondary), #00f0ff)', glow: 'rgba(var(--rgb-secondary), 0.15)', border: 'rgba(var(--rgb-secondary), 0.4)', label: 'Epic', labelColor: '#00f0ff' },
+    legendary: { gradient: 'linear-gradient(135deg, #00f0ff, #00f0ff)', glow: 'rgba(0, 240, 255, 0.15)', border: 'rgba(0, 240, 255, 0.4)', label: 'Legendary', labelColor: '#00f0ff' },
   };
 
   const achievementMeta = {
@@ -258,9 +258,9 @@ const ProfileModal = ({ onClose }) => {
 
   const equippedBanner = (inventory || []).find(i => i.item_type === 'banner' && i.is_equipped)?.item_id;
   const bannerBackgrounds = {
-    'banner-neon': 'linear-gradient(135deg, rgba(255, 0, 127, 0.2) 0%, rgba(121, 40, 202, 0.2) 100%)',
-    'banner-stellar': 'linear-gradient(135deg, rgba(15, 32, 39, 0.5) 0%, rgba(32, 58, 67, 0.5) 50%, rgba(44, 83, 100, 0.5) 100%)',
-    'banner-cyber': 'linear-gradient(135deg, rgba(0, 180, 219, 0.2) 0%, rgba(0, 131, 176, 0.2) 100%)',
+    'banner-neon': 'linear-gradient(135deg, rgba(0, 240, 255, 0.2) 0%, rgba(0, 240, 255, 0.2) 100%)',
+    'banner-stellar': 'linear-gradient(135deg, rgba(11, 15, 25, 0.5) 0%, rgba(11, 15, 25, 0.5) 50%, rgba(11, 15, 25, 0.5) 100%)',
+    'banner-cyber': 'linear-gradient(135deg, rgba(0, 240, 255, 0.2) 0%, rgba(0, 240, 255, 0.2) 100%)',
   };
   const headerBg = equippedBanner && bannerBackgrounds[equippedBanner] ? bannerBackgrounds[equippedBanner] : 'transparent';
 
@@ -279,10 +279,10 @@ const ProfileModal = ({ onClose }) => {
     datasets: [{
       label: 'Accuracy %',
       data: domainStats.map(d => (d.avg_accuracy * 100).toFixed(1)),
-      backgroundColor: 'rgba(56, 189, 248, 0.35)',
-      borderColor: '#38bdf8',
+      backgroundColor: 'rgba(0, 240, 255, 0.35)',
+      borderColor: '#00f0ff',
       borderWidth: 2,
-      pointBackgroundColor: '#38bdf8',
+      pointBackgroundColor: '#00f0ff',
     }]
   }), [domainStats]);
 
@@ -297,11 +297,11 @@ const ProfileModal = ({ onClose }) => {
         angleLines: { color: 'rgba(255, 255, 255, 0.1)' },
         grid: { color: 'rgba(255, 255, 255, 0.1)' },
         pointLabels: {
-          color: '#e2e8f0',
+          color: '#ffffff',
           font: { size: 11, weight: 'bold' },
           padding: 6
         },
-        ticks: { backdropColor: 'transparent', color: '#94a3b8', min: 0, max: 100, stepSize: 25 }
+        ticks: { backdropColor: 'transparent', color: 'rgba(255, 255, 255, 0.72)', min: 0, max: 100, stepSize: 25 }
       }
     },
     plugins: { legend: { display: false } }
@@ -315,8 +315,8 @@ const ProfileModal = ({ onClose }) => {
     datasets: [{ 
       label: metricToggle === 'accuracy' ? 'Accuracy (%)' : 'Reaction Time (ms)', 
       data: timelineStats.map(d => metricToggle === 'accuracy' ? (d.avg_accuracy * 100).toFixed(1) : d.avg_rt), 
-      borderColor: metricToggle === 'accuracy' ? '#10b981' : '#c084fc', 
-      backgroundColor: metricToggle === 'accuracy' ? 'rgba(16, 185, 129, 0.2)' : 'rgba(192, 132, 252, 0.2)', 
+      borderColor: metricToggle === 'accuracy' ? '#00f0ff' : '#00f0ff', 
+      backgroundColor: metricToggle === 'accuracy' ? 'rgba(0, 240, 255, 0.2)' : 'rgba(0, 240, 255, 0.2)', 
       fill: true, 
       tension: 0.4 
     }]
@@ -325,8 +325,8 @@ const ProfileModal = ({ onClose }) => {
     responsive: true,
     maintainAspectRatio: false,
     scales: {
-      x: { grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: '#94a3b8' } },
-      y: { grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: '#94a3b8' }, min: metricToggle === 'accuracy' ? 0 : undefined, max: metricToggle === 'accuracy' ? 100 : undefined }
+      x: { grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: 'rgba(255, 255, 255, 0.72)' } },
+      y: { grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: 'rgba(255, 255, 255, 0.72)' }, min: metricToggle === 'accuracy' ? 0 : undefined, max: metricToggle === 'accuracy' ? 100 : undefined }
     },
     plugins: { legend: { display: false } }
   };
@@ -336,24 +336,24 @@ const ProfileModal = ({ onClose }) => {
       {
         label: 'Fast Learner Core',
         data: [{ x: 950, y: 85 }],
-        backgroundColor: 'rgba(56, 189, 248, 0.1)',
-        borderColor: 'rgba(56, 189, 248, 0.4)',
+        backgroundColor: 'rgba(0, 240, 255, 0.1)',
+        borderColor: 'rgba(0, 240, 255, 0.4)',
         pointRadius: 40,
         pointHoverRadius: 40
       },
       {
         label: 'Steady Improver Core',
         data: [{ x: 1200, y: 65 }],
-        backgroundColor: 'rgba(192, 132, 252, 0.1)',
-        borderColor: 'rgba(192, 132, 252, 0.4)',
+        backgroundColor: 'rgba(0, 240, 255, 0.1)',
+        borderColor: 'rgba(0, 240, 255, 0.4)',
         pointRadius: 40,
         pointHoverRadius: 40
       },
       {
         label: 'High Fatigue Core',
         data: [{ x: 2000, y: 40 }],
-        backgroundColor: 'rgba(245, 158, 11, 0.1)',
-        borderColor: 'rgba(245, 158, 11, 0.4)',
+        backgroundColor: 'rgba(0, 240, 255, 0.1)',
+        borderColor: 'rgba(0, 240, 255, 0.4)',
         pointRadius: 40,
         pointHoverRadius: 40
       },
@@ -374,8 +374,8 @@ const ProfileModal = ({ onClose }) => {
 
   const scatterOptions = {
     scales: {
-      x: { title: { display: true, text: 'Reaction Time (ms) - Faster is Better', color: '#94a3b8' }, grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: '#94a3b8' }, reverse: true, min: 200, max: 3000 },
-      y: { title: { display: true, text: 'Accuracy (%)', color: '#94a3b8' }, grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: '#94a3b8' }, min: 0, max: 100 }
+      x: { title: { display: true, text: 'Reaction Time (ms) - Faster is Better', color: 'rgba(255, 255, 255, 0.72)' }, grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: 'rgba(255, 255, 255, 0.72)' }, reverse: true, min: 200, max: 3000 },
+      y: { title: { display: true, text: 'Accuracy (%)', color: 'rgba(255, 255, 255, 0.72)' }, grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: 'rgba(255, 255, 255, 0.72)' }, min: 0, max: 100 }
     },
     plugins: { legend: { display: false }, tooltip: { callbacks: { label: (ctx) => ctx.dataset.label } } },
     maintainAspectRatio: false
@@ -384,9 +384,9 @@ const ProfileModal = ({ onClose }) => {
   const getArchetypeTheme = (name) => {
     switch (name) {
       case 'Fast Learner': return { color: 'var(--color-primary)', icon: <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>, gradient: 'rgba(var(--rgb-primary), 0.15)' };
-      case 'High Fatigue': return { color: '#f59e0b', icon: <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="7" width="16" height="10" rx="2" ry="2"/><line x1="22" y1="11" x2="22" y2="13"/><line x1="6" y1="11" x2="6" y2="13"/></svg>, gradient: 'rgba(245, 158, 11, 0.15)' };
-      case 'Steady Improver': return { color: '#c084fc', icon: <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>, gradient: 'rgba(192, 132, 252, 0.15)' };
-      default: return { color: '#94a3b8', icon: <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9.5 2A2.5 2.5 0 0 0 7 4.5v1A2.5 2.5 0 0 0 4.5 8H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h.5a2.5 2.5 0 0 0 2.5 2.5v1a2.5 2.5 0 0 0 5 0v-1a2.5 2.5 0 0 0 2.5-2.5h.5a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-.5A2.5 2.5 0 0 0 17 5.5v-1A2.5 2.5 0 0 0 14.5 2h-5z"/></svg>, gradient: 'rgba(148, 163, 184, 0.15)' };
+      case 'High Fatigue': return { color: '#00f0ff', icon: <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="7" width="16" height="10" rx="2" ry="2"/><line x1="22" y1="11" x2="22" y2="13"/><line x1="6" y1="11" x2="6" y2="13"/></svg>, gradient: 'rgba(0, 240, 255, 0.15)' };
+      case 'Steady Improver': return { color: '#00f0ff', icon: <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>, gradient: 'rgba(0, 240, 255, 0.15)' };
+      default: return { color: 'rgba(255, 255, 255, 0.72)', icon: <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9.5 2A2.5 2.5 0 0 0 7 4.5v1A2.5 2.5 0 0 0 4.5 8H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h.5a2.5 2.5 0 0 0 2.5 2.5v1a2.5 2.5 0 0 0 5 0v-1a2.5 2.5 0 0 0 2.5-2.5h.5a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-.5A2.5 2.5 0 0 0 17 5.5v-1A2.5 2.5 0 0 0 14.5 2h-5z"/></svg>, gradient: 'rgba(255, 255, 255, 0.15)' };
     }
   };
 
@@ -397,17 +397,17 @@ const ProfileModal = ({ onClose }) => {
   const xpPercent = Math.min(100, Math.floor((currentLevelXp / 500) * 100));
 
   return (
-    <div style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', background: 'rgba(2, 6, 23, 0.85)', backdropFilter: 'blur(8px)', zIndex: 10000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <div style={{ background: 'rgba(15, 23, 42, 0.95)', border: '1px solid rgba(148, 163, 184, 0.2)', borderRadius: '16px', width: 'min(940px, 95vw)', height: '82vh', display: 'flex', flexDirection: 'column', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)', overflow: 'hidden' }}>
+    <div style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', background: 'rgba(11, 15, 25, 0.85)', backdropFilter: 'blur(8px)', zIndex: 10000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ background: 'rgba(11, 15, 25, 0.95)', border: '1px solid rgba(255, 255, 255, 0.2)', borderRadius: '16px', width: 'min(940px, 95vw)', height: '82vh', display: 'flex', flexDirection: 'column', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)', overflow: 'hidden' }}>
         
-        <div style={{ display: 'flex', flexDirection: 'column', borderBottom: '1px solid rgba(148, 163, 184, 0.1)', background: headerBg }}>
+        <div style={{ display: 'flex', flexDirection: 'column', borderBottom: '1px solid rgba(255, 255, 255, 0.1)', background: headerBg }}>
           <div style={{ padding: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
             <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
               <div style={{ width: '64px', height: '64px', background: 'rgba(var(--rgb-primary), 0.15)', borderRadius: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2rem', border: '2px solid var(--color-primary)' }}>
                 {avatarIcon}
               </div>
               <div>
-                <h2 style={{ color: '#f8fafc', margin: '0 0 0.15rem 0', fontSize: '1.5rem', display: 'flex', alignItems: 'baseline', gap: '0.5rem' }}>
+                <h2 style={{ color: '#ffffff', margin: '0 0 0.15rem 0', fontSize: '1.5rem', display: 'flex', alignItems: 'baseline', gap: '0.5rem' }}>
                   {username}
                 </h2>
                 <div style={{ color: 'var(--color-primary)', fontSize: '0.95rem', fontWeight: 'bold', marginBottom: '0.5rem', letterSpacing: '0.05em' }}>
@@ -427,7 +427,7 @@ const ProfileModal = ({ onClose }) => {
                   })()}
                 </div>
                 <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-                  <span style={{ color: '#fbbf24', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '0.3rem' }}><svg width="16" height="16" viewBox="0 0 24 24" style={{ filter: 'drop-shadow(0 0 4px rgba(251,191,36,0.7))', flexShrink: 0 }} xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="11" fill="#fbbf24"/><circle cx="12" cy="12" r="8" fill="#f59e0b"/><text x="12" y="16.5" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#78350f" fontFamily="Arial">C</text></svg> {profileData?.coins !== undefined ? profileData.coins : coins} Coins</span>
+                  <span style={{ color: '#00f0ff', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '0.3rem' }}><svg width="16" height="16" viewBox="0 0 24 24" style={{ filter: 'drop-shadow(0 0 4px rgba(0, 240, 255,0.7))', flexShrink: 0 }} xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="11" fill="#00f0ff"/><circle cx="12" cy="12" r="8" fill="#00f0ff"/><text x="12" y="16.5" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#0b0f19" fontFamily="Arial">C</text></svg> {profileData?.coins !== undefined ? profileData.coins : coins} Coins</span>
                   <span style={{ color: 'var(--color-secondary)', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--color-secondary)" style={{ filter: 'drop-shadow(0 0 4px rgba(var(--rgb-secondary),0.8))', flexShrink: 0 }} xmlns="http://www.w3.org/2000/svg">
                       <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="var(--color-secondary)"/>
@@ -437,15 +437,15 @@ const ProfileModal = ({ onClose }) => {
                 </div>
               </div>
             </div>
-            <button onClick={onClose} style={{ background: 'transparent', border: 'none', color: '#94a3b8', fontSize: '1.5rem', cursor: 'pointer' }}>✖</button>
+            <button onClick={onClose} style={{ background: 'transparent', border: 'none', color: 'rgba(255, 255, 255, 0.72)', fontSize: '1.5rem', cursor: 'pointer' }}>✖</button>
           </div>
           
-          <div style={{ display: 'flex', px: '1.5rem', background: 'rgba(0,0,0,0.2)' }}>
+          <div style={{ display: 'flex', px: '1.5rem', background: 'rgba(0, 0, 0,0.2)' }}>
             {['overview', 'stats', 'ai report', 'badges', 'account', 'settings'].map(tab => (
               <button key={tab} onClick={() => setActiveTab(tab)} style={{
                 flex: 1, padding: '1rem', background: 'transparent', border: 'none',
                 borderBottom: activeTab === tab ? '2px solid var(--color-primary)' : '2px solid transparent',
-                color: activeTab === tab ? 'var(--color-primary)' : '#94a3b8',
+                color: activeTab === tab ? 'var(--color-primary)' : 'rgba(255, 255, 255, 0.72)',
                 fontWeight: 'bold', cursor: 'pointer', textTransform: 'capitalize', transition: 'all 0.2s'
               }}>
                 {tab}
@@ -472,55 +472,55 @@ const ProfileModal = ({ onClose }) => {
               {activeTab === 'overview' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', width: '100%', boxSizing: 'border-box' }}>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1.25rem', width: '100%', boxSizing: 'border-box' }}>
-                    <div style={{ background: 'rgba(255,255,255,0.03)', padding: '1.5rem', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.06)' }}>
-                      <h3 style={{ margin: '0 0 1rem 0', color: '#f8fafc', fontSize: '1.05rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                    <div style={{ background: 'rgba(255, 255, 255,0.03)', padding: '1.5rem', borderRadius: '12px', border: '1px solid rgba(255, 255, 255,0.06)' }}>
+                      <h3 style={{ margin: '0 0 1rem 0', color: '#ffffff', fontSize: '1.05rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-secondary)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                         Level Progression
                       </h3>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem', color: '#94a3b8' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem', color: 'rgba(255, 255, 255, 0.72)' }}>
                         <span>Level {level}</span>
                         <span>Level {level + 1}</span>
                       </div>
-                      <div style={{ width: '100%', height: '12px', background: '#1e293b', borderRadius: '6px', overflow: 'hidden', marginBottom: '0.5rem' }}>
-                        <div style={{ width: `${xpPercent}%`, height: '100%', background: 'linear-gradient(to right, var(--color-primary), var(--color-secondary))' }} />
+                      <div style={{ width: '100%', height: '12px', background: '#0b0f19', borderRadius: '6px', overflow: 'hidden', marginBottom: '0.5rem' }}>
+                        <div style={{ width: `${xpPercent}%`, height: '100%', background: '#00f0ff' }} />
                       </div>
                       <div style={{ textAlign: 'center', color: 'var(--color-secondary)', fontSize: '0.85rem' }}>
                         {currentLevelXp} / 500 XP to next level (+500 Coins Reward!)
                       </div>
                     </div>
                     
-                    <div style={{ background: 'rgba(255,255,255,0.03)', padding: '1.5rem', borderRadius: '12px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', border: '1px solid rgba(255,255,255,0.06)' }}>
+                    <div style={{ background: 'rgba(255, 255, 255,0.03)', padding: '1.5rem', borderRadius: '12px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', border: '1px solid rgba(255, 255, 255,0.06)' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <h3 style={{ margin: 0, color: '#f8fafc', fontSize: '1.05rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                        <h3 style={{ margin: 0, color: '#ffffff', fontSize: '1.05rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 10 10h-10V2z"/></svg>
                           Training Snapshot
                         </h3>
-                        <span style={{ fontSize: '0.8rem', padding: '3px 8px', borderRadius: '6px', background: 'rgba(56, 189, 248, 0.15)', color: '#38bdf8', fontWeight: 'bold' }}>
+                        <span style={{ fontSize: '0.8rem', padding: '3px 8px', borderRadius: '6px', background: 'rgba(0, 240, 255, 0.15)', color: '#00f0ff', fontWeight: 'bold' }}>
                           {cognitiveProfile?.archetype_name || 'Steady Focus'}
                         </span>
                       </div>
                       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.75rem', marginTop: '0.75rem' }}>
-                        <div style={{ background: 'rgba(0,0,0,0.25)', padding: '0.65rem 0.5rem', borderRadius: '8px', textAlign: 'center' }}>
-                          <div style={{ color: '#94a3b8', fontSize: '0.75rem', marginBottom: '0.2rem' }}>Total Sessions</div>
-                          <div style={{ color: '#f8fafc', fontWeight: 'bold', fontSize: '1.25rem' }}>{kpis.total_games}</div>
+                        <div style={{ background: 'rgba(0, 0, 0,0.25)', padding: '0.65rem 0.5rem', borderRadius: '8px', textAlign: 'center' }}>
+                          <div style={{ color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.75rem', marginBottom: '0.2rem' }}>Total Sessions</div>
+                          <div style={{ color: '#ffffff', fontWeight: 'bold', fontSize: '1.25rem' }}>{kpis.total_games}</div>
                         </div>
-                        <div style={{ background: 'rgba(0,0,0,0.25)', padding: '0.65rem 0.5rem', borderRadius: '8px', textAlign: 'center' }}>
-                          <div style={{ color: '#94a3b8', fontSize: '0.75rem', marginBottom: '0.2rem' }}>Overall Acc</div>
-                          <div style={{ color: '#10b981', fontWeight: 'bold', fontSize: '1.25rem' }}>{(kpis.overall_accuracy * 100).toFixed(1)}%</div>
+                        <div style={{ background: 'rgba(0, 0, 0,0.25)', padding: '0.65rem 0.5rem', borderRadius: '8px', textAlign: 'center' }}>
+                          <div style={{ color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.75rem', marginBottom: '0.2rem' }}>Overall Acc</div>
+                          <div style={{ color: '#00f0ff', fontWeight: 'bold', fontSize: '1.25rem' }}>{(kpis.overall_accuracy * 100).toFixed(1)}%</div>
                         </div>
-                        <div style={{ background: 'rgba(0,0,0,0.25)', padding: '0.65rem 0.5rem', borderRadius: '8px', textAlign: 'center' }}>
-                          <div style={{ color: '#94a3b8', fontSize: '0.75rem', marginBottom: '0.2rem' }}>Peak Tier</div>
-                          <div style={{ color: '#fbbf24', fontWeight: 'bold', fontSize: '1.25rem' }}>Lvl {kpis.highest_level}</div>
+                        <div style={{ background: 'rgba(0, 0, 0,0.25)', padding: '0.65rem 0.5rem', borderRadius: '8px', textAlign: 'center' }}>
+                          <div style={{ color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.75rem', marginBottom: '0.2rem' }}>Peak Tier</div>
+                          <div style={{ color: '#00f0ff', fontWeight: 'bold', fontSize: '1.25rem' }}>Lvl {kpis.highest_level}</div>
                         </div>
                       </div>
                     </div>
                   </div>
 
                   <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 2fr) minmax(0, 1fr)', gap: '1.25rem', width: '100%', boxSizing: 'border-box' }}>
-                    <div style={{ background: 'rgba(255,255,255,0.03)', padding: '1.5rem', borderRadius: '12px', minWidth: 0 }}>
+                    <div style={{ background: 'rgba(255, 255, 255,0.03)', padding: '1.5rem', borderRadius: '12px', minWidth: 0 }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                        <h3 style={{ margin: 0, color: '#f8fafc', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Training Consistency</h3>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#fbbf24', fontWeight: 'bold', fontSize: '0.9rem', whiteSpace: 'nowrap' }}>
+                        <h3 style={{ margin: 0, color: '#ffffff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Training Consistency</h3>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#00f0ff', fontWeight: 'bold', fontSize: '0.9rem', whiteSpace: 'nowrap' }}>
                           <span style={{ display: 'flex', marginRight: '4px' }}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2c0 0-4.5 5.5-4.5 9.5a4.5 4.5 0 0 0 9 0C16.5 7.5 12 2 12 2z"/><path d="M12 11c-1 0-2 1-2 2a2 2 0 0 0 4 0c0-1-1-2-2-2z"/></svg></span> {streakData?.current_streak || (timelineStats.length > 0 ? timelineStats.length : 1)} Day Streak
                         </div>
                       </div>
@@ -531,17 +531,17 @@ const ProfileModal = ({ onClose }) => {
                           const stat = (timelineStats.length > 0 && i < timelineStats.length) ? timelineStats[i] : null;
                           const intensity = stat ? stat.avg_accuracy : (i < streakCount ? 0.75 : 0);
                           
-                          const bg = intensity >= 0.8 ? '#10b981' : 
-                                     intensity >= 0.5 ? 'rgba(16, 185, 129, 0.6)' : 
-                                     intensity > 0 ? 'rgba(16, 185, 129, 0.3)' : '#1e293b';
+                          const bg = intensity >= 0.8 ? '#00f0ff' : 
+                                     intensity >= 0.5 ? 'rgba(0, 240, 255, 0.6)' : 
+                                     intensity > 0 ? 'rgba(0, 240, 255, 0.3)' : '#0b0f19';
                                      
                           return <div key={i} style={{ width: '24px', height: '24px', borderRadius: '6px', background: bg, flexShrink: 0 }} title={stat ? `Day: ${stat.day}\nAccuracy: ${(stat.avg_accuracy * 100).toFixed(0)}%` : `No activity`} />
                         })}
                       </div>
                     </div>
 
-                    <div style={{ background: 'rgba(255,255,255,0.03)', padding: '1.5rem', borderRadius: '12px', minWidth: 0 }}>
-                      <h3 style={{ margin: '0 0 1rem 0', color: '#f8fafc', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Recent Badges</h3>
+                    <div style={{ background: 'rgba(255, 255, 255,0.03)', padding: '1.5rem', borderRadius: '12px', minWidth: 0 }}>
+                      <h3 style={{ margin: '0 0 1rem 0', color: '#ffffff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Recent Badges</h3>
                       <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
                         {achievements.slice(0, 3).map(ach => {
                           const meta = achievementMeta[ach.achievement_id];
@@ -574,7 +574,7 @@ const ProfileModal = ({ onClose }) => {
                                   left: '50%',
                                   transform: 'translateX(-50%)',
                                   width: '220px',
-                                  background: 'rgba(15, 23, 42, 0.95)',
+                                  background: 'rgba(11, 15, 25, 0.95)',
                                   border: `1px solid ${RARITY_STYLES[meta.rarity].border}`,
                                   borderRadius: '8px',
                                   padding: '1rem',
@@ -587,7 +587,7 @@ const ProfileModal = ({ onClose }) => {
                                     <span>{meta.title}</span>
                                     <span style={{ fontSize: '0.75rem', opacity: 0.8 }}>{meta.rarity.toUpperCase()}</span>
                                   </div>
-                                  <div style={{ color: '#cbd5e1', fontSize: '0.85rem', lineHeight: '1.4' }}>
+                                  <div style={{ color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.85rem', lineHeight: '1.4' }}>
                                     {meta.description}
                                   </div>
                                   <div style={{
@@ -597,7 +597,7 @@ const ProfileModal = ({ onClose }) => {
                                     transform: 'translateX(-50%) rotate(45deg)',
                                     width: '10px',
                                     height: '10px',
-                                    background: 'rgba(15, 23, 42, 0.95)',
+                                    background: 'rgba(11, 15, 25, 0.95)',
                                     borderRight: `1px solid ${RARITY_STYLES[meta.rarity].border}`,
                                     borderBottom: `1px solid ${RARITY_STYLES[meta.rarity].border}`,
                                   }} />
@@ -606,23 +606,23 @@ const ProfileModal = ({ onClose }) => {
                             </div>
                           );
                         })}
-                        {achievements.length === 0 && <span style={{ color: '#94a3b8', fontSize: '0.85rem' }}>No badges yet</span>}
+                        {achievements.length === 0 && <span style={{ color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.85rem' }}>No badges yet</span>}
                       </div>
                     </div>
                   </div>
 
-                  <div style={{ background: 'rgba(255,255,255,0.03)', padding: '1.5rem', borderRadius: '12px' }}>
-                    <h3 style={{ margin: '0 0 1rem 0', color: '#f8fafc' }}>Recent Sessions</h3>
+                  <div style={{ background: 'rgba(255, 255, 255,0.03)', padding: '1.5rem', borderRadius: '12px' }}>
+                    <h3 style={{ margin: '0 0 1rem 0', color: '#ffffff' }}>Recent Sessions</h3>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                       {recentActivity.length > 0 ? recentActivity.map((session, i) => (
-                        <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'rgba(0,0,0,0.2)', padding: '0.75rem 1rem', borderRadius: '8px' }}>
+                        <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'rgba(0, 0, 0,0.2)', padding: '0.75rem 1rem', borderRadius: '8px' }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                            <div style={{ width: '36px', height: '36px', background: '#1e293b', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.1rem' }}>
-                              {session.game_type.includes('Speed') ? <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> : session.game_type.includes('Memory') ? <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-secondary)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg> : <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="2"/></svg>}
+                            <div style={{ width: '36px', height: '36px', background: '#0b0f19', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.1rem' }}>
+                              {session.game_type.includes('Speed') ? <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> : session.game_type.includes('Memory') ? <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-secondary)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg> : <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00f0ff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="2"/></svg>}
                             </div>
                             <div>
-                              <div style={{ color: '#e2e8f0', fontWeight: 'bold' }}>{session.game_type}</div>
-                              <div style={{ color: '#94a3b8', fontSize: '0.75rem' }}>{new Date(session.start_time).toLocaleDateString()}</div>
+                              <div style={{ color: '#ffffff', fontWeight: 'bold' }}>{session.game_type}</div>
+                              <div style={{ color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.75rem' }}>{new Date(session.start_time).toLocaleDateString()}</div>
                             </div>
                           </div>
                           <div style={{ textAlign: 'right' }}>
@@ -631,7 +631,7 @@ const ProfileModal = ({ onClose }) => {
                           </div>
                         </div>
                       )) : (
-                        <div style={{ color: '#94a3b8', textAlign: 'center', padding: '1rem' }}>No recent activity found.</div>
+                        <div style={{ color: 'rgba(255, 255, 255, 0.72)', textAlign: 'center', padding: '1rem' }}>No recent activity found.</div>
                       )}
                     </div>
                   </div>
@@ -644,21 +644,21 @@ const ProfileModal = ({ onClose }) => {
                   {/* KPI Cards Row */}
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '1.25rem', width: '100%', boxSizing: 'border-box' }}>
                     <HoverTooltip text="Total number of valid neuro-training sessions recorded." delay={200}>
-                    <div style={{ background: 'rgba(255,255,255,0.03)', padding: '1.25rem', borderRadius: '12px', textAlign: 'center', border: '1px solid rgba(var(--rgb-primary), 0.1)', minWidth: 0, boxSizing: 'border-box' }}>
-                      <div style={{ color: '#94a3b8', fontSize: '0.85rem', marginBottom: '0.4rem' }}>Total Games Played</div>
-                      <div style={{ fontSize: '1.85rem', fontWeight: 'bold', color: '#f8fafc' }}>{kpis.total_games}</div>
+                    <div style={{ background: 'rgba(255, 255, 255,0.03)', padding: '1.25rem', borderRadius: '12px', textAlign: 'center', border: '1px solid rgba(var(--rgb-primary), 0.1)', minWidth: 0, boxSizing: 'border-box' }}>
+                      <div style={{ color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.85rem', marginBottom: '0.4rem' }}>Total Games Played</div>
+                      <div style={{ fontSize: '1.85rem', fontWeight: 'bold', color: '#ffffff' }}>{kpis.total_games}</div>
                     </div>
                     </HoverTooltip>
                     <HoverTooltip text="The maximum difficulty tier you have achieved across all games." delay={200}>
-                    <div style={{ background: 'rgba(255,255,255,0.03)', padding: '1.25rem', borderRadius: '12px', textAlign: 'center', border: '1px solid rgba(var(--rgb-secondary), 0.1)', minWidth: 0, boxSizing: 'border-box' }}>
-                      <div style={{ color: '#94a3b8', fontSize: '0.85rem', marginBottom: '0.4rem' }}>Highest Level Reached</div>
-                      <div style={{ fontSize: '1.85rem', fontWeight: 'bold', color: '#f8fafc' }}>{kpis.highest_level}</div>
+                    <div style={{ background: 'rgba(255, 255, 255,0.03)', padding: '1.25rem', borderRadius: '12px', textAlign: 'center', border: '1px solid rgba(var(--rgb-secondary), 0.1)', minWidth: 0, boxSizing: 'border-box' }}>
+                      <div style={{ color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.85rem', marginBottom: '0.4rem' }}>Highest Level Reached</div>
+                      <div style={{ fontSize: '1.85rem', fontWeight: 'bold', color: '#ffffff' }}>{kpis.highest_level}</div>
                     </div>
                     </HoverTooltip>
                     <HoverTooltip text="Average precision rate across all cognitive domains." delay={200}>
-                    <div style={{ background: 'rgba(255,255,255,0.03)', padding: '1.25rem', borderRadius: '12px', textAlign: 'center', border: '1px solid rgba(16, 185, 129, 0.1)', minWidth: 0, boxSizing: 'border-box' }}>
-                      <div style={{ color: '#94a3b8', fontSize: '0.85rem', marginBottom: '0.4rem' }}>Overall Accuracy</div>
-                      <div style={{ fontSize: '1.85rem', fontWeight: 'bold', color: '#f8fafc' }}>{(kpis.overall_accuracy * 100).toFixed(1)}%</div>
+                    <div style={{ background: 'rgba(255, 255, 255,0.03)', padding: '1.25rem', borderRadius: '12px', textAlign: 'center', border: '1px solid rgba(0, 240, 255, 0.1)', minWidth: 0, boxSizing: 'border-box' }}>
+                      <div style={{ color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.85rem', marginBottom: '0.4rem' }}>Overall Accuracy</div>
+                      <div style={{ fontSize: '1.85rem', fontWeight: 'bold', color: '#ffffff' }}>{(kpis.overall_accuracy * 100).toFixed(1)}%</div>
                     </div>
                     </HoverTooltip>
                   </div>
@@ -667,53 +667,53 @@ const ProfileModal = ({ onClose }) => {
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1.25rem', width: '100%', boxSizing: 'border-box' }}>
                     
                     {/* Radar Chart */}
-                    <div style={{ background: 'rgba(255,255,255,0.03)', padding: '1.25rem', borderRadius: '12px', minHeight: '340px', minWidth: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column', boxSizing: 'border-box' }}>
-                      <h3 style={{ margin: '0 0 0.75rem 0', color: '#f8fafc', textAlign: 'center', fontSize: '1.05rem' }}>Cognitive Strengths</h3>
+                    <div style={{ background: 'rgba(255, 255, 255,0.03)', padding: '1.25rem', borderRadius: '12px', minHeight: '340px', minWidth: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column', boxSizing: 'border-box' }}>
+                      <h3 style={{ margin: '0 0 0.75rem 0', color: '#ffffff', textAlign: 'center', fontSize: '1.05rem' }}>Cognitive Strengths</h3>
                       <div style={{ width: '100%', height: '260px', position: 'relative' }}>
-                        {domainStats.length > 0 ? <Radar data={radarData} options={radarOptions} /> : <div style={{ color: '#94a3b8', textAlign: 'center', marginTop: '100px' }}>No data</div>}
+                        {domainStats.length > 0 ? <Radar data={radarData} options={radarOptions} /> : <div style={{ color: 'rgba(255, 255, 255, 0.72)', textAlign: 'center', marginTop: '100px' }}>No data</div>}
                       </div>
                     </div>
 
                     {/* Timeline Line Chart */}
-                    <div style={{ background: 'rgba(255,255,255,0.03)', padding: '1.25rem', borderRadius: '12px', minHeight: '340px', minWidth: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column', boxSizing: 'border-box' }}>
+                    <div style={{ background: 'rgba(255, 255, 255,0.03)', padding: '1.25rem', borderRadius: '12px', minHeight: '340px', minWidth: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column', boxSizing: 'border-box' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-                        <h3 style={{ margin: 0, color: '#f8fafc', fontSize: '1.05rem' }}>Performance Trend</h3>
-                        <div style={{ display: 'flex', background: 'rgba(0,0,0,0.3)', borderRadius: '8px', padding: '3px' }}>
+                        <h3 style={{ margin: 0, color: '#ffffff', fontSize: '1.05rem' }}>Performance Trend</h3>
+                        <div style={{ display: 'flex', background: 'rgba(0, 0, 0,0.3)', borderRadius: '8px', padding: '3px' }}>
                           <button 
                             onClick={() => setMetricToggle('accuracy')}
-                            style={{ background: metricToggle === 'accuracy' ? 'var(--color-primary)' : 'transparent', color: metricToggle === 'accuracy' ? '#0f172a' : '#94a3b8', border: 'none', padding: '4px 10px', borderRadius: '6px', fontSize: '0.8rem', cursor: 'pointer', fontWeight: 'bold' }}
+                            style={{ background: metricToggle === 'accuracy' ? 'var(--color-primary)' : 'transparent', color: metricToggle === 'accuracy' ? '#0b0f19' : 'rgba(255, 255, 255, 0.72)', border: 'none', padding: '4px 10px', borderRadius: '6px', fontSize: '0.8rem', cursor: 'pointer', fontWeight: 'bold' }}
                           >
                             Accuracy
                           </button>
                           <button 
                             onClick={() => setMetricToggle('reactionTime')}
-                            style={{ background: metricToggle === 'reactionTime' ? 'var(--color-secondary)' : 'transparent', color: metricToggle === 'reactionTime' ? '#f8fafc' : '#94a3b8', border: 'none', padding: '4px 10px', borderRadius: '6px', fontSize: '0.8rem', cursor: 'pointer', fontWeight: 'bold' }}
+                            style={{ background: metricToggle === 'reactionTime' ? 'var(--color-secondary)' : 'transparent', color: metricToggle === 'reactionTime' ? '#ffffff' : 'rgba(255, 255, 255, 0.72)', border: 'none', padding: '4px 10px', borderRadius: '6px', fontSize: '0.8rem', cursor: 'pointer', fontWeight: 'bold' }}
                           >
                             Reaction Time
                           </button>
                         </div>
                       </div>
                       <div style={{ width: '100%', height: '260px', position: 'relative' }}>
-                        {timelineStats.length > 0 ? <Line data={lineData} options={lineOptions} /> : <div style={{ color: '#94a3b8', textAlign: 'center', marginTop: '100px' }}>No data</div>}
+                        {timelineStats.length > 0 ? <Line data={lineData} options={lineOptions} /> : <div style={{ color: 'rgba(255, 255, 255, 0.72)', textAlign: 'center', marginTop: '100px' }}>No data</div>}
                       </div>
                     </div>
                   </div>
 
                   {/* Detailed Domain Breakdown */}
-                  <div style={{ background: 'rgba(255,255,255,0.03)', padding: '1.25rem', borderRadius: '12px', width: '100%', boxSizing: 'border-box' }}>
-                    <h3 style={{ margin: '0 0 1rem 0', color: '#f8fafc', fontSize: '1.05rem' }}>Domain Breakdown</h3>
+                  <div style={{ background: 'rgba(255, 255, 255,0.03)', padding: '1.25rem', borderRadius: '12px', width: '100%', boxSizing: 'border-box' }}>
+                    <h3 style={{ margin: '0 0 1rem 0', color: '#ffffff', fontSize: '1.05rem' }}>Domain Breakdown</h3>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1.25rem', width: '100%', boxSizing: 'border-box' }}>
                       {domainStats.map(d => {
                         const score = d.avg_accuracy * 100;
                         const domainName = (d.cognitive_domain || '').split('_').map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ');
                         return (
                           <div key={d.cognitive_domain} style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', minWidth: 0 }}>
-                            <div style={{ display: 'flex', justifyContent: 'space-between', color: '#cbd5e1', fontSize: '0.9rem' }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.9rem' }}>
                               <span>{domainName}</span>
-                              <span style={{ fontWeight: 'bold', color: score >= 80 ? '#10b981' : score >= 50 ? '#fbbf24' : '#ef4444' }}>{score.toFixed(1)}%</span>
+                              <span style={{ fontWeight: 'bold', color: score >= 80 ? '#00f0ff' : score >= 50 ? '#00f0ff' : '#00f0ff' }}>{score.toFixed(1)}%</span>
                             </div>
-                            <div style={{ width: '100%', height: '8px', background: 'rgba(0,0,0,0.3)', borderRadius: '4px', overflow: 'hidden' }}>
-                              <div style={{ width: `${score}%`, height: '100%', background: score >= 80 ? '#10b981' : score >= 50 ? '#fbbf24' : '#ef4444', borderRadius: '4px' }} />
+                            <div style={{ width: '100%', height: '8px', background: 'rgba(0, 0, 0,0.3)', borderRadius: '4px', overflow: 'hidden' }}>
+                              <div style={{ width: `${score}%`, height: '100%', background: score >= 80 ? '#00f0ff' : score >= 50 ? '#00f0ff' : '#00f0ff', borderRadius: '4px' }} />
                             </div>
                           </div>
                         )
@@ -730,19 +730,19 @@ const ProfileModal = ({ onClose }) => {
                     return (
                       <>
                         {/* Archetype Banner */}
-                        <div style={{ background: `linear-gradient(135deg, ${theme.gradient}, rgba(15, 23, 42, 0))`, padding: '2rem', borderRadius: '12px', border: `1px solid ${theme.color}40`, display: 'flex', alignItems: 'center', gap: '2rem' }}>
+                        <div style={{ background: `linear-gradient(135deg, ${theme.gradient}, rgba(11, 15, 25, 0))`, padding: '2rem', borderRadius: '12px', border: `1px solid ${theme.color}40`, display: 'flex', alignItems: 'center', gap: '2rem' }}>
                           <div style={{ width: '80px', height: '80px', borderRadius: '50%', background: `${theme.color}20`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2.5rem', boxShadow: `0 0 20px ${theme.color}40` }}>
                             {theme.icon}
                           </div>
                           <HoverTooltip text="Your cognitive archetype based on clustering analysis of your neuro-metrics." delay={200}>
                           <div>
-                            <div style={{ fontSize: '0.9rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.25rem' }}>Current Archetype</div>
+                            <div style={{ fontSize: '0.9rem', color: 'rgba(255, 255, 255, 0.72)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.25rem' }}>Current Archetype</div>
                             <div style={{ color: theme.color, fontWeight: 'bold', fontSize: '2rem', textShadow: `0 0 10px ${theme.color}60` }}>
                               {cognitiveProfile.archetype_name}
                             </div>
                             <HoverTooltip text="Confidence probability that you match this archetype cluster." delay={200}>
-                            <div style={{ color: '#cbd5e1', fontSize: '0.95rem', marginTop: '0.5rem' }}>
-                              Predictive Match: <strong style={{ color: '#f8fafc' }}>{Math.round(cognitiveProfile.confidence_score * 100)}%</strong>
+                            <div style={{ color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.95rem', marginTop: '0.5rem' }}>
+                              Predictive Match: <strong style={{ color: '#ffffff' }}>{Math.round(cognitiveProfile.confidence_score * 100)}%</strong>
                             </div>
                             </HoverTooltip>
                           </div>
@@ -751,48 +751,48 @@ const ProfileModal = ({ onClose }) => {
 
                         {/* AI Insights Bubble */}
                         <HoverTooltip text="Personalized coaching tips generated dynamically using AI based on your gameplay data." delay={200}>
-                        <div style={{ background: 'rgba(255,255,255,0.03)', padding: '1.5rem', borderRadius: '12px', borderLeft: '4px solid var(--color-primary)', position: 'relative' }}>
+                        <div style={{ background: 'rgba(255, 255, 255,0.03)', padding: '1.5rem', borderRadius: '12px', borderLeft: '4px solid var(--color-primary)', position: 'relative' }}>
                           <h4 style={{ margin: '0 0 0.5rem 0', color: 'var(--color-primary)', fontSize: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                             <span style={{ display: 'flex' }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg></span> AI Coaching Insight
                           </h4>
-                          <p style={{ margin: 0, color: '#e2e8f0', lineHeight: '1.6', fontSize: '1.05rem', fontStyle: 'italic' }}>
+                          <p style={{ margin: 0, color: '#ffffff', lineHeight: '1.6', fontSize: '1.05rem', fontStyle: 'italic' }}>
                             "{cognitiveProfile.insight_text}"
                           </p>
                         </div>
                         </HoverTooltip>
 
                         {/* Science Behind Your Profile */}
-                        <div style={{ background: 'rgba(0,0,0,0.2)', border: '1px solid rgba(255,255,255,0.05)', padding: '1rem', borderRadius: '8px', marginTop: '0.5rem', marginBottom: '0.5rem' }}>
-                          <h4 style={{ margin: '0 0 0.5rem 0', color: '#94a3b8', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                        <div style={{ background: 'rgba(0, 0, 0,0.2)', border: '1px solid rgba(255, 255, 255,0.05)', padding: '1rem', borderRadius: '8px', marginTop: '0.5rem', marginBottom: '0.5rem' }}>
+                          <h4 style={{ margin: '0 0 0.5rem 0', color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                              The Science Behind Your Profile
                           </h4>
-                          <p style={{ margin: 0, color: '#cbd5e1', lineHeight: '1.5', fontSize: '0.85rem' }}>
+                          <p style={{ margin: 0, color: 'rgba(255, 255, 255, 0.72)', lineHeight: '1.5', fontSize: '0.85rem' }}>
                             Your cognitive archetype is calculated using Machine Learning. According to Ahmad et al. (2023), AI models that track behavioral gameplay patterns are highly effective at evaluating cognitive clusters beyond traditional point-scoring.
                           </p>
                         </div>
 
                         {/* Strengths & Bottlenecks */}
                         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
-                          <div style={{ background: 'rgba(16, 185, 129, 0.05)', border: '1px solid rgba(16, 185, 129, 0.2)', padding: '1.5rem', borderRadius: '12px' }}>
-                            <div style={{ fontSize: '0.85rem', color: '#10b981', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}><span style={{ display: 'flex' }}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span> Top Strength</div>
-                            <div style={{ color: '#f8fafc', fontSize: '1.2rem', fontWeight: 'bold' }}>
+                          <div style={{ background: 'rgba(0, 240, 255, 0.05)', border: '1px solid rgba(0, 240, 255, 0.2)', padding: '1.5rem', borderRadius: '12px' }}>
+                            <div style={{ fontSize: '0.85rem', color: '#00f0ff', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}><span style={{ display: 'flex' }}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span> Top Strength</div>
+                            <div style={{ color: '#ffffff', fontSize: '1.2rem', fontWeight: 'bold' }}>
                               {cognitiveProfile.top_strength ? cognitiveProfile.top_strength.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) : 'N/A'}
                             </div>
                           </div>
-                          <div style={{ background: 'rgba(245, 158, 11, 0.05)', border: '1px solid rgba(245, 158, 11, 0.2)', padding: '1.5rem', borderRadius: '12px' }}>
-                            <div style={{ fontSize: '0.85rem', color: '#f59e0b', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}><span style={{ display: 'flex' }}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span> Primary Bottleneck</div>
-                            <div style={{ color: '#f8fafc', fontSize: '1.2rem', fontWeight: 'bold', marginBottom: '0.5rem' }}>
+                          <div style={{ background: 'rgba(0, 240, 255, 0.05)', border: '1px solid rgba(0, 240, 255, 0.2)', padding: '1.5rem', borderRadius: '12px' }}>
+                            <div style={{ fontSize: '0.85rem', color: '#00f0ff', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}><span style={{ display: 'flex' }}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span> Primary Bottleneck</div>
+                            <div style={{ color: '#ffffff', fontSize: '1.2rem', fontWeight: 'bold', marginBottom: '0.5rem' }}>
                               {cognitiveProfile.primary_bottleneck ? cognitiveProfile.primary_bottleneck.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) : 'N/A'}
                             </div>
-                            <div style={{ fontSize: '0.85rem', color: '#94a3b8' }}>
-                              Recommended Game: <strong style={{ color: '#f8fafc' }}>{cognitiveProfile.recommended_game}</strong>
+                            <div style={{ fontSize: '0.85rem', color: 'rgba(255, 255, 255, 0.72)' }}>
+                              Recommended Game: <strong style={{ color: '#ffffff' }}>{cognitiveProfile.recommended_game}</strong>
                             </div>
                           </div>
                         </div>
 
                         {/* Cluster Map */}
-                        <div style={{ background: 'rgba(255,255,255,0.03)', padding: '1.5rem', borderRadius: '12px' }}>
-                          <h4 style={{ margin: '0 0 1rem 0', color: '#f8fafc' }}>Cluster Positioning Map</h4>
+                        <div style={{ background: 'rgba(255, 255, 255,0.03)', padding: '1.5rem', borderRadius: '12px' }}>
+                          <h4 style={{ margin: '0 0 1rem 0', color: '#ffffff' }}>Cluster Positioning Map</h4>
                           <div style={{ width: '100%', height: '300px' }}>
                             <Scatter data={scatterData} options={scatterOptions} />
                           </div>
@@ -800,7 +800,7 @@ const ProfileModal = ({ onClose }) => {
                       </>
                     );
                   })() : (
-                    <div style={{ color: '#94a3b8', textAlign: 'center', padding: '2rem' }}>
+                    <div style={{ color: 'rgba(255, 255, 255, 0.72)', textAlign: 'center', padding: '2rem' }}>
                       Play more games to generate your AI Cognitive Profile.
                     </div>
                   )}
@@ -821,7 +821,7 @@ const ProfileModal = ({ onClose }) => {
 
                     return (
                       <div key={id} style={{
-                        background: completed ? 'rgba(255,255,255,0.05)' : 'rgba(255,255,255,0.02)',
+                        background: completed ? 'rgba(255, 255, 255,0.05)' : 'rgba(255, 255, 255,0.02)',
                         border: `1px solid ${completed ? rarity.border : 'rgba(255, 255, 255, 0.05)'}`,
                         boxShadow: completed ? `0 0 15px ${rarity.glow}` : 'none',
                         padding: '1.5rem', 
@@ -837,7 +837,7 @@ const ProfileModal = ({ onClose }) => {
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1rem' }}>
                             <div style={{ 
                               width: '50px', height: '50px', borderRadius: '12px', 
-                              background: completed ? rarity.glow : 'rgba(255,255,255,0.05)', 
+                              background: completed ? rarity.glow : 'rgba(255, 255, 255,0.05)', 
                               display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.8rem',
                               border: `1px solid ${completed ? rarity.border : 'transparent'}`
                             }}>
@@ -847,30 +847,30 @@ const ProfileModal = ({ onClose }) => {
                               background: rarity.gradient,
                               padding: '4px 10px', borderRadius: '12px',
                               fontSize: '0.65rem', fontWeight: 'bold', textTransform: 'uppercase',
-                              color: '#fff', letterSpacing: '0.05em',
+                              color: '#ffffff', letterSpacing: '0.05em',
                               boxShadow: `0 2px 5px ${rarity.glow}`
                             }}>
                               {rarity.label}
                             </div>
                           </div>
                           
-                          <h3 style={{ color: completed ? rarity.labelColor : '#cbd5e1', margin: '0 0 0.5rem 0', fontSize: '1.1rem' }}>
+                          <h3 style={{ color: completed ? rarity.labelColor : 'rgba(255, 255, 255, 0.72)', margin: '0 0 0.5rem 0', fontSize: '1.1rem' }}>
                             {meta.title}
                           </h3>
-                          <p style={{ color: '#94a3b8', fontSize: '0.85rem', margin: '0 0 1rem 0', lineHeight: '1.4' }}>{meta.description}</p>
+                          <p style={{ color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.85rem', margin: '0 0 1rem 0', lineHeight: '1.4' }}>{meta.description}</p>
                         </div>
 
                         <div>
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-                            <span style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.8rem', color: completed ? '#fbbf24' : '#64748b', fontWeight: 'bold' }}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg> {meta.reward}</span>
-                            <span style={{ fontSize: '0.8rem', color: completed ? rarity.labelColor : '#64748b', fontWeight: 'bold' }}>
+                            <span style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.8rem', color: completed ? '#00f0ff' : 'rgba(255, 255, 255, 0.72)', fontWeight: 'bold' }}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg> {meta.reward}</span>
+                            <span style={{ fontSize: '0.8rem', color: completed ? rarity.labelColor : 'rgba(255, 255, 255, 0.72)', fontWeight: 'bold' }}>
                               {completed ? 'COMPLETED' : `${progress} / ${meta.target}`}
                             </span>
                           </div>
-                          <div style={{ width: '100%', height: '6px', background: 'rgba(0,0,0,0.3)', borderRadius: '3px', overflow: 'hidden' }}>
+                          <div style={{ width: '100%', height: '6px', background: 'rgba(0, 0, 0,0.3)', borderRadius: '3px', overflow: 'hidden' }}>
                             <div style={{
                               width: `${percent}%`, height: '100%',
-                              background: completed ? rarity.gradient : '#475569',
+                              background: completed ? rarity.gradient : 'rgba(255, 255, 255, 0.72)',
                               borderRadius: '3px',
                               transition: 'width 0.5s ease',
                             }} />
@@ -886,20 +886,20 @@ const ProfileModal = ({ onClose }) => {
                             {activeTab === 'account' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', animation: 'fadeIn 0.3s ease-out' }}>
                   <div style={{ background: 'rgba(255, 255, 255, 0.03)', padding: '1.5rem', borderRadius: '12px' }}>
-                    <h3 style={{ color: '#f8fafc', margin: '0 0 1rem 0' }}>Edit Demographics</h3>
+                    <h3 style={{ color: '#ffffff', margin: '0 0 1rem 0' }}>Edit Demographics</h3>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-                        <label style={{ fontSize: '0.8rem', color: '#94a3b8', fontWeight: 600 }}>Course / Program</label>
-                        <input type="text" placeholder="e.g. BSCS" value={course} onChange={e=>setCourse(e.target.value)} style={{ background: '#09090b', border: '1px solid rgba(255,255,255,0.2)', borderRadius: '8px', color: '#ffffff', padding: '0.7rem', width: '100%', boxSizing: 'border-box' }} />
+                        <label style={{ fontSize: '0.8rem', color: 'rgba(255, 255, 255, 0.72)', fontWeight: 600 }}>Course / Program</label>
+                        <input type="text" placeholder="e.g. BSCS" value={course} onChange={e=>setCourse(e.target.value)} style={{ background: '#0b0f19', border: '1px solid rgba(255, 255, 255,0.2)', borderRadius: '8px', color: '#ffffff', padding: '0.7rem', width: '100%', boxSizing: 'border-box' }} />
                       </div>
                       <div style={{ display: 'flex', gap: '1rem' }}>
                         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-                          <label style={{ fontSize: '0.8rem', color: '#94a3b8', fontWeight: 600 }}>Age</label>
-                          <input type="number" placeholder="e.g. 21" value={age} onChange={e=>setAge(e.target.value)} style={{ background: '#09090b', border: '1px solid rgba(255,255,255,0.2)', borderRadius: '8px', color: '#ffffff', padding: '0.7rem', width: '100%', boxSizing: 'border-box' }} />
+                          <label style={{ fontSize: '0.8rem', color: 'rgba(255, 255, 255, 0.72)', fontWeight: 600 }}>Age</label>
+                          <input type="number" placeholder="e.g. 21" value={age} onChange={e=>setAge(e.target.value)} style={{ background: '#0b0f19', border: '1px solid rgba(255, 255, 255,0.2)', borderRadius: '8px', color: '#ffffff', padding: '0.7rem', width: '100%', boxSizing: 'border-box' }} />
                         </div>
                         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-                          <label style={{ fontSize: '0.8rem', color: '#94a3b8', fontWeight: 600 }}>Gender</label>
-                          <select value={gender} onChange={e=>setGender(e.target.value)} style={{ background: '#09090b', border: '1px solid rgba(255,255,255,0.2)', borderRadius: '8px', color: '#ffffff', padding: '0.7rem', width: '100%', boxSizing: 'border-box' }}>
+                          <label style={{ fontSize: '0.8rem', color: 'rgba(255, 255, 255, 0.72)', fontWeight: 600 }}>Gender</label>
+                          <select value={gender} onChange={e=>setGender(e.target.value)} style={{ background: '#0b0f19', border: '1px solid rgba(255, 255, 255,0.2)', borderRadius: '8px', color: '#ffffff', padding: '0.7rem', width: '100%', boxSizing: 'border-box' }}>
                             <option value="" disabled>Select Gender</option>
                             <option value="Male">Male</option>
                             <option value="Female">Female</option>
@@ -909,8 +909,8 @@ const ProfileModal = ({ onClose }) => {
                         </div>
                       </div>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-                        <label style={{ fontSize: '0.8rem', color: '#94a3b8', fontWeight: 600 }}>PWD Status (Person with Disability)</label>
-                        <select value={pwdStatus || 'None'} onChange={e=>setPwdStatus(e.target.value)} style={{ background: '#09090b', border: '1px solid rgba(255,255,255,0.2)', borderRadius: '8px', color: '#ffffff', padding: '0.7rem', width: '100%', boxSizing: 'border-box' }}>
+                        <label style={{ fontSize: '0.8rem', color: 'rgba(255, 255, 255, 0.72)', fontWeight: 600 }}>PWD Status (Person with Disability)</label>
+                        <select value={pwdStatus || 'None'} onChange={e=>setPwdStatus(e.target.value)} style={{ background: '#0b0f19', border: '1px solid rgba(255, 255, 255,0.2)', borderRadius: '8px', color: '#ffffff', padding: '0.7rem', width: '100%', boxSizing: 'border-box' }}>
                           <option value="None">None (No Disability)</option>
                           <option value="Visual Impairment">Visual Impairment</option>
                           <option value="Hearing Impairment">Hearing Impairment</option>
@@ -920,9 +920,9 @@ const ProfileModal = ({ onClose }) => {
                           <option value="Prefer not to say">Prefer not to say</option>
                         </select>
                       </div>
-                      <button onClick={handleUpdateProfile} style={{ background: 'var(--color-primary)', color: '#fff', border: 'none', padding: '0.75rem', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer', marginTop: '0.5rem' }}>Save Demographics</button>
+                      <button onClick={handleUpdateProfile} style={{ background: '#00f0ff', color: '#0b0f19', border: 'none', padding: '0.75rem', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer', marginTop: '0.5rem' }}>Save Demographics</button>
                       {demoMsg.text && (
-                        <div style={{ background: demoMsg.type === 'error' ? 'rgba(239,68,68,0.1)' : 'rgba(74,222,128,0.1)', color: demoMsg.type === 'error' ? '#fca5a5' : '#4ade80', padding: '0.75rem', borderRadius: '8px', textAlign: 'center', fontSize: '0.85rem' }}>
+                        <div style={{ background: demoMsg.type === 'error' ? 'rgba(0, 240, 255,0.1)' : 'rgba(0, 240, 255,0.1)', color: demoMsg.type === 'error' ? '#ffffff' : '#00f0ff', padding: '0.75rem', borderRadius: '8px', textAlign: 'center', fontSize: '0.85rem' }}>
                           {demoMsg.text}
                         </div>
                       )}
@@ -930,14 +930,14 @@ const ProfileModal = ({ onClose }) => {
                   </div>
 
                   <div style={{ background: 'rgba(255, 255, 255, 0.03)', padding: '1.5rem', borderRadius: '12px' }}>
-                    <h3 style={{ color: '#f8fafc', margin: '0 0 1rem 0' }}>Security</h3>
+                    <h3 style={{ color: '#ffffff', margin: '0 0 1rem 0' }}>Security</h3>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                      <label style={{ fontSize: '0.75rem', color: '#94a3b8', fontWeight: 'bold', textTransform: 'uppercase' }}>Change Password</label>
-                      <input type="password" placeholder="Old Password (Current)" value={oldPassword} onChange={e=>setOldPassword(e.target.value)} style={{ background: '#09090b', border: '1px solid rgba(255,255,255,0.2)', borderRadius: '8px', color: '#ffffff', padding: '0.7rem', width: '100%', boxSizing: 'border-box', marginBottom: '0.5rem' }} />
-                      <input type="password" placeholder="New Password (min 6 characters)" value={newPassword} onChange={e=>setNewPassword(e.target.value)} style={{ background: '#09090b', border: '1px solid rgba(255,255,255,0.2)', borderRadius: '8px', color: '#ffffff', padding: '0.7rem', width: '100%', boxSizing: 'border-box' }} />
-                      <button onClick={handleUpdatePassword} style={{ background: 'var(--color-secondary)', color: '#fff', border: 'none', padding: '0.75rem', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer', marginTop: '0.5rem' }}>Update Password</button>
+                      <label style={{ fontSize: '0.75rem', color: 'rgba(255, 255, 255, 0.72)', fontWeight: 'bold', textTransform: 'uppercase' }}>Change Password</label>
+                      <input type="password" placeholder="Old Password (Current)" value={oldPassword} onChange={e=>setOldPassword(e.target.value)} style={{ background: '#0b0f19', border: '1px solid rgba(255, 255, 255,0.2)', borderRadius: '8px', color: '#ffffff', padding: '0.7rem', width: '100%', boxSizing: 'border-box', marginBottom: '0.5rem' }} />
+                      <input type="password" placeholder="New Password (min 6 characters)" value={newPassword} onChange={e=>setNewPassword(e.target.value)} style={{ background: '#0b0f19', border: '1px solid rgba(255, 255, 255,0.2)', borderRadius: '8px', color: '#ffffff', padding: '0.7rem', width: '100%', boxSizing: 'border-box' }} />
+                      <button onClick={handleUpdatePassword} style={{ background: 'var(--color-secondary)', color: '#ffffff', border: 'none', padding: '0.75rem', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer', marginTop: '0.5rem' }}>Update Password</button>
                       {securityMsg.text && (
-                        <div style={{ background: securityMsg.type === 'error' ? 'rgba(239,68,68,0.1)' : 'rgba(74,222,128,0.1)', color: securityMsg.type === 'error' ? '#fca5a5' : '#4ade80', padding: '0.75rem', borderRadius: '8px', textAlign: 'center', fontSize: '0.85rem' }}>
+                        <div style={{ background: securityMsg.type === 'error' ? 'rgba(0, 240, 255,0.1)' : 'rgba(0, 240, 255,0.1)', color: securityMsg.type === 'error' ? '#ffffff' : '#00f0ff', padding: '0.75rem', borderRadius: '8px', textAlign: 'center', fontSize: '0.85rem' }}>
                           {securityMsg.text}
                         </div>
                       )}
@@ -950,18 +950,18 @@ const ProfileModal = ({ onClose }) => {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
                   <div style={{ background: 'rgba(255, 255, 255, 0.03)', padding: '1.5rem', borderRadius: '12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <div>
-                      <h3 style={{ color: '#f8fafc', margin: '0 0 0.25rem 0' }}>Reduce Flashing Effects</h3>
-                      <p style={{ color: '#94a3b8', margin: 0, fontSize: '0.85rem' }}>Disables intense visual strobing and animations.</p>
+                      <h3 style={{ color: '#ffffff', margin: '0 0 0.25rem 0' }}>Reduce Flashing Effects</h3>
+                      <p style={{ color: 'rgba(255, 255, 255, 0.72)', margin: 0, fontSize: '0.85rem' }}>Disables intense visual strobing and animations.</p>
                     </div>
-                    <button onClick={handleToggleFlashes} disabled={isSaving} style={{ width: '50px', height: '26px', borderRadius: '13px', background: localReduceFlashes ? '#10b981' : '#334155', border: 'none', position: 'relative', cursor: 'pointer' }}>
+                    <button onClick={handleToggleFlashes} disabled={isSaving} style={{ width: '50px', height: '26px', borderRadius: '13px', background: localReduceFlashes ? '#00f0ff' : '#0b0f19', border: 'none', position: 'relative', cursor: 'pointer' }}>
                       <div style={{ width: '22px', height: '22px', borderRadius: '50%', background: '#ffffff', position: 'absolute', top: '2px', left: localReduceFlashes ? '26px' : '2px', transition: 'left 0.3s' }} />
                     </button>
                   </div>
                   
                   <div style={{ background: 'rgba(255, 255, 255, 0.03)', padding: '1.5rem', borderRadius: '12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <div style={{ flex: 1, paddingRight: '1rem' }}>
-                      <h3 style={{ color: '#f8fafc', margin: '0 0 0.25rem 0' }}>Master Audio Volume</h3>
-                      <p style={{ color: '#94a3b8', margin: 0, fontSize: '0.85rem' }}>Adjust overall sound effects level.</p>
+                      <h3 style={{ color: '#ffffff', margin: '0 0 0.25rem 0' }}>Master Audio Volume</h3>
+                      <p style={{ color: 'rgba(255, 255, 255, 0.72)', margin: 0, fontSize: '0.85rem' }}>Adjust overall sound effects level.</p>
                     </div>
                     <input 
                       type="range" 
@@ -976,10 +976,10 @@ const ProfileModal = ({ onClose }) => {
                   
                   <div style={{ background: 'rgba(255, 255, 255, 0.03)', padding: '1.5rem', borderRadius: '12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <div>
-                      <h3 style={{ color: '#f8fafc', margin: '0 0 0.25rem 0' }}>Adaptive Distractors</h3>
-                      <p style={{ color: '#94a3b8', margin: 0, fontSize: '0.85rem' }}>Enable auditory/visual noise during high-difficulty challenges.</p>
+                      <h3 style={{ color: '#ffffff', margin: '0 0 0.25rem 0' }}>Adaptive Distractors</h3>
+                      <p style={{ color: 'rgba(255, 255, 255, 0.72)', margin: 0, fontSize: '0.85rem' }}>Enable auditory/visual noise during high-difficulty challenges.</p>
                     </div>
-                    <button onClick={handleDistractorsToggle} style={{ width: '50px', height: '26px', borderRadius: '13px', background: localDistractors ? 'var(--color-secondary)' : '#334155', border: 'none', position: 'relative', cursor: 'pointer' }}>
+                    <button onClick={handleDistractorsToggle} style={{ width: '50px', height: '26px', borderRadius: '13px', background: localDistractors ? 'var(--color-secondary)' : '#0b0f19', border: 'none', position: 'relative', cursor: 'pointer' }}>
                       <div style={{ width: '22px', height: '22px', borderRadius: '50%', background: '#ffffff', position: 'absolute', top: '2px', left: localDistractors ? '26px' : '2px', transition: 'left 0.3s' }} />
                     </button>
                   </div>

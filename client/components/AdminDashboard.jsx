@@ -89,10 +89,10 @@ export default function AdminDashboard() {
   const [cohortAnalytics, setCohortAnalytics] = useState(null);
 
   const getArchetypeColor = (arch) => {
-    if (!arch || arch === 'Unknown') return '#64748b';
-    if (arch.toLowerCase().includes('fast')) return '#38bdf8';
-    if (arch.toLowerCase().includes('fatigue') || arch.toLowerCase().includes('plateau')) return '#f59e0b';
-    return '#c084fc';
+    if (!arch || arch === 'Unknown') return 'rgba(255, 255, 255, 0.72)';
+    if (arch.toLowerCase().includes('fast')) return '#00f0ff';
+    if (arch.toLowerCase().includes('fatigue') || arch.toLowerCase().includes('plateau')) return '#00f0ff';
+    return '#00f0ff';
   };
 
 
@@ -215,7 +215,7 @@ export default function AdminDashboard() {
   const exportPdf = () => {
     const input = document.getElementById('player-card-content');
     if (!input) return;
-    html2canvas(input, { backgroundColor: '#0f172a' }).then((canvas) => {
+    html2canvas(input, { backgroundColor: '#0b0f19' }).then((canvas) => {
       const imgData = canvas.toDataURL('image/png');
       const pdf = new jsPDF('p', 'mm', 'a4');
       const pdfWidth = pdf.internal.pageSize.getWidth();
@@ -233,10 +233,10 @@ export default function AdminDashboard() {
         <h1 style={{ 
           margin: 0, 
           fontSize: '2.5rem', 
-          background: 'linear-gradient(to right, #c084fc, #38bdf8)', 
+          background: 'linear-gradient(to right, #00f0ff, #00f0ff)', 
           WebkitBackgroundClip: 'text', 
           WebkitTextFillColor: 'transparent',
-          textShadow: '0px 0px 20px rgba(192, 132, 252, 0.3)'
+          textShadow: '0px 0px 20px rgba(0, 240, 255, 0.3)'
         }}>
           Global Platform Overview
         </h1>
@@ -254,44 +254,44 @@ export default function AdminDashboard() {
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
           </div>
           <h3 style={cardLabelStyle}>Total Users</h3>
-          <p style={{...metricStyle, color: '#38bdf8'}}>{metrics?.total_registered_users || 0}</p>
+          <p style={{...metricStyle, color: '#00f0ff'}}>{metrics?.total_registered_users || 0}</p>
         </div>
         <div style={cardStyle}>
           <div style={cardIconStyle}>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
           </div>
           <h3 style={cardLabelStyle}>Active Users (7d)</h3>
-          <p style={{...metricStyle, color: '#c084fc'}}>{metrics?.active_users || 0}</p>
+          <p style={{...metricStyle, color: '#00f0ff'}}>{metrics?.active_users || 0}</p>
         </div>
         <div style={cardStyle}>
           <div style={cardIconStyle}>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M12 12h.01M17 12h.01M7 12h.01"></path></svg>
           </div>
           <h3 style={cardLabelStyle}>Total Games Played</h3>
-          <p style={{...metricStyle, color: '#10b981'}}>{metrics?.total_sessions || 0}</p>
+          <p style={{...metricStyle, color: '#00f0ff'}}>{metrics?.total_sessions || 0}</p>
         </div>
         <div style={cardStyle}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
             <div style={cardIconStyle}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
             </div>
-            <button onClick={triggerRetrain} disabled={retrainStatus === 'Training...'} style={{ background: 'rgba(56, 189, 248, 0.1)', color: '#38bdf8', border: '1px solid rgba(56, 189, 248, 0.2)', padding: '0.4rem 0.8rem', borderRadius: '6px', cursor: 'pointer', fontWeight: 'bold', fontSize: '0.8rem', transition: 'all 0.2s', whiteSpace: 'nowrap' }}>
+            <button onClick={triggerRetrain} disabled={retrainStatus === 'Training...'} style={{ background: 'rgba(0, 240, 255, 0.1)', color: '#00f0ff', border: '1px solid rgba(0, 240, 255, 0.2)', padding: '0.4rem 0.8rem', borderRadius: '6px', cursor: 'pointer', fontWeight: 'bold', fontSize: '0.8rem', transition: 'all 0.2s', whiteSpace: 'nowrap' }}>
               {retrainStatus === 'Training...' ? 'Processing...' : 'Force Retrain'}
             </button>
           </div>
           <h3 style={cardLabelStyle}>ML Pipeline</h3>
-          <p style={{...metricStyle, fontSize: '1.8rem', color: retrainStatus === 'Failed' || retrainStatus === 'Error' ? '#ef4444' : retrainStatus === 'Success' ? '#10b981' : '#f8fafc'}}>
+          <p style={{...metricStyle, fontSize: '1.8rem', color: retrainStatus === 'Failed' || retrainStatus === 'Error' ? '#00f0ff' : retrainStatus === 'Success' ? '#00f0ff' : '#ffffff'}}>
             {retrainStatus === 'Idle' ? 'Active' : retrainStatus}
           </p>
-          {retrainMessage && <p style={{ fontSize: '0.8rem', color: '#94a3b8', margin: '0.5rem 0 0 0' }}>{retrainMessage}</p>}
+          {retrainMessage && <p style={{ fontSize: '0.8rem', color: 'rgba(255, 255, 255, 0.72)', margin: '0.5rem 0 0 0' }}>{retrainMessage}</p>}
         </div>
       </div>
 
             {/* MACRO VIEW: COHORT ANALYTICS */}
       <div style={{ marginBottom: '4rem' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
-          <h2 style={{ margin: 0, fontSize: '1.8rem', color: '#f8fafc' }}>Macro View: Cohort Analytics</h2>
-          <button onClick={exportRawTelemetry} style={{ background: 'linear-gradient(to right, #10b981, #059669)', color: '#fff', border: 'none', padding: '0.8rem 1.5rem', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '0.5rem', boxShadow: '0 4px 6px rgba(16, 185, 129, 0.25)' }}>
+          <h2 style={{ margin: 0, fontSize: '1.8rem', color: '#ffffff' }}>Macro View: Cohort Analytics</h2>
+          <button onClick={exportRawTelemetry} style={{ background: '#00f0ff', color: '#0b0f19', border: 'none', padding: '0.8rem 1.5rem', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '0.5rem', boxShadow: '0 4px 6px rgba(0, 240, 255, 0.25)' }}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
             Export Raw Telemetry (.CSV)
           </button>
@@ -309,12 +309,12 @@ export default function AdminDashboard() {
                     datasets: [{
                       label: 'Avg Accuracy (%)',
                       data: Object.values(metrics.domain_breakdown).map(d => d.average_accuracy),
-                      backgroundColor: 'rgba(56, 189, 248, 0.25)',
-                      borderColor: '#38bdf8',
-                      pointBackgroundColor: '#c084fc',
-                      pointBorderColor: '#fff',
-                      pointHoverBackgroundColor: '#fff',
-                      pointHoverBorderColor: '#c084fc',
+                      backgroundColor: 'rgba(0, 240, 255, 0.25)',
+                      borderColor: '#00f0ff',
+                      pointBackgroundColor: '#00f0ff',
+                      pointBorderColor: '#ffffff',
+                      pointHoverBackgroundColor: '#ffffff',
+                      pointHoverBorderColor: '#00f0ff',
                       borderWidth: 2,
                     }]
                   }}
@@ -324,17 +324,17 @@ export default function AdminDashboard() {
                       r: { 
                         min: 0, 
                         max: 100,
-                        ticks: { color: '#94a3b8', backdropColor: 'transparent', stepSize: 20 }, 
-                        grid: { color: 'rgba(51, 65, 85, 0.5)' }, 
-                        angleLines: { color: 'rgba(51, 65, 85, 0.5)' }, 
-                        pointLabels: { color: '#cbd5e1', font: { size: 11, family: 'Inter, sans-serif', weight: '600' } } 
+                        ticks: { color: 'rgba(255, 255, 255, 0.72)', backdropColor: 'transparent', stepSize: 20 }, 
+                        grid: { color: 'rgba(0, 240, 255, 0.5)' }, 
+                        angleLines: { color: 'rgba(0, 240, 255, 0.5)' }, 
+                        pointLabels: { color: 'rgba(255, 255, 255, 0.72)', font: { size: 11, family: 'Inter, sans-serif', weight: '600' } } 
                       } 
                     }, 
                     plugins: { legend: { display: false } } 
                   }}
                 />
               </div>
-            ) : <p style={{color: '#64748b'}}>Loading...</p>}
+            ) : <p style={{color: 'rgba(255, 255, 255, 0.72)'}}>Loading...</p>}
           </div>
 
           {/* Pre vs Post Bar Chart */}
@@ -349,8 +349,8 @@ export default function AdminDashboard() {
                       datasets: [{ 
                         label: 'Overall Mean Score', 
                         data: [cohortAnalytics.overall_pre_mean, cohortAnalytics.overall_post_mean], 
-                        backgroundColor: ['rgba(148, 163, 184, 0.8)', 'rgba(16, 185, 129, 0.9)'], 
-                        borderColor: ['#94a3b8', '#10b981'],
+                        backgroundColor: ['rgba(255, 255, 255, 0.8)', 'rgba(0, 240, 255, 0.9)'], 
+                        borderColor: ['rgba(255, 255, 255, 0.72)', '#00f0ff'],
                         borderWidth: 1,
                         borderRadius: 6,
                         maxBarThickness: 60
@@ -361,13 +361,13 @@ export default function AdminDashboard() {
                       scales: { 
                         y: { 
                           beginAtZero: true, 
-                          title: { display: true, text: 'Cognitive Score', color: '#64748b', font: { weight: 'bold' } },
-                          grid: { color: 'rgba(51, 65, 85, 0.3)' }, 
-                          ticks: { color: '#94a3b8' } 
+                          title: { display: true, text: 'Cognitive Score', color: 'rgba(255, 255, 255, 0.72)', font: { weight: 'bold' } },
+                          grid: { color: 'rgba(0, 240, 255, 0.3)' }, 
+                          ticks: { color: 'rgba(255, 255, 255, 0.72)' } 
                         }, 
                         x: { 
                           grid: { display: false }, 
-                          ticks: { color: '#94a3b8', font: { weight: 'bold' } } 
+                          ticks: { color: 'rgba(255, 255, 255, 0.72)', font: { weight: 'bold' } } 
                         } 
                       }, 
                       plugins: { legend: { display: false } } 
@@ -376,18 +376,18 @@ export default function AdminDashboard() {
                 </div>
                 {(() => {
                   const isSig = cohortAnalytics.cohort_p_value < 0.05;
-                  const bg = isSig ? 'rgba(16, 185, 129, 0.1)' : 'rgba(245, 158, 11, 0.1)';
-                  const border = isSig ? '#10b981' : '#f59e0b';
-                  const text = isSig ? '#6ee7b7' : '#fcd34d';
+                  const bg = isSig ? 'rgba(0, 240, 255, 0.1)' : 'rgba(0, 240, 255, 0.1)';
+                  const border = isSig ? '#00f0ff' : '#00f0ff';
+                  const text = isSig ? '#00f0ff' : '#00f0ff';
                   return (
                     <div style={{ marginTop: '1rem', padding: '0.8rem', background: bg, borderRadius: '6px', borderLeft: `4px solid ${border}` }}>
                       <p style={{margin: 0, fontSize: '0.85rem', color: text, fontWeight: 'bold'}}>{cohortAnalytics.hypothesis_verdict}</p>
-                      <p style={{margin: '0.2rem 0 0 0', fontSize: '0.8rem', color: '#94a3b8'}}>p-value: {cohortAnalytics.cohort_p_value} | Cohen\'s d: {cohortAnalytics.cohort_cohens_d}</p>
+                      <p style={{margin: '0.2rem 0 0 0', fontSize: '0.8rem', color: 'rgba(255, 255, 255, 0.72)'}}>p-value: {cohortAnalytics.cohort_p_value} | Cohen\'s d: {cohortAnalytics.cohort_cohens_d}</p>
                     </div>
                   );
                 })()}
               </div>
-            ) : <p style={{color: '#64748b'}}>Calculating...</p>}
+            ) : <p style={{color: 'rgba(255, 255, 255, 0.72)'}}>Calculating...</p>}
           </div>
 
           {/* Archetype Doughnut */}
@@ -398,14 +398,14 @@ export default function AdminDashboard() {
                 <Doughnut 
                   data={{
                     labels: Object.keys(metrics.archetype_distribution),
-                    datasets: [{ data: Object.values(metrics.archetype_distribution), backgroundColor: ['#38bdf8', '#c084fc', '#f59e0b', '#ef4444', '#10b981'], borderColor: '#1e293b', borderWidth: 2 }]
+                    datasets: [{ data: Object.values(metrics.archetype_distribution), backgroundColor: ['#00f0ff', '#00f0ff', '#00f0ff', '#00f0ff', '#00f0ff'], borderColor: '#0b0f19', borderWidth: 2 }]
                   }}
-                  options={{ maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: '#cbd5e1', padding: 20 } } }, cutout: '65%' }}
+                  options={{ maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: 'rgba(255, 255, 255, 0.72)', padding: 20 } } }, cutout: '65%' }}
                 />
               </div>
             ) : <div style={{ height: '250px', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#475569" strokeWidth="1" style={{ marginBottom: '1rem', opacity: 0.5 }}><circle cx="12" cy="12" r="10"></circle><path d="M12 2v20"></path></svg>
-                  <p style={{color: '#64748b', textAlign: 'center'}}>Insufficient data to compute<br/>Archetype Distribution.</p>
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255, 255, 255, 0.72)" strokeWidth="1" style={{ marginBottom: '1rem', opacity: 0.5 }}><circle cx="12" cy="12" r="10"></circle><path d="M12 2v20"></path></svg>
+                  <p style={{color: 'rgba(255, 255, 255, 0.72)', textAlign: 'center'}}>Insufficient data to compute<br/>Archetype Distribution.</p>
                 </div>}
           </div>
         </div>
@@ -413,35 +413,35 @@ export default function AdminDashboard() {
 
       {/* 2. USER MANAGEMENT SECTION */}
       <div style={{ 
-        background: '#1e293b', 
+        background: '#0b0f19', 
         borderRadius: '12px', 
-        border: '1px solid #334155',
+        border: '1px solid #0b0f19',
         boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)',
         overflow: 'hidden'
       }}>
         <div style={{ 
           padding: '1.5rem 2rem', 
-          borderBottom: '1px solid #334155', 
+          borderBottom: '1px solid #0b0f19', 
           display: 'flex', 
           justifyContent: 'space-between',
           alignItems: 'center',
           flexWrap: 'wrap',
           gap: '1rem'
         }}>
-          <h2 style={{ margin: 0, fontSize: '1.5rem', color: '#f8fafc' }}>User Management & Roster</h2>
+          <h2 style={{ margin: 0, fontSize: '1.5rem', color: '#ffffff' }}>User Management & Roster</h2>
           
           <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
             <div style={{ position: 'relative' }}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="2" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }}><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255, 255, 255, 0.72)" strokeWidth="2" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }}><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
               <input 
                 type="text" 
                 placeholder="Search username..." 
                 value={searchQuery} 
                 onChange={(e) => { setSearchQuery(e.target.value); setCurrentPage(1); }}
                 style={{ 
-                  background: '#0f172a', 
-                  border: '1px solid #475569', 
-                  color: '#fff', 
+                  background: '#0b0f19', 
+                  border: '1px solid rgba(255, 255, 255, 0.72)', 
+                  color: '#ffffff', 
                   padding: '0.6rem 1rem 0.6rem 2.5rem',
                   borderRadius: '6px',
                   outline: 'none',
@@ -453,7 +453,7 @@ export default function AdminDashboard() {
             <select 
               value={archetypeFilter}
               onChange={(e) => { setArchetypeFilter(e.target.value); setCurrentPage(1); }}
-              style={{ background: '#0f172a', border: '1px solid #475569', color: '#fff', padding: '0.6rem 1rem', borderRadius: '6px', outline: 'none' }}
+              style={{ background: '#0b0f19', border: '1px solid rgba(255, 255, 255, 0.72)', color: '#ffffff', padding: '0.6rem 1rem', borderRadius: '6px', outline: 'none' }}
             >
               <option value="All">All Archetypes</option>
               <option value="Fast Learner">Fast Learner</option>
@@ -469,8 +469,8 @@ export default function AdminDashboard() {
               data={users} 
               filename="cognicore_users.csv"
               style={{
-                background: 'linear-gradient(to right, #c084fc, #a855f7)',
-                color: '#fff',
+                background: '#00f0ff',
+                color: '#0b0f19',
                 textDecoration: 'none',
                 padding: '0.6rem 1.2rem',
                 borderRadius: '6px',
@@ -478,7 +478,7 @@ export default function AdminDashboard() {
                 display: 'flex',
                 alignItems: 'center',
                 gap: '0.5rem',
-                boxShadow: '0 4px 6px rgba(168, 85, 247, 0.25)',
+                boxShadow: '0 4px 6px rgba(0, 240, 255, 0.25)',
                 transition: 'transform 0.1s'
               }}
             >
@@ -491,7 +491,7 @@ export default function AdminDashboard() {
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
             <thead>
-              <tr style={{ background: '#0f172a' }}>
+              <tr style={{ background: '#0b0f19' }}>
                 <th style={thStyle}>ID</th>
                 <th style={thStyle}>Username</th>
                 <th style={thStyle}>Date Joined</th>
@@ -514,26 +514,26 @@ export default function AdminDashboard() {
                   const startIdx = (currentPage - 1) * USERS_PER_PAGE;
                   const paginated = filtered.slice(startIdx, startIdx + USERS_PER_PAGE);
                   
-                  if (paginated.length === 0) return <tr><td colSpan="8" style={{padding: '3rem', textAlign: 'center', color: '#94a3b8'}}>No users found matching your criteria.</td></tr>;
+                  if (paginated.length === 0) return <tr><td colSpan="8" style={{padding: '3rem', textAlign: 'center', color: 'rgba(255, 255, 255, 0.72)'}}>No users found matching your criteria.</td></tr>;
 
                   return paginated.map((u, i) => (
                 <tr key={u.id} style={{ 
-                  background: i % 2 === 0 ? 'transparent' : 'rgba(255,255,255,0.02)',
-                  borderTop: '1px solid #334155',
+                  background: i % 2 === 0 ? 'transparent' : 'rgba(255, 255, 255,0.02)',
+                  borderTop: '1px solid #0b0f19',
                   transition: 'background 0.2s'
                 }} className="table-row-hover">
                   <td style={tdStyle}>{u.id}</td>
-                  <td style={{...tdStyle, color: '#38bdf8', cursor: 'pointer', fontWeight: 'bold'}} onClick={() => openPlayerCard(u.username)}>
+                  <td style={{...tdStyle, color: '#00f0ff', cursor: 'pointer', fontWeight: 'bold'}} onClick={() => openPlayerCard(u.username)}>
                     {u.username}
                   </td>
                   <td style={tdStyle}>{new Date(u.created_at).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })}</td>
                   <td style={tdStyle}>
-                    <span style={{ background: '#334155', padding: '0.2rem 0.6rem', borderRadius: '4px', fontSize: '0.9rem' }}>Lv. {u.level || 1}</span>
+                    <span style={{ background: '#0b0f19', padding: '0.2rem 0.6rem', borderRadius: '4px', fontSize: '0.9rem' }}>Lv. {u.level || 1}</span>
                   </td>
                   <td style={tdStyle}>
                     <span style={{ 
-                      background: u.cognitive_archetype === 'Fast Learner' ? 'rgba(56, 189, 248, 0.2)' : u.cognitive_archetype === 'Steady Improver' ? 'rgba(245, 158, 11, 0.2)' : u.cognitive_archetype === 'High Fatigue' ? 'rgba(239, 68, 68, 0.2)' : 'rgba(148, 163, 184, 0.2)',
-                      color: u.cognitive_archetype === 'Fast Learner' ? '#7dd3fc' : u.cognitive_archetype === 'Steady Improver' ? '#fcd34d' : u.cognitive_archetype === 'High Fatigue' ? '#fca5a5' : '#cbd5e1',
+                      background: u.cognitive_archetype === 'Fast Learner' ? 'rgba(0, 240, 255, 0.2)' : u.cognitive_archetype === 'Steady Improver' ? 'rgba(0, 240, 255, 0.2)' : u.cognitive_archetype === 'High Fatigue' ? 'rgba(0, 240, 255, 0.2)' : 'rgba(255, 255, 255, 0.2)',
+                      color: u.cognitive_archetype === 'Fast Learner' ? '#00f0ff' : u.cognitive_archetype === 'Steady Improver' ? '#00f0ff' : u.cognitive_archetype === 'High Fatigue' ? '#ffffff' : 'rgba(255, 255, 255, 0.72)',
                       padding: '0.2rem 0.6rem', borderRadius: '4px', fontSize: '0.8rem', fontWeight: 'bold' 
                     }}>
                       {u.cognitive_archetype || 'Unknown'}
@@ -541,9 +541,9 @@ export default function AdminDashboard() {
                   </td>
                   <td style={tdStyle}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                      <span style={{ color: '#10b981', fontWeight: 'bold' }}>{u.xp || 0} XP</span>
-                      <span style={{ color: '#475569' }}>|</span>
-                      <span style={{ color: '#f59e0b', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '0.2rem' }}>
+                      <span style={{ color: '#00f0ff', fontWeight: 'bold' }}>{u.xp || 0} XP</span>
+                      <span style={{ color: 'rgba(255, 255, 255, 0.72)' }}>|</span>
+                      <span style={{ color: '#00f0ff', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '0.2rem' }}>
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"></circle></svg>
                         {u.coins || 0}
                       </span>
@@ -551,8 +551,8 @@ export default function AdminDashboard() {
                   </td>
                   <td style={tdStyle}>
                     <span style={{ 
-                      background: u.status === 'suspended' ? 'rgba(239, 68, 68, 0.2)' : 'rgba(16, 185, 129, 0.2)',
-                      color: u.status === 'suspended' ? '#fca5a5' : '#6ee7b7',
+                      background: u.status === 'suspended' ? 'rgba(0, 240, 255, 0.2)' : 'rgba(0, 240, 255, 0.2)',
+                      color: u.status === 'suspended' ? '#ffffff' : '#00f0ff',
                       padding: '0.3rem 0.6rem',
                       borderRadius: '12px',
                       fontSize: '0.85rem',
@@ -567,9 +567,9 @@ export default function AdminDashboard() {
                     <button 
                       onClick={() => suspendUser(u.username)}
                       style={{ 
-                        background: u.status === 'suspended' ? '#334155' : 'rgba(239, 68, 68, 0.1)', 
-                        color: u.status === 'suspended' ? '#f8fafc' : '#ef4444', 
-                        border: u.status === 'suspended' ? '1px solid #475569' : '1px solid rgba(239, 68, 68, 0.3)', 
+                        background: u.status === 'suspended' ? '#0b0f19' : 'rgba(0, 240, 255, 0.1)', 
+                        color: u.status === 'suspended' ? '#ffffff' : '#00f0ff', 
+                        border: u.status === 'suspended' ? '1px solid rgba(255, 255, 255, 0.72)' : '1px solid rgba(0, 240, 255, 0.3)', 
                         padding: '0.4rem 0.8rem', 
                         borderRadius: '6px', 
                         cursor: 'pointer',
@@ -594,9 +594,9 @@ export default function AdminDashboard() {
             if (totalPages <= 1) return null;
             return (
               <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '1rem', marginTop: '1.5rem' }}>
-                <button onClick={() => setCurrentPage(p => Math.max(1, p - 1))} disabled={currentPage === 1} style={{ background: currentPage === 1 ? '#1e293b' : '#334155', color: currentPage === 1 ? '#475569' : '#f8fafc', border: 'none', padding: '0.5rem 1rem', borderRadius: '6px', cursor: currentPage === 1 ? 'not-allowed' : 'pointer' }}>Previous</button>
-                <span style={{ color: '#94a3b8', fontSize: '0.9rem' }}>Page {currentPage} of {totalPages}</span>
-                <button onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))} disabled={currentPage === totalPages} style={{ background: currentPage === totalPages ? '#1e293b' : '#334155', color: currentPage === totalPages ? '#475569' : '#f8fafc', border: 'none', padding: '0.5rem 1rem', borderRadius: '6px', cursor: currentPage === totalPages ? 'not-allowed' : 'pointer' }}>Next</button>
+                <button onClick={() => setCurrentPage(p => Math.max(1, p - 1))} disabled={currentPage === 1} style={{ background: currentPage === 1 ? '#0b0f19' : '#0b0f19', color: currentPage === 1 ? 'rgba(255, 255, 255, 0.72)' : '#ffffff', border: 'none', padding: '0.5rem 1rem', borderRadius: '6px', cursor: currentPage === 1 ? 'not-allowed' : 'pointer' }}>Previous</button>
+                <span style={{ color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.9rem' }}>Page {currentPage} of {totalPages}</span>
+                <button onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))} disabled={currentPage === totalPages} style={{ background: currentPage === totalPages ? '#0b0f19' : '#0b0f19', color: currentPage === totalPages ? 'rgba(255, 255, 255, 0.72)' : '#ffffff', border: 'none', padding: '0.5rem 1rem', borderRadius: '6px', cursor: currentPage === totalPages ? 'not-allowed' : 'pointer' }}>Next</button>
               </div>
             );
           })()}
@@ -606,66 +606,66 @@ export default function AdminDashboard() {
       {selectedUser && (
         <div style={modalOverlayStyle}>
           <div style={modalContentStyle}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', borderBottom: '1px solid #334155', paddingBottom: '1.5rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', borderBottom: '1px solid #0b0f19', paddingBottom: '1.5rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: 'linear-gradient(135deg, #38bdf8, #c084fc)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem', fontWeight: 'bold', color: '#fff' }}>
+                <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: '#00f0ff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem', fontWeight: 'bold', color: '#0b0f19' }}>
                   {selectedUser.charAt(0).toUpperCase()}
                 </div>
                 <div>
-                  <h2 style={{ margin: 0, fontSize: '1.8rem', color: '#f8fafc' }}>{selectedUser}</h2>
-                  <span style={{ color: '#94a3b8', fontSize: '0.9rem' }}>CogniCore Subject Data</span>
+                  <h2 style={{ margin: 0, fontSize: '1.8rem', color: '#ffffff' }}>{selectedUser}</h2>
+                  <span style={{ color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.9rem' }}>CogniCore Subject Data</span>
                 </div>
               </div>
               <div style={{ display: 'flex', gap: '1rem' }}>
-                <button onClick={exportSubjectTelemetry} style={{ background: 'linear-gradient(to right, #10b981, #059669)', color: '#fff', border: 'none', padding: '0.6rem 1.2rem', borderRadius: '6px', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <button onClick={exportSubjectTelemetry} style={{ background: '#00f0ff', color: '#0b0f19', border: 'none', padding: '0.6rem 1.2rem', borderRadius: '6px', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                   Export CSV
                 </button>
-                <button onClick={exportPdf} style={{ background: 'var(--color-secondary)', color: '#fff', border: 'none', padding: '0.6rem 1.2rem', borderRadius: '6px', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <button onClick={exportPdf} style={{ background: 'var(--color-secondary)', color: '#ffffff', border: 'none', padding: '0.6rem 1.2rem', borderRadius: '6px', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
                   Export PDF
                 </button>
-                <button onClick={closePlayerCard} style={{ background: '#334155', color: '#f8fafc', border: 'none', width: '40px', height: '40px', borderRadius: '50%', fontSize: '1.2rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>&times;</button>
+                <button onClick={closePlayerCard} style={{ background: '#0b0f19', color: '#ffffff', border: 'none', width: '40px', height: '40px', borderRadius: '50%', fontSize: '1.2rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>&times;</button>
               </div>
             </div>
 
             <div id="player-card-content" style={{ padding: '0.5rem' }}>
               {modalLoading ? (
-                <div style={{ padding: '3rem', textAlign: 'center', color: '#38bdf8' }}>
+                <div style={{ padding: '3rem', textAlign: 'center', color: '#00f0ff' }}>
                   <svg className="animate-spin" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ animation: 'spin 1s linear infinite', margin: '0 auto 1rem auto', display: 'block' }}><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg>
                   Loading telemetry...
                 </div>
               ) : playerData ? (
                 <>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1rem', marginBottom: '2rem' }}>
-                    <div style={{ background: '#0f172a', padding: '1.5rem', borderRadius: '8px', border: '1px solid #1e293b' }}>
-                      <p style={{ margin: '0 0 0.5rem 0', color: '#94a3b8', fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '1px' }}>Cognitive Archetype</p>
+                    <div style={{ background: '#0b0f19', padding: '1.5rem', borderRadius: '8px', border: '1px solid #0b0f19' }}>
+                      <p style={{ margin: '0 0 0.5rem 0', color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '1px' }}>Cognitive Archetype</p>
                       <h3 style={{ margin: 0, color: getArchetypeColor(playerData.archetype), fontSize: '1.2rem', background: `${getArchetypeColor(playerData.archetype)}22`, padding: '0.4rem 0.8rem', borderRadius: '6px', display: 'inline-block' }}>{playerData.archetype}</h3>
                     </div>
-                    <div style={{ background: '#0f172a', padding: '1.5rem', borderRadius: '8px', border: '1px solid #1e293b' }}>
-                      <p style={{ margin: '0 0 0.5rem 0', color: '#94a3b8', fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '1px' }}>Training Streak</p>
-                      <h3 style={{ margin: 0, color: '#f59e0b', fontSize: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" color="#f59e0b"><path d="M17.5 19c-1.9 0-3.5-1.6-3.5-3.5 0-2.3 2.5-5.9 3.1-6.8.2-.2.5-.2.7 0 .6.9 3.1 4.5 3.1 6.8 0 1.9-1.6 3.5-3.5 3.5z"></path><path d="M11 21c-3.9 0-7-3.1-7-7 0-4.7 5.1-11.7 6.2-13.3.4-.6 1.3-.6 1.7 0 1.1 1.6 6.2 8.6 6.2 13.3 0 3.9-3.1 7-7 7z"></path></svg>
+                    <div style={{ background: '#0b0f19', padding: '1.5rem', borderRadius: '8px', border: '1px solid #0b0f19' }}>
+                      <p style={{ margin: '0 0 0.5rem 0', color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '1px' }}>Training Streak</p>
+                      <h3 style={{ margin: 0, color: '#00f0ff', fontSize: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" color="#00f0ff"><path d="M17.5 19c-1.9 0-3.5-1.6-3.5-3.5 0-2.3 2.5-5.9 3.1-6.8.2-.2.5-.2.7 0 .6.9 3.1 4.5 3.1 6.8 0 1.9-1.6 3.5-3.5 3.5z"></path><path d="M11 21c-3.9 0-7-3.1-7-7 0-4.7 5.1-11.7 6.2-13.3.4-.6 1.3-.6 1.7 0 1.1 1.6 6.2 8.6 6.2 13.3 0 3.9-3.1 7-7 7z"></path></svg>
                         {playerData.streak} Days
                       </h3>
                     </div>
-                    <div style={{ background: '#0f172a', padding: '1.5rem', borderRadius: '8px', border: '1px solid #1e293b' }}>
-                      <p style={{ margin: '0 0 0.5rem 0', color: '#94a3b8', fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '1px' }}>Total XP Earned</p>
-                      <h3 style={{ margin: 0, color: '#10b981', fontSize: '1.5rem' }}>{playerData.user.xp || 0} XP</h3>
+                    <div style={{ background: '#0b0f19', padding: '1.5rem', borderRadius: '8px', border: '1px solid #0b0f19' }}>
+                      <p style={{ margin: '0 0 0.5rem 0', color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '1px' }}>Total XP Earned</p>
+                      <h3 style={{ margin: 0, color: '#00f0ff', fontSize: '1.5rem' }}>{playerData.user.xp || 0} XP</h3>
                     </div>
                   </div>
 
                   {/* Micro View: Longitudinal Chart */}
                   {playerHistory && playerHistory.length === 0 && (
-                    <div style={{ background: '#0f172a', padding: '3rem 1.5rem', borderRadius: '8px', border: '1px dashed #334155', marginBottom: '2rem', textAlign: 'center' }}>
-                      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#475569" strokeWidth="1" style={{ marginBottom: '1rem', opacity: 0.5 }}><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
-                      <h4 style={{ margin: '0 0 0.5rem 0', color: '#94a3b8', fontSize: '1.1rem' }}>Baseline Telemetry Pending</h4>
-                      <p style={{ margin: 0, color: '#64748b', fontSize: '0.9rem', maxWidth: '400px', marginLeft: 'auto', marginRight: 'auto' }}>Subject has not completed any cognitive training modules. Longitudinal data will appear here once sessions are recorded.</p>
+                    <div style={{ background: '#0b0f19', padding: '3rem 1.5rem', borderRadius: '8px', border: '1px dashed #0b0f19', marginBottom: '2rem', textAlign: 'center' }}>
+                      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255, 255, 255, 0.72)" strokeWidth="1" style={{ marginBottom: '1rem', opacity: 0.5 }}><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                      <h4 style={{ margin: '0 0 0.5rem 0', color: 'rgba(255, 255, 255, 0.72)', fontSize: '1.1rem' }}>Baseline Telemetry Pending</h4>
+                      <p style={{ margin: 0, color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.9rem', maxWidth: '400px', marginLeft: 'auto', marginRight: 'auto' }}>Subject has not completed any cognitive training modules. Longitudinal data will appear here once sessions are recorded.</p>
                     </div>
                   )}
                   {playerHistory && playerHistory.length > 0 && (
-                    <div style={{ background: '#0f172a', padding: '1.5rem', borderRadius: '8px', border: '1px solid #1e293b', marginBottom: '2rem' }}>
-                      <h4 style={{ margin: '0 0 1rem 0', color: '#f8fafc', fontSize: '1.1rem' }}>Longitudinal Learning Curve</h4>
+                    <div style={{ background: '#0b0f19', padding: '1.5rem', borderRadius: '8px', border: '1px solid #0b0f19', marginBottom: '2rem' }}>
+                      <h4 style={{ margin: '0 0 1rem 0', color: '#ffffff', fontSize: '1.1rem' }}>Longitudinal Learning Curve</h4>
                       <div style={{ width: '100%', height: '220px' }}>
                         <Line 
                           data={{
@@ -674,15 +674,15 @@ export default function AdminDashboard() {
                               {
                                 label: 'Avg Accuracy (%)',
                                 data: playerHistory.map(s => s.avg_acc * 100),
-                                borderColor: '#10b981',
-                                backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                                borderColor: '#00f0ff',
+                                backgroundColor: 'rgba(0, 240, 255, 0.1)',
                                 yAxisID: 'y'
                               },
                               {
                                 label: 'Reaction Time (ms)',
                                 data: playerHistory.map(s => s.avg_rt),
-                                borderColor: '#38bdf8',
-                                backgroundColor: 'rgba(56, 189, 248, 0.1)',
+                                borderColor: '#00f0ff',
+                                backgroundColor: 'rgba(0, 240, 255, 0.1)',
                                 yAxisID: 'y1'
                               }
                             ]
@@ -690,26 +690,26 @@ export default function AdminDashboard() {
                           options={{
                             maintainAspectRatio: false,
                             scales: {
-                              x: { grid: { display: false }, ticks: { color: '#94a3b8' } },
-                              y: { type: 'linear', position: 'left', min: 0, max: 100, grid: { color: '#334155' }, ticks: { color: '#94a3b8' } },
-                              y1: { type: 'linear', position: 'right', grid: { display: false }, ticks: { color: '#94a3b8' } }
+                              x: { grid: { display: false }, ticks: { color: 'rgba(255, 255, 255, 0.72)' } },
+                              y: { type: 'linear', position: 'left', min: 0, max: 100, grid: { color: '#0b0f19' }, ticks: { color: 'rgba(255, 255, 255, 0.72)' } },
+                              y1: { type: 'linear', position: 'right', grid: { display: false }, ticks: { color: 'rgba(255, 255, 255, 0.72)' } }
                             },
-                            plugins: { legend: { labels: { color: '#cbd5e1' } } }
+                            plugins: { legend: { labels: { color: 'rgba(255, 255, 255, 0.72)' } } }
                           }}
                         />
                       </div>
                     </div>
                   )}
 
-                  <h4 style={{ margin: '0 0 1rem 0', color: '#f8fafc', fontSize: '1.2rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" strokeWidth="2"><path d="M18 20V10M12 20V4M6 20v-6"></path></svg>
+                  <h4 style={{ margin: '0 0 1rem 0', color: '#ffffff', fontSize: '1.2rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00f0ff" strokeWidth="2"><path d="M18 20V10M12 20V4M6 20v-6"></path></svg>
                     Behavioral Micro-Metrics & Performance Breakdown
                   </h4>
                   
-                  <div style={{ border: '1px solid #334155', borderRadius: '8px', overflow: 'hidden' }}>
-                    <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', background: '#0f172a' }}>
+                  <div style={{ border: '1px solid #0b0f19', borderRadius: '8px', overflow: 'hidden' }}>
+                    <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', background: '#0b0f19' }}>
                       <thead>
-                        <tr style={{ background: '#1e293b' }}>
+                        <tr style={{ background: '#0b0f19' }}>
                           <th style={thStyle}>Game Module</th>
                           <th style={thStyle}>Sessions</th>
                           <th style={thStyle}>Avg Accuracy</th>
@@ -720,44 +720,44 @@ export default function AdminDashboard() {
                       </thead>
                       <tbody>
                         {playerData.game_breakdown.map((g, i) => (
-                          <tr key={i} style={{ borderTop: '1px solid #1e293b' }}>
+                          <tr key={i} style={{ borderTop: '1px solid #0b0f19' }}>
                             <td style={{...tdStyle, fontWeight: 'bold'}}>{g.game_type}</td>
                             <td style={tdStyle}>{g.plays}</td>
                             <td style={tdStyle}>
-                              <span style={{ color: g.avg_acc > 0.8 ? '#10b981' : g.avg_acc > 0.5 ? '#f59e0b' : '#ef4444', fontWeight: 'bold' }}>
+                              <span style={{ color: g.avg_acc > 0.8 ? '#00f0ff' : g.avg_acc > 0.5 ? '#00f0ff' : '#00f0ff', fontWeight: 'bold' }}>
                                 {Math.round((g.avg_acc || 0)*100)}%
                               </span>
                             </td>
                             <td style={tdStyle}>{Math.round(g.avg_rt || 0)} ms</td>
                             <td style={tdStyle}>{Math.round(g.avg_hesitation || 0)} ms</td>
                             <td style={tdStyle}>
-                              <span style={{ color: (g.avg_spam_clicks > 5) ? '#ef4444' : '#94a3b8' }}>
+                              <span style={{ color: (g.avg_spam_clicks > 5) ? '#00f0ff' : 'rgba(255, 255, 255, 0.72)' }}>
                                 {Math.round(g.avg_spam_clicks || 0)}
                               </span>
                             </td>
                           </tr>
                         ))}
-                        {playerData.game_breakdown.length === 0 && <tr><td colSpan="6" style={{...tdStyle, textAlign: 'center', color: '#64748b', padding: '2rem'}}>No gameplay telemetry available.</td></tr>}
+                        {playerData.game_breakdown.length === 0 && <tr><td colSpan="6" style={{...tdStyle, textAlign: 'center', color: 'rgba(255, 255, 255, 0.72)', padding: '2rem'}}>No gameplay telemetry available.</td></tr>}
                       </tbody>
                     </table>
                   </div>
 
-                  <div style={{ marginTop: '1rem', display: 'flex', gap: '1.5rem', flexWrap: 'wrap', fontSize: '0.8rem', color: '#64748b', padding: '0 0.5rem' }}>
-                    <span><strong style={{ color: '#94a3b8' }}>Hesitation:</strong> Avg MS elapsed before first interaction.</span>
-                    <span><strong style={{ color: '#94a3b8' }}>Panic Clicks:</strong> Non-target rapid clicks indicating frustration or guessing.</span>
+                  <div style={{ marginTop: '1rem', display: 'flex', gap: '1.5rem', flexWrap: 'wrap', fontSize: '0.8rem', color: 'rgba(255, 255, 255, 0.72)', padding: '0 0.5rem' }}>
+                    <span><strong style={{ color: 'rgba(255, 255, 255, 0.72)' }}>Hesitation:</strong> Avg MS elapsed before first interaction.</span>
+                    <span><strong style={{ color: 'rgba(255, 255, 255, 0.72)' }}>Panic Clicks:</strong> Non-target rapid clicks indicating frustration or guessing.</span>
                   </div>
                   
-                  <div style={{ marginTop: '2.5rem', background: 'rgba(239, 68, 68, 0.05)', padding: '1.5rem', borderRadius: '8px', border: '1px solid rgba(239, 68, 68, 0.2)', borderLeft: '4px solid #ef4444' }}>
+                  <div style={{ marginTop: '2.5rem', background: 'rgba(0, 240, 255, 0.05)', padding: '1.5rem', borderRadius: '8px', border: '1px solid rgba(0, 240, 255, 0.2)', borderLeft: '4px solid #00f0ff' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <div>
-                        <h4 style={{ margin: '0 0 0.2rem 0', color: '#fca5a5', fontSize: '1.1rem' }}>Moderation & Control</h4>
-                        <p style={{ margin: 0, fontSize: '0.9rem', color: '#94a3b8' }}>Restrict or restore this subject's access to the training platform.</p>
+                        <h4 style={{ margin: '0 0 0.2rem 0', color: '#ffffff', fontSize: '1.1rem' }}>Moderation & Control</h4>
+                        <p style={{ margin: 0, fontSize: '0.9rem', color: 'rgba(255, 255, 255, 0.72)' }}>Restrict or restore this subject's access to the training platform.</p>
                       </div>
                       <button 
                         onClick={() => suspendUser(selectedUser)}
                         style={{ 
-                          background: playerData.user.status === 'suspended' ? '#10b981' : '#ef4444', 
-                          color: '#fff', 
+                          background: playerData.user.status === 'suspended' ? '#00f0ff' : '#00f0ff', 
+                          color: '#ffffff', 
                           border: 'none', 
                           padding: '0.6rem 1.2rem', 
                           borderRadius: '6px', 
@@ -766,7 +766,7 @@ export default function AdminDashboard() {
                           display: 'flex',
                           alignItems: 'center',
                           gap: '0.5rem',
-                          boxShadow: playerData.user.status === 'suspended' ? '0 4px 10px rgba(16, 185, 129, 0.3)' : '0 4px 10px rgba(239, 68, 68, 0.3)'
+                          boxShadow: playerData.user.status === 'suspended' ? '0 4px 10px rgba(0, 240, 255, 0.3)' : '0 4px 10px rgba(0, 240, 255, 0.3)'
                         }}
                       >
                         {playerData.user.status === 'suspended' ? (
@@ -778,7 +778,7 @@ export default function AdminDashboard() {
                     </div>
                   </div>
                 </>
-              ) : <p style={{ color: '#ef4444', padding: '2rem', textAlign: 'center' }}>Failed to retrieve telemetry profile.</p>}
+              ) : <p style={{ color: '#00f0ff', padding: '2rem', textAlign: 'center' }}>Failed to retrieve telemetry profile.</p>}
             </div>
           </div>
         </div>
@@ -786,7 +786,7 @@ export default function AdminDashboard() {
       
       <style>{`
         .table-row-hover:hover {
-          background: rgba(56, 189, 248, 0.05) !important;
+          background: rgba(0, 240, 255, 0.05) !important;
         }
         @keyframes spin {
           from { transform: rotate(0deg); }
@@ -798,10 +798,10 @@ export default function AdminDashboard() {
 }
 
 const cardStyle = {
-  background: '#1e293b',
+  background: '#0b0f19',
   padding: '1.5rem',
   borderRadius: '12px',
-  border: '1px solid #334155',
+  border: '1px solid #0b0f19',
   boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
   position: 'relative',
   overflow: 'hidden',
@@ -814,13 +814,13 @@ const cardIconStyle = {
   position: 'absolute',
   top: '1.5rem',
   right: '1.5rem',
-  color: '#475569',
+  color: 'rgba(255, 255, 255, 0.72)',
   opacity: 0.5
 };
 
 const cardLabelStyle = {
   margin: '0 0 0.5rem 0',
-  color: '#94a3b8',
+  color: 'rgba(255, 255, 255, 0.72)',
   fontSize: '1rem',
   fontWeight: '500'
 };
@@ -834,7 +834,7 @@ const metricStyle = {
 
 const thStyle = {
   padding: '1.2rem 1.5rem',
-  color: '#94a3b8',
+  color: 'rgba(255, 255, 255, 0.72)',
   fontWeight: '600',
   fontSize: '0.9rem',
   textTransform: 'uppercase',
@@ -843,14 +843,14 @@ const thStyle = {
 
 const tdStyle = {
   padding: '1.2rem 1.5rem',
-  color: '#e2e8f0',
+  color: '#ffffff',
   fontSize: '0.95rem'
 };
 
 const modalOverlayStyle = {
   position: 'fixed',
   top: 0, left: 0, right: 0, bottom: 0,
-  background: 'rgba(15, 23, 42, 0.85)',
+  background: 'rgba(11, 15, 25, 0.85)',
   display: 'flex',
   justifyContent: 'center',
   alignItems: 'center',
@@ -859,13 +859,13 @@ const modalOverlayStyle = {
 };
 
 const modalContentStyle = {
-  background: '#1e293b',
+  background: '#0b0f19',
   padding: '0',
   borderRadius: '16px',
   width: '95%',
   maxWidth: '900px',
   maxHeight: '90vh',
   overflowY: 'auto',
-  border: '1px solid #334155',
-  boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255,255,255,0.05) inset'
+  border: '1px solid #0b0f19',
+  boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255,0.05) inset'
 };
